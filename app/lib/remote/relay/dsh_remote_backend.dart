@@ -110,38 +110,28 @@ class DshRemoteRelayBackend implements RelayBackend, RelayNetworkBackend, RelayP
     return user == null ? null : _user(user);
   });
 
-  @override
-  Future<List<RelayAuthProvider>> loginProviders() => _map(() async {
-    final providers = await account.loginProviders();
-    return [for (final p in providers) RelayAuthProvider(id: p.id, displayName: p.displayName)];
+  /// Adopts the device identity and token pair this app's SDKWork IAM session
+  /// was issued for [serverUrl], so the tunnel works without a sign-in here.
+  ///
+  /// The authority that issues the pair is the Server behind the IAM session;
+  /// this method only stores what it returns, after checking that the pair
+  /// belongs to the same Server this backend talks to.
+  Future<RelayUser> adoptIamDevice(remote.DeviceIngress ingress) => _map(() async {
+    return _user(await account.adoptDeviceCredentials(ingress));
   });
 
   @override
-  Future<RelayLoginSession> login({String? providerId}) => _map(() async {
-    final login = await account.startLogin(providerId: providerId);
-    return RelayLoginSession(
-      loginUrl: login.loginUrl,
-      completed: _map(() async => _user(await login.result)),
-      onCancel: login.cancel,
-    );
-  });
+  Future<List<RelayAuthProvider>> loginProviders() async => const [];
 
   @override
-  Future<RelayUser> loginWithPassword(String email, String password) async {
-    try {
-      return _user(await account.loginWithPassword(email, password));
-    } on remote.RemoteConnectException catch (e) {
-      final code = e.failure.code;
-      if (code.contains('AUTH') || code.contains('CREDENTIAL') || code == 'UNAUTHORIZED') {
-        throw HostLinkError(
-          HostLinkErrorKind.authFailed,
-          appL10n.remoteErrEmailPassword,
-          detail: '$code: ${e.failure.message}',
-        );
-      }
-      throw describe(e.failure);
-    }
-  }
+  Future<RelayLoginSession> login({String? providerId}) => Future.error(
+    HostLinkError(HostLinkErrorKind.other, appL10n.remoteUnavailable),
+  );
+
+  @override
+  Future<RelayUser> loginWithPassword(String email, String password) => Future.error(
+    HostLinkError(HostLinkErrorKind.other, appL10n.remoteUnavailable),
+  );
 
   @override
   Future<void> logout() => _map(() => account.logout());

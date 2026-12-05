@@ -33,6 +33,7 @@ import 'ui/shell/root_gate.dart';
 import 'ui/theme/theme.dart';
 import 'ui_config/ui_config_state.dart';
 import 'usage/usage_stats.dart';
+import 'remote/iam/iam_auth_gate.dart';
 
 class DshApp extends ConsumerStatefulWidget {
   const DshApp({super.key, this.home});
@@ -289,7 +290,9 @@ class _DshAppState extends ConsumerState<DshApp> with WidgetsBindingObserver {
           ),
         );
       },
-      home: widget.home ?? const RootGate(),
+      // Signing in comes first: product routes (onboarding, the home shell and
+      // every host behind it) mount only after a confirmed SDKWork IAM session.
+      home: widget.home ?? const IamAuthGate(child: RootGate()),
     );
   }
 }

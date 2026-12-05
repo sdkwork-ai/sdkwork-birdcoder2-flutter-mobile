@@ -10,7 +10,6 @@ import 'package:dsh_app/remote/secret_store.dart' as app_secrets;
 import 'package:dsh_app/runtime/runtime_state.dart';
 import 'package:dsh_app/state/connection_state.dart';
 import 'package:dsh_app/state/hosts_state.dart';
-import 'package:dsh_app/ui/remote/relay_login_sheet.dart';
 import 'package:dsh_app/ui/remote/remote_screen.dart';
 import 'package:dsh_app/ui/theme/theme.dart';
 import 'package:dsh_remote/dsh_remote.dart' as remote;
@@ -112,9 +111,24 @@ class _ObservedBackend extends DshRemoteRelayBackend {
 
   @override
   Future<RelayUser> loginWithPassword(String email, String password) {
-    final result = runZoned(
-      () => super.loginWithPassword(email, password),
+    final signedIn = runZoned(
+      // The app no longer signs in through this backend (SDKWork IAM owns
+      // sign-in); these tests still need a real device sign-in to exercise the
+      // logout/refresh ownership rules, so they call the SDK directly.
+      () => account.loginWithPassword(email, password),
       zoneValues: {_operation: 'login-${passwordLogins.length + 1}'},
+    );
+    final result = signedIn.then(
+      (user) => RelayUser(id: user.deviceId, displayName: user.account, provider: user.provider),
+      onError: (Object error) {
+        // The adapter used to map an SDK sign-in refusal to authFailed; keep
+        // that contract so the suite still proves a refusal changes nothing.
+        throw HostLinkError(
+          HostLinkErrorKind.authFailed,
+          'sign-in refused',
+          detail: error is remote.RemoteConnectException ? error.failure.code : '$error',
+        );
+      },
     );
     passwordLogins.add(result);
     result.ignore();
@@ -321,35 +335,6 @@ Future<void> _confirmLogout(WidgetTester tester, _Fixture fixture, {required int
   expect(find.byType(AlertDialog), findsNothing);
 }
 
-Future<RelayUser> _signInAgain(WidgetTester tester, _Fixture fixture) async {
-  expect(fixture.uiSignedIn, isFalse);
-  expect(fixture.container.read(relayServerProvider) == fixture.server.url.origin, isTrue);
-  await tester.runAsync(() => tester.tap(find.text(appL10n.remoteSelfHostedEmailSignIn)));
-  await _frames(tester);
-  expect(find.byType(SelfHostedLoginSheet), findsOneWidget);
-  final fields = find.descendant(of: find.byType(SelfHostedLoginSheet), matching: find.byType(TextField));
-  expect(fields, findsNWidgets(3));
-  expect(tester.widget<TextField>(fields.at(0)).controller!.text == fixture.server.url.origin, isTrue);
-  await tester.enterText(fields.at(1), FakeRemoteServer.account);
-  await tester.enterText(fields.at(2), FakeRemoteServer.password);
-  final submit = find.descendant(
-    of: find.byType(SelfHostedLoginSheet),
-    matching: find.widgetWithText(FilledButton, appL10n.commonSignIn),
-  );
-  late RelayUser signedIn;
-  await tester.runAsync(() async {
-    await tester.tap(submit);
-    await fixture.backend.waitForLogins(2);
-    signedIn = await fixture.backend.passwordLogins.last.timeout(_guard);
-    await _state(fixture.container, relayAccountProvider, (value) => value.value?.user?.id == signedIn.id);
-  });
-  await _frames(tester);
-  expect(find.byType(SelfHostedLoginSheet), findsNothing);
-  expect(fixture.sameBackend, isTrue);
-  expect(fixture.container.read(relayServerProvider) == fixture.server.url.origin, isTrue);
-  return signedIn;
-}
-
 void main() {
   _LoopbackBinding();
   setUp(() => SharedPreferences.setMockInitialValues({}));
@@ -369,94 +354,6 @@ void main() {
     });
   });
 
-  testWidgets('serial logout then same-server UI login retains its new identity', (tester) async {
-    await _withScreen(tester, (fixture) async {
-      await _confirmLogout(tester, fixture, call: 1);
-      final signedIn = await _signInAgain(tester, fixture);
-      expect(signedIn.id != fixture.original.id, isTrue);
-      expect(fixture.server.devices[signedIn.id]!.revoked, isFalse);
-      await tester.runAsync(() async {
-        expect((await fixture.account.currentUser())?.deviceId == signedIn.id, isTrue);
-        expect((await fixture.restoredUser())?.deviceId == signedIn.id, isTrue);
-        expect(await fixture.account.listHosts(), isEmpty);
-      });
-    });
-  });
-
-  testWidgets('late first logout preserves login after a second real UI logout', (tester) async {
-    await _withScreen(tester, (fixture) async {
-      fixture.holdFirstRevokeResponse();
-      await _confirmLogout(tester, fixture, call: 1, hold: true);
-      expect(fixture.uiSignedIn, isTrue, reason: 'first logout has not changed the signed-in UI');
-      expect(fixture.server.devices[fixture.original.id]!.revoked, isTrue);
-      expect(fixture._gate.released.isCompleted, isFalse);
-
-      await _confirmLogout(tester, fixture, call: 2);
-      expect(fixture.backend.logouts, hasLength(2));
-      expect(fixture.server.requests.where((request) => request == 'DELETE /api/v1/devices/self'), hasLength(2));
-      expect(
-        fixture.server.responses.where((response) => response.method == 'DELETE').map((response) => response.status),
-        [401],
-        reason: 'second revoke fails naturally while first successful response is still held',
-      );
-      expect(fixture._gate.released.isCompleted, isFalse);
-
-      final signedIn = await _signInAgain(tester, fixture);
-      final credentials = fixture.secrets.record('.credentials');
-      final identity = fixture.secrets.record('.identity');
-      expect(credentials != null && identity != null, isTrue);
-      expect(signedIn.id != fixture.original.id, isTrue);
-      await tester.runAsync(() async {
-        expect((await fixture.account.currentUser())?.deviceId == signedIn.id, isTrue);
-        expect(await fixture.account.listHosts(), isEmpty, reason: 'new login works before releasing old response');
-      });
-      final beforeRelease = fixture.secrets.events.length;
-      late remote.RemoteUser? current;
-      late remote.RemoteUser? restored;
-      var listingSucceeded = false;
-      var listingCode = 'none';
-      await tester.runAsync(() async {
-        fixture._gate.release();
-        await fixture.backend.logouts.first.timeout(_guard);
-        current = await fixture.account.currentUser();
-        restored = await fixture.restoredUser();
-        try {
-          await fixture.account.listHosts();
-          listingSucceeded = true;
-        } on remote.RemoteConnectException catch (error) {
-          listingCode = error.code == 'ACCOUNT_AUTH_REQUIRED' ? 'ACCOUNT_AUTH_REQUIRED' : 'other';
-        }
-      });
-      await _frames(tester);
-      final observation = {
-        'sameBackend': fixture.sameBackend,
-        'newIdentityWasCreated': signedIn.id != fixture.original.id,
-        'oldDeviceRevoked': fixture.server.devices[fixture.original.id]!.revoked,
-        'newDeviceRevoked': fixture.server.devices[signedIn.id]!.revoked,
-        'uiStillSignedIn': fixture.uiSignedIn,
-        'accountOwnsNewLogin': current?.deviceId == signedIn.id,
-        'restoredOwnsNewLogin': restored?.deviceId == signedIn.id,
-        'credentialsPreserved': fixture.secrets.record('.credentials') == credentials,
-        'identityPreserved': fixture.secrets.record('.identity') == identity,
-        'listingSucceeded': listingSucceeded,
-        'listingCode': listingCode,
-        'revokeResponseStatuses': [
-          for (final response in fixture.server.responses)
-            if (response.method == 'DELETE') response.status,
-        ],
-        'storeAfterOldResponse': fixture.secrets.events.skip(beforeRelease).toList(),
-      };
-      debugPrint('DSH_W18_LOGOUT_OWNER ${jsonEncode(observation)}');
-      expect(observation['sameBackend'], isTrue);
-      expect(observation['newDeviceRevoked'], isFalse);
-      expect(observation['accountOwnsNewLogin'], isTrue, reason: 'old logout must not sign out the new login');
-      expect(observation['restoredOwnsNewLogin'], isTrue);
-      expect(observation['credentialsPreserved'], isTrue);
-      expect(observation['identityPreserved'], isTrue);
-      expect(observation['listingSucceeded'], isTrue);
-      expect(observation['uiStillSignedIn'], isTrue);
-    });
-  });
 
   // These are public SDK/adapter controls. They do not claim another UI
   // gesture trace: their purpose is to distinguish a new sign-in from an

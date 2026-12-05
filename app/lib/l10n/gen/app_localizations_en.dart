@@ -18955,6 +18955,10 @@ class L10nEn extends L10n {
   String get remoteUnavailable => 'Unavailable';
 
   @override
+  String get remoteIamConfigMissing =>
+      'This build has no SDKWork sign-in service configured, so signing in is not possible.';
+
+  @override
   String get remoteErrHostNotFound => 'Host not found';
 
   @override
@@ -19643,32 +19647,13 @@ class L10nEn extends L10n {
   String get remoteConnectionMethods => 'Via SSH or DSH Remote';
 
   @override
-  String get remoteRelayLoginRequired => 'Enter the server address, email and password';
-
-  @override
   String get remoteErrSignIn => 'Couldn’t sign in';
-
-  @override
-  String get remoteSelfHostedServer => 'Self-hosted server';
-
-  @override
-  String get remoteSelfHostedSignInHelp =>
-      'Enter your server URL to sign in with email and password, or switch to it first for other sign-in options.';
-
-  @override
-  String get remoteUseServer => 'Use this server';
-
-  @override
-  String get remoteServerAddress => 'Server address';
 
   @override
   String get remoteEmail => 'Email';
 
   @override
   String get remotePassword => 'Password';
-
-  @override
-  String get remoteRestoreServer => 'Restore default server dsh.r2049.cn';
 
   @override
   String get remoteConsole => 'Remote console';
@@ -19790,9 +19775,6 @@ class L10nEn extends L10n {
 
   @override
   String get remoteComingSoon => 'Coming soon';
-
-  @override
-  String get remoteSelfHostedEmailSignIn => 'Self-hosted server · Email sign-in';
 
   @override
   String get remoteBrowserSignInPending => 'Finish signing in in your browser…';

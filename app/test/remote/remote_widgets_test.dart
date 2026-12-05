@@ -242,37 +242,6 @@ void main() {
     expect(c.read(activeHostProvider), const HostRef.relay('mac'));
   });
 
-  testWidgets('self-hosted server: email + password sign-in switches the server', (tester) async {
-    relay.user = null;
-    final c = await pump(tester, const RemoteScreen());
-    await frames(tester, 3);
-    await tester.tap(find.text('自建服务器 · 邮箱登录'));
-    await frames(tester);
-    await tester.enterText(find.byType(TextField).at(0), 'remote.example.com');
-    await tester.enterText(find.byType(TextField).at(1), 'me@example.com');
-    await tester.enterText(find.byType(TextField).at(2), 'pw');
-    await tester.tap(find.widgetWithText(FilledButton, '登录'));
-    await frames(tester);
-    expect(relay.passwordLogins, [('me@example.com', 'pw')]);
-    expect(c.read(relayServerProvider), 'https://remote.example.com');
-    expect(find.text('自建服务器'), findsNothing, reason: 'sheet closed');
-  });
-
-  testWidgets('self-hosted server: a bad address is explained, nothing is sent', (tester) async {
-    relay.user = null;
-    await pump(tester, const RemoteScreen());
-    await frames(tester, 3);
-    await tester.tap(find.text('自建服务器 · 邮箱登录'));
-    await frames(tester);
-    await tester.enterText(find.byType(TextField).at(0), 'http://public.example.com');
-    await tester.enterText(find.byType(TextField).at(1), 'me@example.com');
-    await tester.enterText(find.byType(TextField).at(2), 'pw');
-    await tester.tap(find.widgetWithText(FilledButton, '登录'));
-    await frames(tester);
-    expect(find.textContaining('服务器地址无效'), findsOneWidget);
-    expect(relay.passwordLogins, isEmpty);
-  });
-
   group('where the password is kept', () {
     final zh = lookupL10n(AppLocale.zhCN);
     Future<void> form(WidgetTester tester, String os) async {

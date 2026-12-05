@@ -444,11 +444,6 @@ class RelayServerController extends Notifier<String?> {
   /// Switches to [server] after the person selects it or agrees to a pairing code;
   /// each Server keeps its own sign-in. Throws [HostLinkError] when invalid.
   Future<void> useServer(String server) => ref.read(_relayServerActionsProvider).useServer(server);
-
-  /// Switches to [server] (normalized; throws [HostLinkError] when invalid)
-  /// and signs in there with email + password.
-  Future<void> loginWithPassword({required String server, required String email, required String password}) =>
-      ref.read(_relayServerActionsProvider).loginWithPassword(server: server, email: email, password: password);
 }
 
 // Commands need their own Ref: the backend watches the server state, so the
@@ -479,25 +474,6 @@ class _RelayServerActions {
     if (_owns(operation, selection)) ref.invalidate(relayAccountProvider);
   }
 
-  Future<void> loginWithPassword({required String server, required String email, required String password}) async {
-    ref.read(readListCredentialEpochProvider.notifier).advance();
-    final origin = DshRemoteRelayBackend.normalizeServer(server);
-    final selection = origin == defaultRelayServer ? null : origin;
-    final operation = ++_operation;
-    await ref.read(relayServerProvider.notifier)._set(selection);
-    // Persistence may yield to another server action, including A -> B -> A.
-    // Never resolve a retired request against the newly selected backend.
-    if (!_owns(operation, selection)) {
-      throw HostLinkError(HostLinkErrorKind.other, appL10n.remoteSignInCancelled);
-    }
-    final backend = ref.read(relayBackendProvider);
-    await backend.loginWithPassword(email.trim(), password);
-    // The captured account may have completed successfully after selection
-    // changed. Keep that result, but do not rebuild/cancel its successor login.
-    if (_owns(operation, selection) && identical(backend, ref.read(relayBackendProvider))) {
-      ref.invalidate(relayAccountProvider);
-    }
-  }
 }
 
 const defaultRelayServer = 'https://dsh.r2049.cn';

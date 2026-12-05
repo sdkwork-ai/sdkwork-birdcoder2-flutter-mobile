@@ -9,6 +9,8 @@ runtime/.cache/
 runtime/out*/
 runtime/.work/
 runtime/.build-*.log
+# local deployment env files (per-environment tokens, generated locally)
+app/env/
 # Dart / Flutter tool state
 **/.dart_tool/
 app/build/

@@ -18039,6 +18039,9 @@ class L10nZh extends L10n {
   String get remoteUnavailable => '暂不可用';
 
   @override
+  String get remoteIamConfigMissing => '这个版本没有配置 SDKWork 登录服务，无法登录。';
+
+  @override
   String get remoteErrHostNotFound => '找不到这台主机';
 
   @override
@@ -18694,31 +18697,13 @@ class L10nZh extends L10n {
   String get remoteConnectionMethods => '通过 SSH 或 DSH Remote';
 
   @override
-  String get remoteRelayLoginRequired => '填写服务器地址、邮箱和密码';
-
-  @override
   String get remoteErrSignIn => '没能登录';
-
-  @override
-  String get remoteSelfHostedServer => '自建服务器';
-
-  @override
-  String get remoteSelfHostedSignInHelp => '填入服务器地址后，可直接用邮箱密码登录，或先切到该服务器再选其他登录方式。';
-
-  @override
-  String get remoteUseServer => '使用此服务器';
-
-  @override
-  String get remoteServerAddress => '服务器地址';
 
   @override
   String get remoteEmail => '邮箱';
 
   @override
   String get remotePassword => '密码';
-
-  @override
-  String get remoteRestoreServer => '改回默认服务器 dsh.r2049.cn';
 
   @override
   String get remoteConsole => '远程控制台';
@@ -18839,9 +18824,6 @@ class L10nZh extends L10n {
 
   @override
   String get remoteComingSoon => '即将接入';
-
-  @override
-  String get remoteSelfHostedEmailSignIn => '自建服务器 · 邮箱登录';
 
   @override
   String get remoteBrowserSignInPending => '在浏览器里完成登录…';

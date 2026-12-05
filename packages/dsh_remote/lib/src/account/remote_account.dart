@@ -35,6 +35,37 @@ class _AccountStorageState {
 
 final _accountStorageStates = Expando<Map<String, _AccountStorageState>>();
 
+/// A device identity and its token pair, issued for one Server by an authority
+/// other than this client's own sign-in flow.
+///
+/// The tunnel needs exactly this and nothing else: the Noise channel authenticates
+/// with [privateKey]/[publicKey], and every REST/Relay call authenticates with
+/// [tokens]. Adopt one through [RemoteAccount.adoptDeviceCredentials].
+class DeviceIngress {
+  const DeviceIngress({
+    required this.deviceId,
+    required this.privateKey,
+    required this.publicKey,
+    required this.tokens,
+    required this.account,
+    this.provider,
+  });
+
+  final String deviceId;
+
+  /// X25519 private/public key, base64url, as the Server stores them.
+  final String privateKey;
+  final String publicKey;
+
+  final DeviceTokenPair tokens;
+
+  /// Account name to display; the Server remains the authority for membership.
+  final String account;
+
+  /// How this device was authorized (`sdkwork-iam`, ...), for display only.
+  final String? provider;
+}
+
 /// The signed-in account on one Server.
 class RemoteUser {
   const RemoteUser({required this.account, required this.deviceId, required this.serverUrl, this.provider});
@@ -598,6 +629,40 @@ class RemoteAccount {
   Future<RemoteUser> loginWithPassword(String email, String password) => _guard(() async {
     final login = await api.loginWithPassword(email, password);
     return _registerWithAccountToken(login.token, login.account, provider: 'password');
+  });
+
+  /// Adopts a device identity and credentials another authority already issued
+  /// for this Server, instead of signing in here.
+  ///
+  /// This is the entry point for a host whose user sign-in moved to another
+  /// identity provider: the tunnel only ever needs a device identity plus its
+  /// access/refresh pair, never a user session (the Relay authenticates the
+  /// device access token alone). The caller is responsible for having obtained
+  /// [ingress] from a trusted authority on this exact Server.
+  Future<RemoteUser> adoptDeviceCredentials(DeviceIngress ingress) => _guard(() async {
+    await _restore();
+    final identity = _Identity(
+      deviceId: ingress.deviceId,
+      privateKey: ingress.privateKey,
+      publicKey: ingress.publicKey,
+      name: deviceName,
+      platform: platform,
+    );
+    // The identity is written before the credentials: a crash between the two
+    // leaves an orphan identity, which is recoverable, whereas credentials
+    // without their key can never read a Noise channel.
+    await _secrets.write(_identityKey, jsonEncode(identity.toJson()));
+    _identity = identity;
+    await _saveCredentials(
+      _Credentials.fromTokens(identity.deviceId, ingress.account, ingress.tokens, provider: ingress.provider),
+      signIn: true,
+    );
+    return RemoteUser(
+      account: ingress.account,
+      deviceId: identity.deviceId,
+      serverUrl: serverUrl,
+      provider: ingress.provider,
+    );
   });
 
   Future<RemoteUser> _registerWithAccountToken(

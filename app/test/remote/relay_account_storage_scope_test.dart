@@ -18,7 +18,9 @@ void main() {
     addTearDown(server.close);
     addTearDown(old.account.close);
     addTearDown(next.account.close);
-    await old.loginWithPassword(FakeRemoteServer.account, FakeRemoteServer.password);
+    // Sign-in belongs to SDKWork IAM now; this test needs device credentials
+    // in place, so it takes them from the SDK directly.
+    await old.account.loginWithPassword(FakeRemoteServer.account, FakeRemoteServer.password);
     server.expireAccessTokens();
     final entered = Completer<void>();
     final release = Completer<void>();
@@ -26,7 +28,7 @@ void main() {
     server.beforeRevokeResponse = () { entered.complete(); return release.future; };
     final logout = old.logout();
     await entered.future;
-    await next.loginWithPassword(FakeRemoteServer.account, FakeRemoteServer.password);
+    await next.account.loginWithPassword(FakeRemoteServer.account, FakeRemoteServer.password);
     final committed = Map<String, String>.of(secrets.values);
     release.complete();
     await logout;

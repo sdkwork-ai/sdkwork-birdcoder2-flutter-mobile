@@ -183,7 +183,7 @@ class _Fixture {
     final backend = DshRemoteRelayBackend(secrets: secrets, account: account, direct: false);
     // The override below does not run the production provider's disposer.
     addTearDown(() => backend.close().timeout(_guard));
-    await backend.loginWithPassword(FakeRemoteServer.account, FakeRemoteServer.password);
+    await backend.account.loginWithPassword(FakeRemoteServer.account, FakeRemoteServer.password);
     for (final host in await backend.listHosts()) {
       backend.approveHost(host);
     }
@@ -246,7 +246,7 @@ void main() {
       },
     );
     addTearDown(() => backend.close().timeout(_guard));
-    await backend.loginWithPassword(FakeRemoteServer.account, FakeRemoteServer.password);
+    await backend.account.loginWithPassword(FakeRemoteServer.account, FakeRemoteServer.password);
     final target = (await backend.listHosts()).single;
     backend.approveHost(target);
     final link = RelayHostLink(backend: backend, hostId: target.id, resolveHost: () async => target);

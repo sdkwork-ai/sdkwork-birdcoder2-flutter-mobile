@@ -181,9 +181,10 @@ void main() {
   testWidgets('the tap area is 48dp tall and overlaps no other control', (tester) async {
     await pump(tester);
     final relayCard = tester.getRect(card('登录 DSH Remote'));
-    // One button per sign-in provider; the lowest one sits nearest the credit line.
+    // One button per sign-in provider; the lowest one sits nearest the credit
+    // line. Sign-in belongs to SDKWork IAM now, so the self-hosted email sheet
+    // is gone from this card and only the provider buttons remain.
     final signIn = tester.getRect(find.byWidgetPredicate((w) => w is FilledButton).last);
-    final selfHosted = tester.getRect(find.widgetWithText(TextButton, '自建服务器 · 邮箱登录'));
     final sshTitle = tester.getRect(find.text('SSH 主机'));
     final sshCard = tester.getRect(card('添加 SSH 主机'));
     final line = lineRect(tester);
@@ -194,7 +195,7 @@ void main() {
     final region = linkRegion(tester, signIn.top, sshCard.bottom)!;
     expect(region.top, greaterThanOrEqualTo(relayCard.bottom), reason: 'stays out of the card');
     expect(region.bottom, lessThan(sshTitle.top), reason: 'stays out of the next section');
-    for (final (label, rect) in [('sign-in', signIn), ('self-hosted', selfHosted), ('SSH card', sshCard)]) {
+    for (final (label, rect) in [('sign-in', signIn), ('SSH card', sshCard)]) {
       expect(region.overlaps(rect), isFalse, reason: '$label $rect vs link $region');
     }
     // Only the name and its glyph across.
@@ -214,7 +215,6 @@ void main() {
 
     // The neighbours keep their own edges.
     for (final edge in [
-      Offset(selfHosted.center.dx, selfHosted.bottom - 0.5),
       Offset(sshCard.center.dx, sshCard.top + 0.5),
       Offset(signIn.center.dx, signIn.bottom - 0.5),
     ]) {

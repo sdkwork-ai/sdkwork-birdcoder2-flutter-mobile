@@ -102,6 +102,18 @@ dependencies:
   # Full image decoding in the pet importer's background isolate. MIT.
   image: 4.12.0
   mobile_scanner: ^7.5.0
+  # SDKWork IAM login (sdkwork-specs IAM_LOGIN_INTEGRATION_SPEC): the generated
+  # app-api client owns every login/session/refresh/logout call, and the auth
+  # capability package owns the sign-in screens. The app must not issue raw
+  # /auth/* requests or assemble token headers itself.
+  sdkwork_iam_app_sdk:
+    path: ../../sdkwork-iam/sdks/sdkwork-iam-app-sdk/sdkwork-iam-app-sdk-dart/generated/server-openapi
+  sdkwork_iam_flutter_mobile_core:
+    path: ../../sdkwork-iam/apps/sdkwork-iam-flutter-mobile/packages/sdkwork_iam_flutter_mobile_core
+  sdkwork_iam_flutter_mobile_commons:
+    path: ../../sdkwork-iam/apps/sdkwork-iam-flutter-mobile/packages/sdkwork_iam_flutter_mobile_commons
+  sdkwork_iam_flutter_mobile_auth:
+    path: ../../sdkwork-iam/apps/sdkwork-iam-flutter-mobile/packages/sdkwork_iam_flutter_mobile_auth
 
 dev_dependencies:
   flutter_test:

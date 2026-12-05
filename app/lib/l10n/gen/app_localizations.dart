@@ -33192,6 +33192,12 @@ abstract class L10n {
   /// **'暂不可用'**
   String get remoteUnavailable;
 
+  /// No description provided for @remoteIamConfigMissing.
+  ///
+  /// In zh, this message translates to:
+  /// **'这个版本没有配置 SDKWork 登录服务，无法登录。'**
+  String get remoteIamConfigMissing;
+
   /// No description provided for @remoteErrHostNotFound.
   ///
   /// In zh, this message translates to:
@@ -34326,41 +34332,11 @@ abstract class L10n {
   /// **'通过 SSH 或 DSH Remote'**
   String get remoteConnectionMethods;
 
-  /// No description provided for @remoteRelayLoginRequired.
-  ///
-  /// In zh, this message translates to:
-  /// **'填写服务器地址、邮箱和密码'**
-  String get remoteRelayLoginRequired;
-
   /// No description provided for @remoteErrSignIn.
   ///
   /// In zh, this message translates to:
   /// **'没能登录'**
   String get remoteErrSignIn;
-
-  /// No description provided for @remoteSelfHostedServer.
-  ///
-  /// In zh, this message translates to:
-  /// **'自建服务器'**
-  String get remoteSelfHostedServer;
-
-  /// No description provided for @remoteSelfHostedSignInHelp.
-  ///
-  /// In zh, this message translates to:
-  /// **'填入服务器地址后，可直接用邮箱密码登录，或先切到该服务器再选其他登录方式。'**
-  String get remoteSelfHostedSignInHelp;
-
-  /// No description provided for @remoteUseServer.
-  ///
-  /// In zh, this message translates to:
-  /// **'使用此服务器'**
-  String get remoteUseServer;
-
-  /// No description provided for @remoteServerAddress.
-  ///
-  /// In zh, this message translates to:
-  /// **'服务器地址'**
-  String get remoteServerAddress;
 
   /// No description provided for @remoteEmail.
   ///
@@ -34373,12 +34349,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'密码'**
   String get remotePassword;
-
-  /// No description provided for @remoteRestoreServer.
-  ///
-  /// In zh, this message translates to:
-  /// **'改回默认服务器 dsh.r2049.cn'**
-  String get remoteRestoreServer;
 
   /// No description provided for @remoteConsole.
   ///
@@ -34595,12 +34565,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'即将接入'**
   String get remoteComingSoon;
-
-  /// No description provided for @remoteSelfHostedEmailSignIn.
-  ///
-  /// In zh, this message translates to:
-  /// **'自建服务器 · 邮箱登录'**
-  String get remoteSelfHostedEmailSignIn;
 
   /// No description provided for @remoteBrowserSignInPending.
   ///
