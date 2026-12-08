@@ -23,7 +23,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  FLUTTER_VERSION: 3.47.7
+  FLUTTER_VERSION: 3.50.2
   NODE_VERSION: 24.22.1
   GRADLE_VERSION: 9.3.1
   TZ: Asia/Shanghai
@@ -186,7 +186,7 @@ jobs:
       - *checkout
       - *node
       - &flutter
-        # The local runner already has Flutter 3.47.7 on PATH and FLUTTER_ROOT set.
+        # The local runner already has Flutter 3.50.2 on PATH and FLUTTER_ROOT set.
         if: ${{ !startsWith(runner.name, 'dshgo-arch') }}
         uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
