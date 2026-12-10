@@ -1,0 +1,13 @@
+{
+  "iamLoginTitle": "Sign in to BordCoder",
+  "iamLoginSubtitle": "Sign in to continue your tasks and conversations.",
+  "iamRegisterTitle": "Create a BordCoder account",
+  "iamRegisterSubtitle": "Register with an email or phone number to enter the app.",
+  "iamErrorInvalidCredentials": "Incorrect account or password",
+  "iamErrorAccountExists": "That account already exists. Sign in or use another one.",
+  "iamErrorPasswordPolicy": "Use 8–64 characters with at least one letter and one digit.",
+  "iamErrorCodeRequired": "Enter the verification code.",
+  "iamErrorRequestFailed": "The request failed. Try again.",
+  "iamSignOutTitle": "Sign out of BordCoder?",
+  "iamSignOutBody": "You'll need to sign in again to use the app."
+}

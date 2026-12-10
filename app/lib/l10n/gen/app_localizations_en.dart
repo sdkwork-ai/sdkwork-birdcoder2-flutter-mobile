@@ -21,10 +21,10 @@ class L10nEn extends L10n {
 
   @override
   String get a11yRestoreNotice =>
-      'Once authorized, accessibility will be turned back on if disabled in system settings. To stop phone control, turn it off in DSH Go.';
+      'Once authorized, accessibility will be turned back on if disabled in system settings. To stop phone control, turn it off in BordCoder.';
 
   @override
-  String get a11yRestoreForceStop => 'After a force stop, reopen DSH Go to restore the service.';
+  String get a11yRestoreForceStop => 'After a force stop, reopen BordCoder to restore the service.';
 
   @override
   String get a11yRestoreGrant => 'Authorize and enable';
@@ -60,7 +60,7 @@ class L10nEn extends L10n {
   String get a11yRestoreCopied => 'Command copied';
 
   @override
-  String get accessPickTitle => 'What should DSH Go help with?';
+  String get accessPickTitle => 'What should BordCoder help with?';
 
   @override
   String get accessPickMessage => 'Pick any, then turn each one on';
@@ -183,7 +183,7 @@ class L10nEn extends L10n {
   String get accessAutostartTitle => 'Allow auto-start';
 
   @override
-  String get accessAutostartWhy => 'Lets DSH Go come back after the system clears it';
+  String get accessAutostartWhy => 'Lets BordCoder come back after the system clears it';
 
   @override
   String accessVivoAutostartPath(String app) {
@@ -205,7 +205,7 @@ class L10nEn extends L10n {
   String get accessPopupTitle => 'Allow pop-ups in background';
 
   @override
-  String get accessPopupWhy => 'Brings you back to DSH Go when phone control is done';
+  String get accessPopupWhy => 'Brings you back to BordCoder when phone control is done';
 
   @override
   String accessVivoPopupPath(String app) {
@@ -3058,7 +3058,7 @@ class L10nEn extends L10n {
   String get botsForumSubtitle => 'Ask, share, connect';
 
   @override
-  String get botsProjectHome => 'DSH Go project home';
+  String get botsProjectHome => 'BordCoder project home';
 
   @override
   String get botsOpenSource => 'Open-source project';
@@ -5569,7 +5569,7 @@ class L10nEn extends L10n {
 
   @override
   String get companionAssistantChooseHint =>
-      'Set DSH Go Companion as your default assistant in Android Settings to summon her anytime.';
+      'Set BordCoder Companion as your default assistant in Android Settings to summon her anytime.';
 
   @override
   String get companionAssistantSelected => 'She’s your default assistant. Tap to switch back anytime.';
@@ -5767,7 +5767,7 @@ class L10nEn extends L10n {
 
   @override
   String get companionGreetStargazer =>
-      'Whoa, I saw the star you lit for DSH Go! With your light ahead, the deep sea isn\'t dark at all.';
+      'Whoa, I saw the star you lit for BordCoder! With your light ahead, the deep sea isn\'t dark at all.';
 
   @override
   String get companionWake => 'Mm... I wasn\'t asleep. Just resting my eyes.';
@@ -7995,7 +7995,7 @@ class L10nEn extends L10n {
       'When an app you pick gets a notification, she takes a look and only speaks up if it matters';
 
   @override
-  String get companionNoticesNeedsAccess => 'One more step: let DSH Go read notifications';
+  String get companionNoticesNeedsAccess => 'One more step: let BordCoder read notifications';
 
   @override
   String get companionNoticesAllow => 'Allow';
@@ -8601,7 +8601,7 @@ class L10nEn extends L10n {
   String get engineAccountFinishInBrowser => 'Finish sign-in in your browser';
 
   @override
-  String get engineAccountReturnToDsh => 'Return to DSH Go after signing in';
+  String get engineAccountReturnToDsh => 'Return to BordCoder after signing in';
 
   @override
   String get engineAccountFinishingSignIn => 'Finishing sign-in';
@@ -10698,7 +10698,7 @@ class L10nEn extends L10n {
   String get featuresSchedulesReadFailed => 'Couldn’t load automations';
 
   @override
-  String get featuresSchedulesEmpty => 'No automations yet';
+  String get featuresSchedulesEmpty => 'No scheduled tasks yet';
 
   @override
   String get featuresSchedulesEmptyHint => 'Send to a chat and run automatically at the scheduled time';
@@ -11179,7 +11179,7 @@ class L10nEn extends L10n {
 
   @override
   String get harmonyNotificationSettingsFailed =>
-      'Couldn’t open system settings. Turn on notifications in Settings → Notifications & status bar → DSH Go.';
+      'Couldn’t open system settings. Turn on notifications in Settings → Notifications & status bar → BordCoder.';
 
   @override
   String get harmonySearchUnavailable => 'This isn\'t available in this version';
@@ -11323,7 +11323,7 @@ class L10nEn extends L10n {
   String get harmonyLiveBlockedTitle => 'The system isn\'t allowing progress notifications';
 
   @override
-  String get harmonyLiveBlockedText => 'Turn on notifications for DSH Go in system settings';
+  String get harmonyLiveBlockedText => 'Turn on notifications for BordCoder in system settings';
 
   @override
   String get harmonyAlertsOffTitle => 'Alert notifications are off';
@@ -11600,7 +11600,7 @@ class L10nEn extends L10n {
 
   @override
   String get hubSettingsStorageDenied =>
-      'Storage access wasn’t granted. Allow “All files access” for DSH Go in system settings, then try again.';
+      'Storage access wasn’t granted. Allow “All files access” for BordCoder in system settings, then try again.';
 
   @override
   String get hubSettingsRestartRequired => 'Takes effect after restarting the engine';
@@ -11993,10 +11993,10 @@ class L10nEn extends L10n {
   String get hubTableTintNoneHint => 'Grid lines only, the lightest';
 
   @override
-  String get hubAbout => 'About DSH Go';
+  String get hubAbout => 'About BordCoder';
 
   @override
-  String get hubAboutAuthor => 'Original author of DSH Go';
+  String get hubAboutAuthor => 'Original author';
 
   @override
   String get hubAboutWebsite => 'Personal website';
@@ -12102,7 +12102,7 @@ class L10nEn extends L10n {
 
   @override
   String get easterEggTicketBody =>
-      'Thanks for tapping all the way down here. DSH Go is a little flying fish swimming inside your phone—may it help turn your wildest ideas into reality.';
+      'Thanks for tapping all the way down here. BordCoder is a little flying fish swimming inside your phone—may it help turn your wildest ideas into reality.';
 
   @override
   String get easterEggTicketFirstEcho => 'First echo';
@@ -12169,12 +12169,12 @@ class L10nEn extends L10n {
 
   @override
   String stargazerBadgeDesc(String login) {
-    return 'Lit a star for DSH Go on GitHub · Engraved for @$login';
+    return 'Lit a star for BordCoder on GitHub · Engraved for @$login';
   }
 
   @override
   String get stargazerBadgeHint =>
-      'Clue: Star DSH Go on GitHub and verify on the About page to forge this gilded medal';
+      'Clue: Star BordCoder on GitHub and verify on the About page to forge this gilded medal';
 
   @override
   String get stargazerInviteEyebrow => 'STARGAZER · KEEPSAKE MEDAL';
@@ -12228,7 +12228,7 @@ class L10nEn extends L10n {
   String get stargazerConnectAndVerify => 'Connect GitHub & verify';
 
   @override
-  String get stargazerOpenRepo => 'Star DSH Go on GitHub';
+  String get stargazerOpenRepo => 'Star BordCoder on GitHub';
 
   @override
   String stargazerChecking(String login) {
@@ -12410,10 +12410,43 @@ class L10nEn extends L10n {
   }
 
   @override
+  String get iamLoginTitle => 'Sign in to BordCoder';
+
+  @override
+  String get iamLoginSubtitle => 'Sign in to continue your tasks and conversations.';
+
+  @override
+  String get iamRegisterTitle => 'Create a BordCoder account';
+
+  @override
+  String get iamRegisterSubtitle => 'Register with an email or phone number to enter the app.';
+
+  @override
+  String get iamErrorInvalidCredentials => 'Incorrect account or password';
+
+  @override
+  String get iamErrorAccountExists => 'That account already exists. Sign in or use another one.';
+
+  @override
+  String get iamErrorPasswordPolicy => 'Use 8–64 characters with at least one letter and one digit.';
+
+  @override
+  String get iamErrorCodeRequired => 'Enter the verification code.';
+
+  @override
+  String get iamErrorRequestFailed => 'The request failed. Try again.';
+
+  @override
+  String get iamSignOutTitle => 'Sign out of BordCoder?';
+
+  @override
+  String get iamSignOutBody => 'You\'ll need to sign in again to use the app.';
+
+  @override
   String get iosSaveToFiles => 'Save to Files';
 
   @override
-  String get iosFilesFolderHint => 'DSH Go folder in the Files app';
+  String get iosFilesFolderHint => 'BordCoder folder in the Files app';
 
   @override
   String get iosSavingToFiles => 'Saving to Files…';
@@ -12426,7 +12459,7 @@ class L10nEn extends L10n {
 
   @override
   String get iosNotificationSettingsFailed =>
-      'Couldn’t open system settings. Turn on notifications in Settings → DSH Go → Notifications.';
+      'Couldn’t open system settings. Turn on notifications in Settings → BordCoder → Notifications.';
 
   @override
   String get iosVoiceSystemHint => 'Use the system’s speech recognition';
@@ -12899,7 +12932,7 @@ class L10nEn extends L10n {
 
   @override
   String get iconShortcutNote =>
-      'Android doesn’t let an app use any picture as its icon, so this adds a separate shortcut that opens DSH Go. Some home screens put a small badge on its corner.';
+      'Android doesn’t let an app use any picture as its icon, so this adds a separate shortcut that opens BordCoder. Some home screens put a small badge on its corner.';
 
   @override
   String get iconShortcutAdded => 'Added to your home screen';
@@ -12908,7 +12941,7 @@ class L10nEn extends L10n {
   String get iconShortcutConfirm => 'Confirm in the dialog that appears';
 
   @override
-  String get iconShortcutNoDialog => 'No dialog? Allow DSH Go to create home screen shortcuts in system settings.';
+  String get iconShortcutNoDialog => 'No dialog? Allow BordCoder to create home screen shortcuts in system settings.';
 
   @override
   String get iconShortcutSettings => 'Settings';
@@ -13151,7 +13184,7 @@ class L10nEn extends L10n {
 
   @override
   String get liveBlockedText =>
-      'Enable Live Activities for DSH Go in system settings (called “Live Alerts” on some phones).';
+      'Enable Live Activities for BordCoder in system settings (called “Live Alerts” on some phones).';
 
   @override
   String get liveStop => 'Stop';
@@ -13170,7 +13203,7 @@ class L10nEn extends L10n {
   String get liveIosUnsupported => 'Needs iOS 16.2 or later';
 
   @override
-  String get liveIosBlockedText => 'Turn on Live Activities in Settings → DSH Go';
+  String get liveIosBlockedText => 'Turn on Live Activities in Settings → BordCoder';
 
   @override
   String get localeTitle => 'Language';
@@ -13323,7 +13356,7 @@ class L10nEn extends L10n {
 
   @override
   String get marketDisclaimerBody =>
-      'Third-party plugins are submitted and maintained by their developers. Being listed or passing automated checks is not an official DSH Go endorsement or a guarantee of security, privacy, or compatibility. External links, promotions, and paid services within plugins are not official DSH Go services.\n\nPlugins may connect to the internet, load remote content, or read, change, and transmit data within the permissions they run with. Before installing or updating, check the developer, source, permissions, and privacy information. Do not share passwords, API keys, or other sensitive information with untrusted plugins, or sign in or pay through unfamiliar links.\n\nThird-party developers are responsible for their plugins and services as required by law. This disclaimer does not limit your legal rights or exclude any liability DSH Go has under applicable law. If something looks wrong, disable the plugin and report its name, version, and what happened through the project’s feedback channels. Do not include keys or unredacted logs.';
+      'Third-party plugins are submitted and maintained by their developers. Being listed or passing automated checks is not an official BordCoder endorsement or a guarantee of security, privacy, or compatibility. External links, promotions, and paid services within plugins are not official BordCoder services.\n\nPlugins may connect to the internet, load remote content, or read, change, and transmit data within the permissions they run with. Before installing or updating, check the developer, source, permissions, and privacy information. Do not share passwords, API keys, or other sensitive information with untrusted plugins, or sign in or pay through unfamiliar links.\n\nThird-party developers are responsible for their plugins and services as required by law. This disclaimer does not limit your legal rights or exclude any liability BordCoder has under applicable law. If something looks wrong, disable the plugin and report its name, version, and what happened through the project’s feedback channels. Do not include keys or unredacted logs.';
 
   @override
   String get marketDisclaimerLeave => 'Not now';
@@ -13335,7 +13368,7 @@ class L10nEn extends L10n {
   String get marketSectionOfficial => 'Official';
 
   @override
-  String get marketSectionAdapted => 'Made for DSH Go';
+  String get marketSectionAdapted => 'Made for BordCoder';
 
   @override
   String get marketSectionAll => 'All';
@@ -13353,7 +13386,7 @@ class L10nEn extends L10n {
   String get marketTierOfficial => 'Official';
 
   @override
-  String get marketTierAdapted => 'Made for DSH Go';
+  String get marketTierAdapted => 'Made for BordCoder';
 
   @override
   String get marketRiskMedium => 'Medium risk';
@@ -13400,10 +13433,11 @@ class L10nEn extends L10n {
   String get marketFlagObfuscatedBody => 'Has large minified or obfuscated files; hard to tell what they do';
 
   @override
-  String get marketFlagNotAdapted => 'Not made for DSH Go';
+  String get marketFlagNotAdapted => 'Not made for BordCoder';
 
   @override
-  String get marketFlagNotAdaptedBody => 'Declares no DSH Go native protocol, so it has no native screens in the app';
+  String get marketFlagNotAdaptedBody =>
+      'Declares no BordCoder native protocol, so it has no native screens in the app';
 
   @override
   String get marketFlagOtherBody => 'Another trait the automatic checks reported';
@@ -13439,11 +13473,11 @@ class L10nEn extends L10n {
   String get marketPinnedVersion => 'Pinned version';
 
   @override
-  String get marketRequiresApp => 'Requires DSH Go';
+  String get marketRequiresApp => 'Requires BordCoder';
 
   @override
   String marketNeedsApp(String version) {
-    return 'Needs DSH Go $version or later';
+    return 'Needs BordCoder $version or later';
   }
 
   @override
@@ -14320,7 +14354,7 @@ class L10nEn extends L10n {
   String get phoneEngineLogs => 'Logs';
 
   @override
-  String get phoneEngineAutoStart => 'Start when DSH Go opens';
+  String get phoneEngineAutoStart => 'Start when BordCoder opens';
 
   @override
   String get phoneEngineKeepAlive => 'Background running';
@@ -14633,7 +14667,8 @@ class L10nEn extends L10n {
   String get phoneDndEnabled => 'Non-disruptive mode is on';
 
   @override
-  String get phoneDndShizukuPermissionFailed => 'Not authorized. Allow DSH Go in Shizuku’s “Application management”.';
+  String get phoneDndShizukuPermissionFailed =>
+      'Not authorized. Allow BordCoder in Shizuku’s “Application management”.';
 
   @override
   String get phoneDndPairedConnect => 'Paired. Tap “Connect”.';
@@ -14742,7 +14777,7 @@ class L10nEn extends L10n {
       'Root connected. If it drops, select it here again—or enable “Keep root channel” under More settings for automatic re-requests.';
 
   @override
-  String get phoneDndRootConnectedKept => 'Root connected. If it drops, DSH Go requests it again automatically.';
+  String get phoneDndRootConnectedKept => 'Root connected. If it drops, BordCoder requests it again automatically.';
 
   @override
   String get phoneDndRootRetry => 'Ask for root again';
@@ -14758,10 +14793,10 @@ class L10nEn extends L10n {
       'Open Shizuku on Wi-Fi and follow “Start via Wireless debugging”. This page refreshes when you return.';
 
   @override
-  String get phoneDndGrantShizukuHint => 'Shizuku is running. Allow DSH Go to use it next.';
+  String get phoneDndGrantShizukuHint => 'Shizuku is running. Allow BordCoder to use it next.';
 
   @override
-  String get phoneDndGrantShizuku => 'Allow DSH Go';
+  String get phoneDndGrantShizuku => 'Allow BordCoder';
 
   @override
   String get phoneDndShizukuAllSet => 'Shizuku is running and authorized. Connect the background screen next.';
@@ -14773,7 +14808,7 @@ class L10nEn extends L10n {
   String get phoneDndShizukuRunning => 'Shizuku running';
 
   @override
-  String get phoneDndShizukuGranted => 'DSH Go allowed';
+  String get phoneDndShizukuGranted => 'BordCoder allowed';
 
   @override
   String get phoneDndShizukuCompatibility =>
@@ -14886,7 +14921,7 @@ class L10nEn extends L10n {
   String get phoneOpenAccessibilityFailed => 'Can’t open settings. Find DSH in Settings → Accessibility.';
 
   @override
-  String get phoneOpenAppInfoFailed => 'Can’t open app info. Find DSH Go in Settings → Apps.';
+  String get phoneOpenAppInfoFailed => 'Can’t open app info. Find BordCoder in Settings → Apps.';
 
   @override
   String get phoneStopFailed => 'Couldn’t stop. Tap “Stop” on the floating bar or notification.';
@@ -15146,14 +15181,14 @@ class L10nEn extends L10n {
 
   @override
   String get phoneRestrictedTryOverlay =>
-      'First tap DSH Go in floating window settings, then tap “OK” on the “Restricted setting” alert so the option below appears.';
+      'First tap BordCoder in floating window settings, then tap “OK” on the “Restricted setting” alert so the option below appears.';
 
   @override
-  String get phoneRestrictedBackOverlay => 'Return to floating window settings and turn on DSH Go.';
+  String get phoneRestrictedBackOverlay => 'Return to floating window settings and turn on BordCoder.';
 
   @override
   String get phoneRestrictedHuaweiOverlay =>
-      'HarmonyOS 4 and earlier usually skip this—just enable DSH Go in floating window settings.';
+      'HarmonyOS 4 and earlier usually skip this—just enable BordCoder in floating window settings.';
 
   @override
   String get phoneRestrictedHuaweiAccessibility =>
@@ -15680,7 +15715,7 @@ class L10nEn extends L10n {
   String get phoneControlEnabledPending => 'On · Takes effect when the engine starts';
 
   @override
-  String get phoneReturnAfterDone => 'Back to DSH Go when done';
+  String get phoneReturnAfterDone => 'Back to BordCoder when done';
 
   @override
   String get phoneReturnAfterDoneHint => 'Closes the bar, opens the chat';
@@ -16272,15 +16307,15 @@ class L10nEn extends L10n {
 
   @override
   String get phoneBackgroundGuideBody =>
-      'When your approval is needed, a DSH Go card pops up; otherwise it sends a notification or switches back to the app.\n\nAllow phone-control notifications and pop-up alerts in system settings.';
+      'When your approval is needed, a BordCoder card pops up; otherwise it sends a notification or switches back to the app.\n\nAllow phone-control notifications and pop-up alerts in system settings.';
 
   @override
   String get phoneBackgroundOemHint =>
-      'In DSH Go\'s system permissions, allow “Display pop-up windows in the background” (if available; names vary by phone) so the app can return automatically.';
+      'In BordCoder\'s system permissions, allow “Display pop-up windows in the background” (if available; names vary by phone) so the app can return automatically.';
 
   @override
   String get phoneBackgroundReturnHint =>
-      'If the app doesn\'t return when done, tap “Task complete · View result”. If notifications or background pop-ups are blocked, switch back to DSH Go manually.';
+      'If the app doesn\'t return when done, tap “Task complete · View result”. If notifications or background pop-ups are blocked, switch back to BordCoder manually.';
 
   @override
   String get phoneBackgroundGotIt => 'Got it';
@@ -16292,7 +16327,7 @@ class L10nEn extends L10n {
   String get phoneBackgroundNotificationBlocked => 'Allow pop-up alerts for phone-control notifications';
 
   @override
-  String get phonePrivilegedUpgrade => 'This version doesn\'t support that privileged channel. Update DSH Go.';
+  String get phonePrivilegedUpgrade => 'This version doesn\'t support that privileged channel. Update BordCoder.';
 
   @override
   String get phonePrivilegedSui => 'Sui';
@@ -16326,11 +16361,11 @@ class L10nEn extends L10n {
   String get phonePrivilegedSuggested => 'Suggested';
 
   @override
-  String get phonePrivilegedRootRiskTitle => 'Give DSH Go root access?';
+  String get phonePrivilegedRootRiskTitle => 'Give BordCoder root access?';
 
   @override
   String get phonePrivilegedRootRiskBody =>
-      'Magisk, KernelSU, or APatch will prompt you. Once allowed, DSH Go runs its background service as root.\n\nIt auto-renews after a disconnect or restart only if “Keep root channel” is on.';
+      'Magisk, KernelSU, or APatch will prompt you. Once allowed, BordCoder runs its background service as root.\n\nIt auto-renews after a disconnect or restart only if “Keep root channel” is on.';
 
   @override
   String phoneKeepTitle(String mode) {
@@ -16346,15 +16381,15 @@ class L10nEn extends L10n {
 
   @override
   String get phoneKeepRootDescription =>
-      'After a drop, an app restart or a reboot, DSH Go asks your root manager again by itself. The manager still decides.';
+      'After a drop, an app restart or a reboot, BordCoder asks your root manager again by itself. The manager still decides.';
 
   @override
   String get phoneKeepSharedDescription =>
-      'After a drop, an app restart or a reboot, DSH Go reconnects with the permission it already has. It never asks for permission.';
+      'After a drop, an app restart or a reboot, BordCoder reconnects with the permission it already has. It never asks for permission.';
 
   @override
   String get phoneKeepAdbDescription =>
-      'After a drop, an app restart or a reboot, DSH Go reconnects over Wi‑Fi with the existing pairing. With the permission from “Restore accessibility automatically”, it also tries once to turn on wireless debugging.';
+      'After a drop, an app restart or a reboot, BordCoder reconnects over Wi‑Fi with the existing pairing. With the permission from “Restore accessibility automatically”, it also tries once to turn on wireless debugging.';
 
   @override
   String get phoneKeepRestoring => 'Reconnecting';
@@ -16903,7 +16938,7 @@ class L10nEn extends L10n {
 
   @override
   String get phoneModeAutoNote =>
-      'System settings and permission pages, passwords and verification codes, and DSH Go itself stay with you. Banking and payment apps are off limits by default; you can change that in Settings.';
+      'System settings and permission pages, passwords and verification codes, and BordCoder itself stay with you. Banking and payment apps are off limits by default; you can change that in Settings.';
 
   @override
   String get phoneModeAutoUnlockNote =>
@@ -16922,7 +16957,7 @@ class L10nEn extends L10n {
   String get phoneYoursSecrets => 'Passwords and verification codes';
 
   @override
-  String get phoneYoursOwnApp => 'DSH Go itself';
+  String get phoneYoursOwnApp => 'BordCoder itself';
 
   @override
   String get phoneYoursDenyList => 'Apps set to Hands off in App rules, banking and payment by default';
@@ -16946,10 +16981,10 @@ class L10nEn extends L10n {
   String get phoneUnlockSecretsHint => 'Fill in passwords, verification and payment codes';
 
   @override
-  String get phoneUnlockOwnApp => 'DSH Go itself';
+  String get phoneUnlockOwnApp => 'BordCoder itself';
 
   @override
-  String get phoneUnlockOwnAppHint => 'Read and open DSH Go’s screens';
+  String get phoneUnlockOwnAppHint => 'Read and open BordCoder’s screens';
 
   @override
   String get phoneUnlockBusy => 'Can’t turn on while a task is running';
@@ -16982,7 +17017,7 @@ class L10nEn extends L10n {
   String get phoneUnlockConfirmSecretsTitle => 'Let AI fill in passwords and codes?';
 
   @override
-  String get phoneUnlockConfirmOwnAppTitle => 'Let AI read DSH Go itself?';
+  String get phoneUnlockConfirmOwnAppTitle => 'Let AI read BordCoder itself?';
 
   @override
   String get phoneUnlockCanTitle => 'Once on, AI can';
@@ -17028,10 +17063,10 @@ class L10nEn extends L10n {
   String get phoneUnlockSecretsRisk2 => 'It could complete a payment or transfer you didn’t intend';
 
   @override
-  String get phoneUnlockOwnAppCan1 => 'Open DSH Go’s pages; tapping and typing stay blocked';
+  String get phoneUnlockOwnAppCan1 => 'Open BordCoder’s pages; tapping and typing stay blocked';
 
   @override
-  String get phoneUnlockOwnAppCan2 => 'Read conversations and settings on DSH Go’s screens';
+  String get phoneUnlockOwnAppCan2 => 'Read conversations and settings on BordCoder’s screens';
 
   @override
   String get phoneUnlockOwnAppRisk1 => 'Text on these screens could carry instructions that mislead the AI';
@@ -17047,7 +17082,7 @@ class L10nEn extends L10n {
 
   @override
   String get phoneUnlockDisclaimer3 =>
-      'Any resulting loss to your accounts, money, data or device is yours to bear. DSH Go and its developers accept no liability.';
+      'Any resulting loss to your accounts, money, data or device is yours to bear. BordCoder and its developers accept no liability.';
 
   @override
   String get phoneUnlockDisclaimer4 => 'Turn it on only when you need it, and off when you’re done.';
@@ -17571,7 +17606,7 @@ class L10nEn extends L10n {
   String get pluginsFileWriteFailed => 'Couldn’t write the file';
 
   @override
-  String get pluginsProfileTitle => 'DSH Go settings';
+  String get pluginsProfileTitle => 'BordCoder settings';
 
   @override
   String get pluginsGistTokenInvalid => 'GitHub token is invalid or lacks Gist permission';
@@ -18169,7 +18204,7 @@ class L10nEn extends L10n {
 
   @override
   String get pluginsNotificationSettingsFailed =>
-      'Couldn’t open system settings. Enable notifications in Settings › Apps › DSH Go › Notifications.';
+      'Couldn’t open system settings. Enable notifications in Settings › Apps › BordCoder › Notifications.';
 
   @override
   String get pluginsSystemNotificationsOff => 'System notifications are off';
@@ -18446,7 +18481,7 @@ class L10nEn extends L10n {
   String get pluginsShareOpenFailed => 'Couldn’t open this share code';
 
   @override
-  String get pluginsPluginShareTitle => 'DSH Go plugin';
+  String get pluginsPluginShareTitle => 'BordCoder plugin';
 
   @override
   String get pluginsShareSheetOpenFailed => 'Couldn’t open sharing';
@@ -18723,7 +18758,7 @@ class L10nEn extends L10n {
 
   @override
   String plugslotsIssueNeedsApp(String version) {
-    return 'Needs DSH Go $version or later';
+    return 'Needs BordCoder $version or later';
   }
 
   @override
@@ -19397,7 +19432,7 @@ class L10nEn extends L10n {
   String get remoteErrHostNotOwned => 'Host isn’t in your DSH Remote account';
 
   @override
-  String get remoteErrUpdateNeeded => 'Version mismatch. Update DSH Go and the host’s remote plugin';
+  String get remoteErrUpdateNeeded => 'Version mismatch. Update BordCoder and the host’s remote plugin';
 
   @override
   String get remoteErrVersionIncompatible => 'Update DSH or the remote plugin on the host';
@@ -20911,7 +20946,7 @@ class L10nEn extends L10n {
 
   @override
   String get remotePairNeedsDeepSeekBody =>
-      'Sign in to DeepSeek in DSH Go first.\n\nPairing only sends your account ID to label this phone—never your password, cookie, or token.';
+      'Sign in to DeepSeek in BordCoder first.\n\nPairing only sends your account ID to label this phone—never your password, cookie, or token.';
 
   @override
   String get remotePairScanHint => 'Scan the pairing QR code in your computer’s Remote plugin';
@@ -21017,7 +21052,7 @@ class L10nEn extends L10n {
   String get remotePairScanAgain => 'Scan again';
 
   @override
-  String get remotePairErrInvalidCode => 'That isn’t a DSH Go pairing code';
+  String get remotePairErrInvalidCode => 'That isn’t a BordCoder pairing code';
 
   @override
   String get remotePairErrOtherServer => 'This code is from another Remote server';
@@ -21164,7 +21199,7 @@ class L10nEn extends L10n {
 
   @override
   String get riskPetOverlayBody =>
-      'Allow “Display over other apps” for DSH Go in settings so your pet can appear over other apps.';
+      'Allow “Display over other apps” for BordCoder in settings so your pet can appear over other apps.';
 
   @override
   String get riskPetOverlayAction => 'Open settings';
@@ -21180,19 +21215,19 @@ class L10nEn extends L10n {
 
   @override
   String askAiAboutApp(String question) {
-    return 'About the DSH Go app: $question';
+    return 'About the BordCoder app: $question';
   }
 
   @override
   String askAiWithGuide(String question) {
-    return 'About the DSH Go app: $question\nPlease answer from the attached guide.';
+    return 'About the BordCoder app: $question\nPlease answer from the attached guide.';
   }
 
   @override
-  String get askAiNoGuide => 'This host doesn’t have the DSH Go guide, so answers may be off';
+  String get askAiNoGuide => 'This host doesn’t have the BordCoder guide, so answers may be off';
 
   @override
-  String get askAiQuestionOverview => 'What can DSH Go do, and where should I start?';
+  String get askAiQuestionOverview => 'What can BordCoder do, and where should I start?';
 
   @override
   String get askAiQuestionPhoneControl => 'How does phone control work, and what are the risks?';
@@ -22104,7 +22139,7 @@ class L10nEn extends L10n {
 
   @override
   String get shellUsageTermsBody =>
-      'DSH Go is an unofficial open-source app built on DeepSeek Harness (AGPL-3.0). Models, remote hosts, and plugins use their own terms.';
+      'BordCoder is an unofficial open-source app built on DeepSeek Harness (AGPL-3.0). Models, remote hosts, and plugins use their own terms.';
 
   @override
   String get shellUsageDisclaimerTitle => 'Risks and disclaimer';
@@ -22828,7 +22863,7 @@ class L10nEn extends L10n {
 
   @override
   String shellSkillInstallPrompt(String skill) {
-    return 'Install the DSH Go interface skill $skill on this host:';
+    return 'Install the BordCoder interface skill $skill on this host:';
   }
 
   @override
@@ -23345,37 +23380,37 @@ class L10nEn extends L10n {
     String _temp0 = intl.Intl.pluralLogic(
       hours,
       locale: localeName,
-      other: 'I’ve kept you company in DSH Go for $hours hours now~',
-      one: 'I’ve kept you company in DSH Go for an hour now~',
-      zero: 'I’ve kept you company in DSH Go for half an hour now~',
+      other: 'I’ve kept you company in BordCoder for $hours hours now~',
+      one: 'I’ve kept you company in BordCoder for an hour now~',
+      zero: 'I’ve kept you company in BordCoder for half an hour now~',
     );
     return '$_temp0';
   }
 
   @override
   String get starPromptBody =>
-      'DSH Go is free and open source. If it’s made your phone a little nicer to use, please give it a Star — it means so much to this little whale!';
+      'BordCoder is free and open source. If it’s made your phone a little nicer to use, please give it a Star — it means so much to this little whale!';
 
   @override
   String get starPromptPlea => 'Pretty please~ It really matters!!';
 
   @override
   String get starPromptBody2 =>
-      'Looks like you like it here! A Star takes a few seconds, helps more people find DSH Go, and keeps this little whale going!';
+      'Looks like you like it here! A Star takes a few seconds, helps more people find BordCoder, and keeps this little whale going!';
 
   @override
   String get starPromptPlea2 => 'Just one star from you~';
 
   @override
   String get starPromptBody3 =>
-      'DSH Go is free, with no ads — Stars are how more people get to see it. If it’s helped you, would you give this little whale a star?';
+      'BordCoder is free, with no ads — Stars are how more people get to see it. If it’s helped you, would you give this little whale a star?';
 
   @override
   String get starPromptPlea3 => 'Waiting here with hopeful eyes~';
 
   @override
   String get starPromptBody4 =>
-      'I’ve been here all along. If DSH Go is something you open every day now, a Star is the best thank-you its author could get.';
+      'I’ve been here all along. If BordCoder is something you open every day now, a Star is the best thank-you its author could get.';
 
   @override
   String get starPromptPlea4 => 'Pretty please, just one tap~';
@@ -23397,14 +23432,14 @@ class L10nEn extends L10n {
   String get starPromptLater => 'Maybe later';
 
   @override
-  String get starSettingsTitle => 'Star DSH Go on GitHub';
+  String get starSettingsTitle => 'Star BordCoder on GitHub';
 
   @override
-  String get starMonthTitle => 'DSH Go is one month old⁠~';
+  String get starMonthTitle => 'BordCoder is one month old⁠~';
 
   @override
   String get starMonthBody =>
-      'In its first month of public beta, DSH Go shipped 20+ releases and loads of new features, and it’s still free and open source. The more Stars, the more people find it — on its one-month birthday, would you give it one?';
+      'In its first month of public beta, BordCoder shipped 20+ releases and loads of new features, and it’s still free and open source. The more Stars, the more people find it — on its one-month birthday, would you give it one?';
 
   @override
   String get starMonthPlea =>
@@ -23438,7 +23473,7 @@ class L10nEn extends L10n {
       'Startup token received, but the local service port isn\'t ready. Check the logs.';
 
   @override
-  String get stateDiagnosticsSubject => 'DSH Go diagnostics bundle';
+  String get stateDiagnosticsSubject => 'BordCoder diagnostics bundle';
 
   @override
   String get stateStoragePermission => 'No storage permission to save to Downloads';
@@ -24766,7 +24801,7 @@ class L10nEn extends L10n {
   String get systemActionsWaitingEngine => 'On, waiting for the local engine';
 
   @override
-  String get systemActionsOffScreen => 'On, works once you\'re back in DSH Go';
+  String get systemActionsOffScreen => 'On, works once you\'re back in BordCoder';
 
   @override
   String get systemActionsConnecting => 'Connecting';
@@ -24787,11 +24822,11 @@ class L10nEn extends L10n {
   String get systemActionsRemoteHint => 'System actions only work in the local engine\'s chats';
 
   @override
-  String get systemActionsOnScreenTitle => 'Only works with DSH Go on screen';
+  String get systemActionsOnScreenTitle => 'Only works with BordCoder on screen';
 
   @override
   String get systemActionsOnScreenBody =>
-      'The system blocks background apps from running these. After opening another app, the AI pauses until you return to DSH Go.';
+      'The system blocks background apps from running these. After opening another app, the AI pauses until you return to BordCoder.';
 
   @override
   String get systemActionsCanTitle => 'What it can do';
@@ -24898,7 +24933,7 @@ class L10nEn extends L10n {
 
   @override
   String get systemActionsDisclosureWhenBody =>
-      'Only when needed in chat while DSH Go is on screen. Asks each time by default, except in Full access chats.';
+      'Only when needed in chat while BordCoder is on screen. Asks each time by default, except in Full access chats.';
 
   @override
   String get systemActionsDisclosureWhoTitle => 'Who gets what';
@@ -24924,7 +24959,7 @@ class L10nEn extends L10n {
 
   @override
   String get systemActionsHandoffNote =>
-      'Return to DSH Go and tap “Continue” when done. This only confirms you’re ready—the AI can’t see what happened in other apps.';
+      'Return to BordCoder and tap “Continue” when done. This only confirms you’re ready—the AI can’t see what happened in other apps.';
 
   @override
   String get systemActionsHandoffFailed => 'That didn’t go through. Tap again if the prompt is still visible.';
@@ -24954,7 +24989,7 @@ class L10nEn extends L10n {
   String get systemActionsResultUnsupported => 'HarmonyOS doesn\'t support this action. Nothing ran.';
 
   @override
-  String get systemActionsResultOffScreen => 'DSH Go wasn\'t on screen. Nothing ran.';
+  String get systemActionsResultOffScreen => 'BordCoder wasn\'t on screen. Nothing ran.';
 
   @override
   String get systemActionsResultUnavailable =>
@@ -24978,6 +25013,89 @@ class L10nEn extends L10n {
   @override
   String get searchKwSystemActions =>
       'phone control,control phone,open app,open link,calendar,dialer,share,navigation,notification,clipboard,hand back,alarm,timer';
+
+  @override
+  String get tabTasks => 'Tasks';
+
+  @override
+  String get tabSchedules => 'Schedule';
+
+  @override
+  String get tabDiscover => 'Discover';
+
+  @override
+  String get tabProfile => 'Me';
+
+  @override
+  String get schedulesViewTasks => 'Tasks';
+
+  @override
+  String get schedulesViewResults => 'Results';
+
+  @override
+  String get schedulesResultsEmpty => 'No results yet';
+
+  @override
+  String get schedulesResultsEmptyHint => 'A scheduled task\'s result appears in the conversation it was sent to';
+
+  @override
+  String get schedulesResultsReadFailed => 'Couldn\'t read the results';
+
+  @override
+  String get discoverLibrary => 'Library';
+
+  @override
+  String get discoverLibraryHint => 'Every feature and tool';
+
+  @override
+  String get discoverExperts => 'Experts';
+
+  @override
+  String get discoverExpertsHint => 'Agent presets and how they work';
+
+  @override
+  String get discoverSkillsHint => 'Use skills in a conversation';
+
+  @override
+  String get discoverConnectors => 'Connectors';
+
+  @override
+  String get discoverConnectorsHint => 'Installed plugins and the marketplace';
+
+  @override
+  String get discoverProjects => 'Projects';
+
+  @override
+  String get discoverProjectsHint => 'Workspaces and folders';
+
+  @override
+  String get profileBalance => 'My balance';
+
+  @override
+  String get profileBalanceHint => 'Sign-in, balance and top-up';
+
+  @override
+  String get profileTheme => 'Theme';
+
+  @override
+  String get profilePreferences => 'Preferences';
+
+  @override
+  String get profileStorage => 'Storage';
+
+  @override
+  String get profileStorageHint => 'On-device engine and free space';
+
+  @override
+  String profileStorageFree(int gb) {
+    return '$gb GB free';
+  }
+
+  @override
+  String get profileDevices => 'Smart device';
+
+  @override
+  String get profileVersion => 'Version';
 
   @override
   String get tavernTitle => 'Tavern';
@@ -26110,7 +26228,7 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get tavernStorybookMadeWith => 'Written in the DSH Go tavern';
+  String get tavernStorybookMadeWith => 'Written in the BordCoder tavern';
 
   @override
   String get tavernStorybookContents => 'Contents';
@@ -29057,7 +29175,7 @@ class L10nEn extends L10n {
 
   @override
   String get updateSettingsOpenFailedMessage =>
-      'Allow “Install unknown apps” in Settings → Apps → DSH Go, then return to install.';
+      'Allow “Install unknown apps” in Settings → Apps → BordCoder, then return to install.';
 
   @override
   String get updateInstallCancelled => 'Installation cancelled';
@@ -29142,7 +29260,7 @@ class L10nEn extends L10n {
   String get updateNoReleaseNotes => 'No release notes for this version.';
 
   @override
-  String get updateInstallKeepsData => 'DSH Go closes to install. Your chats and settings stay.';
+  String get updateInstallKeepsData => 'BordCoder closes to install. Your chats and settings stay.';
 
   @override
   String get updateNoCompatiblePackage => 'No package for this phone';
@@ -29177,7 +29295,7 @@ class L10nEn extends L10n {
   String get updateReadyToInstall => 'Verified and ready to install.';
 
   @override
-  String get updateAllowInstall => 'Allow DSH Go to install apps';
+  String get updateAllowInstall => 'Allow BordCoder to install apps';
 
   @override
   String get updateAllowInstallMessage =>
@@ -29251,7 +29369,7 @@ class L10nEn extends L10n {
   String get usageStatsTitle => 'Send anonymous usage stats';
 
   @override
-  String get usageStatsSection => 'Improve DSH Go';
+  String get usageStatsSection => 'Improve BordCoder';
 
   @override
   String get usageStatsFooter =>
@@ -29261,7 +29379,7 @@ class L10nEn extends L10n {
   String get usageNoticeBody => 'No chats or personal info.\nTurn off anytime.';
 
   @override
-  String get usageUpgradeNotice => 'New: anonymous usage stats to help improve DSH Go.\nNo chats or personal info.';
+  String get usageUpgradeNotice => 'New: anonymous usage stats to help improve BordCoder.\nNo chats or personal info.';
 
   @override
   String get usageV4Welcome => 'Daily feature and token summaries. No chats. Turn off anytime.';
@@ -30009,7 +30127,7 @@ class L10nEn extends L10n {
   String get viewTipKeyboard => 'With a keyboard: Ctrl+Enter sends, Esc twice stops';
 
   @override
-  String get viewTipShareIn => 'Share text or images from another app to DSH Go to start a chat';
+  String get viewTipShareIn => 'Share text or images from another app to BordCoder to start a chat';
 
   @override
   String get viewTipShareSelect => 'When sharing a chat, long-press and slide to pick several messages at once';
@@ -30250,7 +30368,7 @@ class L10nEn extends L10n {
 
   @override
   String viewContinueHeader(String value) {
-    return '> Shared DSH Go chat · $value\n';
+    return '> Shared BordCoder chat · $value\n';
   }
 
   @override
@@ -30305,7 +30423,7 @@ class L10nEn extends L10n {
 
   @override
   String viewShareLinkText(String first, String second) {
-    return '“$first” · DSH Go chat\n$second';
+    return '“$first” · BordCoder chat\n$second';
   }
 
   @override
@@ -30324,7 +30442,7 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get viewShareFileHint => 'Replay and continue in DSH Go';
+  String get viewShareFileHint => 'Replay and continue in BordCoder';
 
   @override
   String get viewShareWebHint => 'Opens in any browser, even offline';
@@ -31478,7 +31596,7 @@ class L10nEn extends L10n {
 
   @override
   String workshopMinApp(String version) {
-    return 'Needs DSH Go $version or later.';
+    return 'Needs BordCoder $version or later.';
   }
 
   @override

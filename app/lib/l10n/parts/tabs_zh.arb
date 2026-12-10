@@ -1,0 +1,36 @@
+{
+  "tabTasks": "任务",
+  "tabSchedules": "定时任务",
+  "tabDiscover": "发现",
+  "tabProfile": "我的",
+  "schedulesViewTasks": "任务",
+  "schedulesViewResults": "结果",
+  "schedulesResultsEmpty": "暂无运行结果",
+  "schedulesResultsEmptyHint": "定时任务运行后，结果会出现在它发往的对话里",
+  "schedulesResultsReadFailed": "读取运行结果失败",
+  "discoverLibrary": "资料库",
+  "discoverLibraryHint": "全部功能与工具",
+  "discoverExperts": "专家",
+  "discoverExpertsHint": "Agent 预设与工作方式",
+  "discoverSkillsHint": "在对话里使用技能",
+  "discoverConnectors": "连接器",
+  "discoverConnectorsHint": "已安装插件与插件市场",
+  "discoverProjects": "项目",
+  "discoverProjectsHint": "工作区与目录",
+  "profileBalance": "我的余额",
+  "profileBalanceHint": "登录、余额与充值",
+  "profileTheme": "主题色",
+  "profilePreferences": "偏好设置",
+  "profileStorage": "存储空间",
+  "profileStorageHint": "本机运行环境与可用空间",
+  "profileStorageFree": "剩余 {gb} GB",
+  "@profileStorageFree": {
+    "placeholders": {
+      "gb": {
+        "type": "int"
+      }
+    }
+  },
+  "profileDevices": "智能设备",
+  "profileVersion": "当前版本"
+}

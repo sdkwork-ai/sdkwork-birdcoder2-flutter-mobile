@@ -297,7 +297,7 @@
   "featuresZonePerth": "Perth",
   "featuresScheduleCreated": "Created",
   "featuresSchedulesReadFailed": "Couldn’t load automations",
-  "featuresSchedulesEmpty": "No automations yet",
+  "featuresSchedulesEmpty": "No scheduled tasks yet",
   "featuresSchedulesEmptyHint": "Send to a chat and run automatically at the scheduled time",
   "featuresScheduleNewTask": "New automation",
   "featuresSchedulesNoMatch": "No matching automations",

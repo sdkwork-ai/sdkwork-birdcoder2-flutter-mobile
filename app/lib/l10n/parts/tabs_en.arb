@@ -1,0 +1,36 @@
+{
+  "tabTasks": "Tasks",
+  "tabSchedules": "Schedule",
+  "tabDiscover": "Discover",
+  "tabProfile": "Me",
+  "schedulesViewTasks": "Tasks",
+  "schedulesViewResults": "Results",
+  "schedulesResultsEmpty": "No results yet",
+  "schedulesResultsEmptyHint": "A scheduled task's result appears in the conversation it was sent to",
+  "schedulesResultsReadFailed": "Couldn't read the results",
+  "discoverLibrary": "Library",
+  "discoverLibraryHint": "Every feature and tool",
+  "discoverExperts": "Experts",
+  "discoverExpertsHint": "Agent presets and how they work",
+  "discoverSkillsHint": "Use skills in a conversation",
+  "discoverConnectors": "Connectors",
+  "discoverConnectorsHint": "Installed plugins and the marketplace",
+  "discoverProjects": "Projects",
+  "discoverProjectsHint": "Workspaces and folders",
+  "profileBalance": "My balance",
+  "profileBalanceHint": "Sign-in, balance and top-up",
+  "profileTheme": "Theme",
+  "profilePreferences": "Preferences",
+  "profileStorage": "Storage",
+  "profileStorageHint": "On-device engine and free space",
+  "profileStorageFree": "{gb} GB free",
+  "@profileStorageFree": {
+    "placeholders": {
+      "gb": {
+        "type": "int"
+      }
+    }
+  },
+  "profileDevices": "Smart device",
+  "profileVersion": "Version"
+}

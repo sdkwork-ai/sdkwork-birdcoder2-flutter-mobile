@@ -17,6 +17,7 @@ import '../../pets/pet_overlay_bridge.dart';
 import '../../state/adaptive_layout_state.dart';
 import '../../state/android_features.dart';
 import '../../state/drawer_view_state.dart' show drawerSelectionProvider;
+import '../../state/main_tab_state.dart' show MainTab, mainTabProvider;
 import '../../state/quick_panel_state.dart';
 import '../../state/sessions_state.dart' show currentSessionProvider;
 import '../bots/bot_alerts.dart';
@@ -51,6 +52,7 @@ import 'adaptive/adaptive_layout.dart';
 import 'adaptive/adaptive_rail.dart';
 import 'adaptive/adaptive_scaffold.dart';
 import 'drawer_drag.dart';
+import 'main_tab_bar.dart';
 import 'quick_panel.dart';
 import 'session_search_page.dart' show showSessionSearch;
 import 'sessions_drawer.dart';
@@ -72,7 +74,7 @@ import 'system_entry_host.dart';
 /// of its own. Each panel keeps the finger that moved it: neither becomes the
 /// other mid-gesture, and open, one covers the chat and the other's swipe.
 class HomeShell extends ConsumerStatefulWidget {
-  const HomeShell({super.key, this.chatBuilder, this.initiallyOpen = false});
+  const HomeShell({super.key, this.chatBuilder, this.initiallyOpen = false, this.tabs});
 
   /// Replaces [ChatScreen] (widget tests use a stand-in).
   @visibleForTesting
@@ -81,6 +83,11 @@ class HomeShell extends ConsumerStatefulWidget {
   /// Starts with the drawer fully open (goldens).
   @visibleForTesting
   final bool initiallyOpen;
+
+  /// 定时任务, 发现, 我的, in that order: the phone interface's bottom tabs
+  /// beside 任务. Null keeps the classic shell (the tablet layout, and the
+  /// existing drawer / quick-panel tests, untouched).
+  final List<Widget>? tabs;
 
   @override
   ConsumerState<HomeShell> createState() => _HomeShellState();
@@ -108,9 +115,27 @@ class _HomeShellState extends ConsumerState<HomeShell> with TickerProviderStateM
   /// 「宠物设置」 from the floating pet's menu (every tap, not deduplicated).
   StreamSubscription<void>? _petSettings;
 
+  /// The tabs that have been opened at least once: its page is built then, and
+  /// kept by the [IndexedStack] from then on.
+  final _builtTabs = <int>{};
+
+  void _selectTab(MainTab tab) {
+    if (tab == ref.read(mainTabProvider)) return;
+    FocusManager.instance.primaryFocus?.unfocus();
+    ref.read(mainTabProvider.notifier).select(tab);
+    if (tab != MainTab.tasks) {
+      _drawer.value = 0;
+      _quickPanel.value = 0;
+    }
+  }
+
   @override
   void initState() {
     super.initState();
+    assert(
+      widget.tabs == null || widget.tabs!.length == 3,
+      'three tabs beside 任务' /* l10n:keep developer-only assertion */,
+    );
     _drawer.addListener(() => _drawerOpen.value = _drawer.value > 0);
     _quickPanel.addListener(() => _quickPanelOpen.value = _quickPanel.value > 0);
     _petSettings = ref.read(petOverlayChannelProvider).settingsRequests.listen((_) {
@@ -160,6 +185,11 @@ class _HomeShellState extends ConsumerState<HomeShell> with TickerProviderStateM
   void _closeQuickPanel() => _slideClosed(_quickPanel);
 
   void _revealChat(bool animate) {
+    // A notice, a link or a shared file belongs to 任务: bring that tab back
+    // before the session it opens shows.
+    if (ref.read(mainTabProvider) != MainTab.tasks) {
+      ref.read(mainTabProvider.notifier).select(MainTab.tasks);
+    }
     for (final side in [_drawer, _quickPanel]) {
       if (side.value == 0) continue;
       if (animate) {
@@ -313,7 +343,52 @@ class _HomeShellState extends ConsumerState<HomeShell> with TickerProviderStateM
         if (mounted) _quickPanel.value = 0;
       });
     }
+    // The phone's four tabs. A wide window keeps the rail / sidebar instead:
+    // there is no bar to come back with, so 任务 is what shows.
+    final tabs = widget.tabs;
+    final tabbed = tabs != null;
+    final tab = tabbed ? ref.watch(mainTabProvider) : MainTab.tasks;
+    if (tabbed && layout.left != LeftPane.none && tab != MainTab.tasks) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) ref.read(mainTabProvider.notifier).select(MainTab.tasks);
+      });
+    }
+    if (tabbed && tab != MainTab.tasks) _builtTabs.add(tab.index);
+    // The bar hides for the keyboard, and takes the whole screen for a
+    // conversation on 任务: its composer owns the bottom there.
+    final tabBarShown =
+        tabbed &&
+        layout.left == LeftPane.none &&
+        MediaQuery.viewInsetsOf(context).bottom == 0 &&
+        !(tab == MainTab.tasks && sessionId != null);
+    // Only 任务 has the drawer and the quick panel; the other tabs are plain
+    // pages, and must not pull either by swiping across them.
+    final swipeShell = !tabbed || tab == MainTab.tasks;
     final chat = widget.chatBuilder?.call(_onMenu) ?? ChatScreen(onOpenDrawer: _onMenu, backdrop: false);
+    Widget body = chat;
+    if (tabbed) {
+      body = _MainTabBody(
+        // The page reserves the bar's room inside its own column, so the
+        // chat's composer and a page's last row both stop above the glass.
+        extraBottom: tabBarShown ? MainTabBar.reservedHeight : 0,
+        child: IndexedStack(
+          index: tab.index,
+          children: [
+            // A hidden tab keeps its state but not its tickers: a running
+            // reply's motion and a spinner stand while another tab is up.
+            for (var i = 0; i < tabs.length + 1; i++)
+              TickerMode(
+                enabled: tab.index == i,
+                child: i == 0
+                    ? chat
+                    : _builtTabs.contains(i)
+                    ? tabs[i - 1]
+                    : const SizedBox.shrink(),
+              ),
+          ],
+        ),
+      );
+    }
     // The floating pet outside the app hears every pet state.
     ref.listen<void>(petOverlayBridgeProvider, (_, _) {});
     final openSignals = Listenable.merge([_drawerOpen, _quickPanelOpen]);
@@ -322,7 +397,8 @@ class _HomeShellState extends ConsumerState<HomeShell> with TickerProviderStateM
         child: ListenableBuilder(
           listenable: openSignals,
           builder: (context, child) => PopScope(
-            canPop: !_drawerOpen.value && !_quickPanelOpen.value && !(selecting && sidebar),
+            canPop:
+                !_drawerOpen.value && !_quickPanelOpen.value && !(selecting && sidebar) && tab == MainTab.tasks,
             onPopInvokedWithResult: (didPop, _) {
               if (didPop) return;
               final selection = ref.read(drawerSelectionProvider.notifier);
@@ -330,6 +406,10 @@ class _HomeShellState extends ConsumerState<HomeShell> with TickerProviderStateM
                 _closeQuickPanel();
               } else if (selection.active) {
                 selection.end();
+              } else if (tab != MainTab.tasks) {
+                // Back from 定时任务 / 发现 / 我的 lands on 任务, as it would
+                // from the other tabs of a phone app.
+                ref.read(mainTabProvider.notifier).select(MainTab.tasks);
               } else {
                 _closeDrawer();
               }
@@ -405,8 +485,11 @@ class _HomeShellState extends ConsumerState<HomeShell> with TickerProviderStateM
                               // areas still drag. Not 对话详情 beside it: its tabs swipe.
                               // No drawer to pull while the sidebar shows.
                               behavior: HitTestBehavior.translucent,
-                              gestures: {if (!sidebar) ..._drawerGestures, if (quickPanelOn) ..._quickPanelGestures},
-                              child: chat,
+                              gestures: {
+                                if (!sidebar && swipeShell) ..._drawerGestures,
+                                if (quickPanelOn && swipeShell) ..._quickPanelGestures,
+                              },
+                              child: body,
                             ),
                             sidebar: SessionsDrawer(
                               key: const ValueKey('persistent-sidebar'),
@@ -429,6 +512,13 @@ class _HomeShellState extends ConsumerState<HomeShell> with TickerProviderStateM
                           ),
                         ),
                       ),
+                      if (tabBarShown)
+                        Positioned(
+                          left: 0,
+                          right: 0,
+                          bottom: 0,
+                          child: MainTabBar(tab: tab, onSelect: _selectTab),
+                        ),
                       Positioned.fill(
                         // The open drawer and its scrim take the swipe that pushes it
                         // back; closed, nothing here is hit.
@@ -621,6 +711,26 @@ class _DrawerOverlay extends StatelessWidget {
           ],
         );
       },
+    );
+  }
+}
+
+/// Gives the tab pages their column's own insets, plus the room the bottom bar
+/// takes while it shows. Inside [AdaptiveScaffold], which hands its body a
+/// fresh [MediaQuery] for the column; adding the inset here keeps the chat's
+/// composer and every page's last row above the glass.
+class _MainTabBody extends StatelessWidget {
+  const _MainTabBody({required this.extraBottom, required this.child});
+
+  final double extraBottom;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final media = MediaQuery.of(context);
+    return MediaQuery(
+      data: media.copyWith(padding: media.padding.copyWith(bottom: media.padding.bottom + extraBottom)),
+      child: child,
     );
   }
 }

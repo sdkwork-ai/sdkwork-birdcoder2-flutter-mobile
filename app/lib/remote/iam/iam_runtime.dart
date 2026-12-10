@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:sdkwork_iam_app_sdk/sdkwork_iam_app_sdk.dart';
 import 'package:sdkwork_iam_flutter_mobile_core/sdkwork_iam_flutter_mobile_core.dart';
 
+import 'iam_runtime_env.dart';
+
 /// Secure-storage keys of the persisted IAM session.
 ///
 /// These are session tokens and identifiers only; the public application
@@ -59,7 +61,7 @@ class IamRuntime {
   final IamFlutterMobileCoreContextStore contextStore = IamFlutterMobileCoreContextStore();
 
   /// Runtime configuration this build carries (`--dart-define-from-file`).
-  final SdkworkRuntimeEnv environment = resolveSdkworkRuntimeEnv();
+  final SdkworkRuntimeEnv environment = resolveIamRuntimeEnv();
 
   String? _bootstrapAccessToken;
   bool _initialized = false;

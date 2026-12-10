@@ -13,7 +13,10 @@ import '../../l10n/l10n.dart';
 import '../../runtime/android_background_turns.dart';
 import '../../state/sessions_state.dart';
 import '../../state/ui_mode_state.dart';
+import '../discover/discover_page.dart';
+import '../features/schedules_page.dart' show SchedulesPage;
 import '../modes/mode_switch.dart';
+import '../profile/profile_page.dart';
 import '../shell/home_shell.dart';
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
@@ -60,7 +63,12 @@ class _ModeHomeState extends ConsumerState<ModeHome> {
             key: const ValueKey(UiMode.web),
             child: widget.web?.call(_handoff) ?? WebHome(initial: _handoff),
           )
-        : KeyedSubtree(key: const ValueKey(UiMode.native), child: widget.native ?? const HomeShell());
+        : KeyedSubtree(
+            key: const ValueKey(UiMode.native),
+            child:
+                widget.native ??
+                const HomeShell(tabs: [SchedulesPage(embedded: true), DiscoverPage(), ProfilePage()]),
+          );
     // A launch into 伙伴 or 酒馆 opens that page over the home first.
     return ModeLaunch(
       child: AnimatedSwitcher(

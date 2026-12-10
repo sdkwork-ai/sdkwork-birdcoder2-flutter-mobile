@@ -5,6 +5,7 @@ import 'package:sdkwork_iam_flutter_mobile_auth/sdkwork_iam_flutter_mobile_auth.
 
 import '../../l10n/l10n.dart';
 import '../../state/locale_state.dart';
+import 'iam_auth_config.dart';
 import 'iam_auth_data_source.dart';
 import 'iam_runtime.dart';
 
@@ -17,8 +18,8 @@ import 'iam_runtime.dart';
 /// drops back here instead of showing protected data.
 final iamAuthControllerProvider = Provider<IamFlutterMobileAuthController?>((ref) {
   final runtime = ref.watch(iamRuntimeProvider).asData?.value;
-  final client = ref.watch(iamAppSdkClientProvider);
   if (runtime == null) return null;
+  final client = ref.watch(iamAppSdkClientProvider);
   return IamFlutterMobileAuthController(
     service: IamFlutterMobileAuthService(dataSource: IamAuthDataSource(client: client, runtime: runtime)),
   );
@@ -37,7 +38,14 @@ final iamAuthMessagesProvider = FutureProvider<Map<String, String>>((ref) async 
   final raw = await rootBundle.loadString(
     'packages/sdkwork_iam_flutter_mobile_auth/lib/src/i18n/$locale/iam/auth/auth.arb',
   );
-  return iamAuthMessagesFromArb(raw);
+  // The package's copy is IAM-tenant generic; the host owns the app's voice.
+  return {
+    ...iamAuthMessagesFromArb(raw),
+    'title': appL10n.iamLoginTitle,
+    'subtitle': appL10n.iamLoginSubtitle,
+    'registerTitle': appL10n.iamRegisterTitle,
+    'registerSubtitle': appL10n.iamRegisterSubtitle,
+  };
 });
 
 /// Flattens an `.arb` document into the flat key→text map the auth screens
@@ -89,7 +97,12 @@ class _IamAuthGateState extends ConsumerState<IamAuthGate> {
     if (controller == null) return const _IamAuthSplash();
     final messages = ref.watch(iamAuthMessagesProvider);
     return switch (messages) {
-      AsyncData(:final value) => _IamAuthSurface(controller: controller, messages: value, child: widget.child),
+      AsyncData(:final value) => _IamAuthSurface(
+        controller: controller,
+        messages: value,
+        runtimeConfig: ref.watch(iamAuthRuntimeConfigProvider).value ?? defaultIamAuthRuntimeConfig,
+        child: widget.child,
+      ),
       AsyncError(:final error) => _IamAuthStartupError(error: error),
       _ => const _IamAuthSplash(),
     };
@@ -99,10 +112,16 @@ class _IamAuthGateState extends ConsumerState<IamAuthGate> {
 /// Shows the product once [runtime] holds a session, and the sign-in screen
 /// otherwise.
 class _IamAuthSurface extends StatefulWidget {
-  const _IamAuthSurface({required this.controller, required this.messages, required this.child});
+  const _IamAuthSurface({
+    required this.controller,
+    required this.messages,
+    required this.runtimeConfig,
+    required this.child,
+  });
 
   final IamFlutterMobileAuthController controller;
   final Map<String, String> messages;
+  final IamFlutterMobileAuthRuntimeConfig runtimeConfig;
   final Widget child;
 
   @override
@@ -145,16 +164,54 @@ class _IamAuthSurfaceState extends State<_IamAuthSurface> {
     setState(() => _authenticated = true);
   }
 
+  /// A session confirmed from a pushed auth screen: the screen must go before
+  /// the signed-in product shows underneath it.
+  void _signedInFromRoute() {
+    if (!mounted) return;
+    Navigator.of(context).popUntil((route) => route.isFirst);
+    _signedIn();
+  }
+
   @override
   Widget build(BuildContext context) {
     if (_authenticated) return widget.child;
     return IamFlutterMobileAuthScreen(
       controller: widget.controller,
       messages: widget.messages,
+      runtimeConfig: widget.runtimeConfig,
       onSignedIn: _signedIn,
+      onOpenRegister: _openRegister,
+      onOpenForgotPassword: _openForgotPassword,
       // A login-context challenge is not a session yet: both screens must
       // share one controller (section 5.1).
       onContextSelectionRequired: (challenge) => _openContextSelection(challenge),
+    );
+  }
+
+  void _openRegister() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => IamFlutterMobileAuthRegisterScreen(
+          controller: widget.controller,
+          messages: widget.messages,
+          runtimeConfig: widget.runtimeConfig,
+          onBackToLogin: () => Navigator.of(context).maybePop(),
+          onSignedIn: _signedInFromRoute,
+          onContextSelectionRequired: _openContextSelection,
+        ),
+      ),
+    );
+  }
+
+  void _openForgotPassword() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => IamFlutterMobileAuthForgotPasswordScreen(
+          controller: widget.controller,
+          messages: widget.messages,
+          onReset: () => Navigator.of(context).maybePop(),
+        ),
+      ),
     );
   }
 
@@ -164,7 +221,7 @@ class _IamAuthSurfaceState extends State<_IamAuthSurface> {
         builder: (_) => IamFlutterMobileAuthContextSelectionScreen(
           controller: widget.controller,
           messages: widget.messages,
-          onSignedIn: _signedIn,
+          onSignedIn: _signedInFromRoute,
         ),
       ),
     );

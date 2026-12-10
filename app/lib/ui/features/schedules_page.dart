@@ -38,11 +38,18 @@ import '../common/brief_notice.dart';
 
 enum ScheduleFilter { all, active, ended }
 
+/// 定时任务's two lists: the tasks themselves, and what they delivered.
+enum ScheduleView { tasks, results }
+
 class SchedulesPage extends ConsumerStatefulWidget {
-  const SchedulesPage({super.key, this.now});
+  const SchedulesPage({super.key, this.now, this.embedded = false});
 
   /// Clock override (tests).
   final DateTime? now;
+
+  /// The 定时任务 tab: no back button, the tab's own title, and the 任务 / 结果
+  /// switch on top. The page opened from 全部功能 keeps its own frame.
+  final bool embedded;
 
   @override
   ConsumerState<SchedulesPage> createState() => _SchedulesPageState();
@@ -50,6 +57,7 @@ class SchedulesPage extends ConsumerStatefulWidget {
 
 class _SchedulesPageState extends ConsumerState<SchedulesPage> {
   ScheduleFilter _filter = ScheduleFilter.all;
+  ScheduleView _view = ScheduleView.tasks;
   final _search = TextEditingController();
   String _query = '';
 
@@ -133,9 +141,12 @@ class _SchedulesPageState extends ConsumerState<SchedulesPage> {
         ],
       );
     }
+    final results = widget.embedded && _view == ScheduleView.results;
     return AppPage.list(
-      title: l10n.featuresSchedules,
-      subtitle: Text(l10n.featuresSchedulesSubtitle),
+      title: widget.embedded ? l10n.tabSchedules : l10n.featuresSchedules,
+      subtitle: widget.embedded ? null : Text(l10n.featuresSchedulesSubtitle),
+      // A tab is the app's own root: no back button to a page that isn't there.
+      leading: widget.embedded ? const SizedBox(width: 44) : null,
       actions: [
         GlassIconButton(
           icon: AppIcons.add,
@@ -144,59 +155,75 @@ class _SchedulesPageState extends ConsumerState<SchedulesPage> {
         ),
       ],
       children: [
-        // The on-device engine is suspended with the app: a remote host's tasks don't care.
-        if (!ref.watch(androidSystemFeaturesProvider) && ref.watch(activeHostProvider).isLocal)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
-            child: Text(l10n.harmonySchedulesLocal, style: Theme.of(context).textTheme.bodySmall),
-          ),
-        if (list != null && list.isNotEmpty) ...[
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-            child: SearchCapsule(
-              hint: l10n.featuresSchedulesSearch,
-              controller: _search,
-              onChanged: (v) => setState(() => _query = v),
-              onClear: () => setState(() {
-                _search.clear();
-                _query = '';
-              }),
-            ),
-          ),
+        if (widget.embedded)
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-            child: SegmentedPill<ScheduleFilter>(
+            child: SegmentedPill<ScheduleView>(
               segments: [
-                PillSegment(ScheduleFilter.all, l10n.featuresSchedulesAllCount(list.length)),
-                PillSegment(
-                  ScheduleFilter.active,
-                  l10n.featuresSchedulesActiveCount(list.where((t) => t.active).length),
-                ),
-                PillSegment(
-                  ScheduleFilter.ended,
-                  l10n.featuresSchedulesEndedCount(list.where((t) => !t.active).length),
-                ),
+                PillSegment(ScheduleView.tasks, l10n.schedulesViewTasks),
+                PillSegment(ScheduleView.results, l10n.schedulesViewResults),
               ],
-              selected: _filter,
-              onChanged: (f) => setState(() => _filter = f),
+              selected: _view,
+              onChanged: (view) => setState(() => _view = view),
+            ),
+          ),
+        if (results)
+          _ScheduleResults(now: widget.now)
+        else ...[
+          // The on-device engine is suspended with the app: a remote host's tasks don't care.
+          if (!ref.watch(androidSystemFeaturesProvider) && ref.watch(activeHostProvider).isLocal)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+              child: Text(l10n.harmonySchedulesLocal, style: Theme.of(context).textTheme.bodySmall),
+            ),
+          if (list != null && list.isNotEmpty) ...[
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+              child: SearchCapsule(
+                hint: l10n.featuresSchedulesSearch,
+                controller: _search,
+                onChanged: (v) => setState(() => _query = v),
+                onClear: () => setState(() {
+                  _search.clear();
+                  _query = '';
+                }),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              child: SegmentedPill<ScheduleFilter>(
+                segments: [
+                  PillSegment(ScheduleFilter.all, l10n.featuresSchedulesAllCount(list.length)),
+                  PillSegment(
+                    ScheduleFilter.active,
+                    l10n.featuresSchedulesActiveCount(list.where((t) => t.active).length),
+                  ),
+                  PillSegment(
+                    ScheduleFilter.ended,
+                    l10n.featuresSchedulesEndedCount(list.where((t) => !t.active).length),
+                  ),
+                ],
+                selected: _filter,
+                onChanged: (f) => setState(() => _filter = f),
+              ),
+            ),
+          ],
+          // A filter switch cross-fades the list (and its height) instead of
+          // swapping it in one frame.
+          SmoothSize(
+            duration: AppMotion.of(context, AppMotion.standard),
+            curve: AppMotion.std,
+            alignment: Alignment.topCenter,
+            child: AnimatedSwitcher(
+              duration: AppMotion.of(context, AppMotion.quick),
+              switchInCurve: AppMotion.std,
+              switchOutCurve: AppMotion.std,
+              layoutBuilder: (current, previous) =>
+                  Stack(alignment: Alignment.topCenter, children: [...previous, ?current]),
+              child: KeyedSubtree(key: ValueKey(_filter), child: body),
             ),
           ),
         ],
-        // A filter switch cross-fades the list (and its height) instead of
-        // swapping it in one frame.
-        SmoothSize(
-          duration: AppMotion.of(context, AppMotion.standard),
-          curve: AppMotion.std,
-          alignment: Alignment.topCenter,
-          child: AnimatedSwitcher(
-            duration: AppMotion.of(context, AppMotion.quick),
-            switchInCurve: AppMotion.std,
-            switchOutCurve: AppMotion.std,
-            layoutBuilder: (current, previous) =>
-                Stack(alignment: Alignment.topCenter, children: [...previous, ?current]),
-            child: KeyedSubtree(key: ValueKey(_filter), child: body),
-          ),
-        ),
       ],
     );
   }
@@ -474,6 +501,71 @@ class _ScheduleDetailPageState extends ConsumerState<ScheduleDetailPage> {
             ),
           ],
         ),
+      ],
+    );
+  }
+}
+
+/// 定时任务 › 结果: every delivered run of every task, newest first. A run
+/// opens the conversation it was delivered into; one whose conversation is
+/// gone falls back to its task.
+class _ScheduleResults extends ConsumerWidget {
+  const _ScheduleResults({this.now});
+
+  final DateTime? now;
+
+  void _open(BuildContext context, WidgetRef ref, ScheduleRunView view) {
+    final sessionId = view.run.targetSessionId ?? view.task.sessionId;
+    final known = ref.read(sessionsProvider).value?.any((s) => s.sessionId == sessionId) ?? false;
+    if (known) {
+      openSessionInChat(context, ref, sessionId);
+    } else {
+      unawaited(
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => ScheduleDetailPage(task: view.task, now: now)),
+        ),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final connected = ref.watch(activeConnectionProvider).value != null;
+    final runs = ref.watch(scheduleRunsProvider);
+    final list = runs.value;
+    if (!connected) return const FeatureOffline();
+    if (list == null && runs.hasError) {
+      return FeatureMessage.error(
+        title: l10n.schedulesResultsReadFailed,
+        error: runs.error!,
+        onRetry: () => ref.invalidate(scheduleRunsProvider),
+      );
+    }
+    if (list == null) return const FeatureLoading();
+    if (list.isEmpty) {
+      return FeatureMessage(
+        icon: AppIcons.history,
+        title: l10n.schedulesResultsEmpty,
+        body: l10n.schedulesResultsEmptyHint,
+      );
+    }
+    return ListPageCard(
+      children: [
+        for (final (i, view) in list.indexed)
+          FadeSlideIn(
+            index: i,
+            child: ListPageRow(
+              icon: view.task.recurring ? AppIcons.recurring : AppIcons.automation,
+              title: view.task.title.isEmpty ? l10n.featuresScheduleUntitled : view.task.title,
+              subtitle: switch (view.run.prompt?.trim().split('\n').first) {
+                final line? when line.isNotEmpty => line,
+                _ => scheduleSummary(view.task, now: now),
+              },
+              meta: view.run.deliveredAt == null ? null : formatWhen(view.run.deliveredAt!, now: now),
+              onTap: () => _open(context, ref, view),
+            ),
+          ),
       ],
     );
   }

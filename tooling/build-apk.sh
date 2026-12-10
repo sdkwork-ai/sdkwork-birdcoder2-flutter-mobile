@@ -145,6 +145,20 @@ for f in "${flavors[@]}"; do
   ((run)) && cmd+=("--dart-define=DSH_UPDATE_CHANNEL=run")
   ((beta)) && cmd+=("--dart-define-from-file=$beta_json")
   ((star_on)) && cmd+=("--dart-define-from-file=../tooling/star-prompt-on.json")
+  # SDKWork IAM's public application token and API origins (APP_ACCESS_TOKEN_SPEC):
+  # the login gate cannot resolve tenant/app before a session without it. A
+  # caller-supplied --dart-define-from-file in the extra flags still wins.
+  sdkwork_env=${SDKWORK_ENV_FILE:-env/sdkwork.standalone.production.json}
+  if [[ -f $APP/$sdkwork_env ]]; then
+    cmd+=("--dart-define-from-file=$sdkwork_env")
+  elif [[ -f $sdkwork_env ]]; then
+    cmd+=("--dart-define-from-file=$sdkwork_env")
+  else
+    # app/env is local by repository policy; a checkout without it still builds,
+    # and the login gate then reports the missing profile instead of failing
+    # every request.
+    echo "warning: SDKWork IAM env profile not found: $sdkwork_env (login gate will report missing configuration)" >&2
+  fi
   cmd+=("${extra[@]}")
   commands+=("$(printf '%q ' "${cmd[@]}")")
 done

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../l10n/l10n.dart';
 import '../../state/connection_state.dart';
 import '../../state/hosts_state.dart';
+import '../../state/main_tab_state.dart';
 import '../../state/sessions_state.dart';
 import '../common/feature_tile.dart';
 import '../theme/app_icons.dart';
@@ -110,6 +111,8 @@ class FeatureNote extends StatelessWidget {
 
 /// Opens [sessionId] in the chat: selects it and returns to the home page.
 void openSessionInChat(BuildContext context, WidgetRef ref, String? sessionId) {
+  // Whatever page asked for it, the conversation lives on 任务.
+  ref.read(mainTabProvider.notifier).select(MainTab.tasks);
   ref.read(currentSessionProvider.notifier).select(sessionId);
   Navigator.of(context).popUntil((route) => route.isFirst);
 }

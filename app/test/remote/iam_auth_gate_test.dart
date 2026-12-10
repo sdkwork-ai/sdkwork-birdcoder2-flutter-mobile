@@ -1,6 +1,5 @@
 import 'package:dsh_app/remote/iam/iam_runtime.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sdkwork_iam_flutter_mobile_core/sdkwork_iam_flutter_mobile_core.dart';
 
 /// The startup gate keeps protected routes unmounted until a complete
 /// dual-token session exists, and a partial or failed restore stays anonymous

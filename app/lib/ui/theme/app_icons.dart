@@ -40,6 +40,9 @@ abstract final class AppIcons {
   static const dragHandle = DshGlyphs.dotsSixVertical;
   static const swap = DshGlyphs.arrowsLeftRight;
 
+  /// 底部 tab「发现」: a grid of things to open.
+  static const discover = DshGlyphs.squaresFour;
+
   /// 终端方向键、补全面板里的回车提示。
   static const keyUp = DshGlyphs.caretUp;
   static const keyDown = DshGlyphs.caretDown;

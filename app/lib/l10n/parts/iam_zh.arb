@@ -1,0 +1,13 @@
+{
+  "iamLoginTitle": "登录 BordCoder",
+  "iamLoginSubtitle": "登录后继续你的任务和对话。",
+  "iamRegisterTitle": "注册 BordCoder 账号",
+  "iamRegisterSubtitle": "用邮箱或手机号创建账号，登录后进入主界面。",
+  "iamErrorInvalidCredentials": "账号或密码不正确",
+  "iamErrorAccountExists": "该账号已存在，登录或换一个账号试试",
+  "iamErrorPasswordPolicy": "密码需 8–64 位，且同时包含字母和数字",
+  "iamErrorCodeRequired": "请输入验证码",
+  "iamErrorRequestFailed": "请求失败，请稍后重试",
+  "iamSignOutTitle": "退出 BordCoder 账号？",
+  "iamSignOutBody": "退出后需要重新登录才能进入应用。"
+}

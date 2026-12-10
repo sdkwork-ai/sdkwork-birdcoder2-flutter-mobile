@@ -44,6 +44,44 @@ final scheduleHistoryProvider = FutureProvider.autoDispose.family<ScheduleHistor
   return client.scheduleHistory(task);
 });
 
+/// One delivered run and the task that produced it.
+class ScheduleRunView {
+  const ScheduleRunView({required this.task, required this.run});
+
+  final ScheduleTask task;
+  final ScheduleRun run;
+}
+
+/// 定时任务 › 结果: every task's delivered runs, newest first, as one list.
+///
+/// The Host keeps run history per task (`schedule/history`), so the tab reads
+/// each task's first page and merges them; the list is bounded to the latest
+/// [maxRuns] so a host with many tasks stays one page. The family above keeps
+/// a task's own page cached where it was read.
+final scheduleRunsProvider = FutureProvider.autoDispose<List<ScheduleRunView>>((ref) async {
+  const maxRuns = 50;
+  const maxTasks = 20;
+  final tasks = await ref.watch(schedulesProvider.future);
+  if (tasks == null || tasks.isEmpty) return const [];
+  // Only tasks that have delivered something carry a history; the twenty
+  // most recently run hold the latest [maxRuns] even on a busy host.
+  final ran = tasks.where((t) => t.lastDeliveredAt != null).toList()
+    ..sort((a, b) => b.lastDeliveredAt!.compareTo(a.lastDeliveredAt!));
+  final perTask = await Future.wait([
+    for (final task in ran.take(maxTasks))
+      ref
+          .watch(scheduleHistoryProvider(task).future)
+          .then((history) => [for (final run in history.runs) ScheduleRunView(task: task, run: run)]),
+  ]);
+  final runs = perTask.expand((runs) => runs).toList()
+    ..sort((a, b) {
+      final at = a.run.deliveredAt ?? a.run.scheduledAt ?? DateTime(0);
+      final bt = b.run.deliveredAt ?? b.run.scheduledAt ?? DateTime(0);
+      return bt.compareTo(at);
+    });
+  return runs.take(maxRuns).toList();
+});
+
 // ── 后台任务 ──────────────────────────────────────────────────────────────────
 
 /// A session's background jobs (`job/list`): the whole set on every change,

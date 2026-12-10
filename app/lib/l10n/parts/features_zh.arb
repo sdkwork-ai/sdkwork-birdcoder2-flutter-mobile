@@ -609,7 +609,7 @@
   "featuresZonePerth": "珀斯",
   "featuresScheduleCreated": "已创建",
   "featuresSchedulesReadFailed": "没能读取自动化任务",
-  "featuresSchedulesEmpty": "还没有自动化任务",
+  "featuresSchedulesEmpty": "暂无定时任务",
   "featuresSchedulesEmptyHint": "到点自动发进对话，替你跑一遍",
   "featuresScheduleNewTask": "新建任务",
   "featuresSchedulesNoMatch": "没有匹配的任务",
