@@ -1,4 +1,4 @@
-// Versioned runtime-owned preload. Configuration contains paths/argv only;
+﻿// Versioned runtime-owned preload. Configuration contains paths/argv only;
 // credentials and caller environments never get written into it.
 import fs from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -35,7 +35,7 @@ try {
   installLookup({ resolvConf: `${rootfs}/etc/resolv.conf`, hostsFile: `${rootfs}/etc/hosts` });
   // pnpm 11's exact environment spelling is covered by the locked-source test.
   process.env.pnpm_config_package_import_method = 'copy';
-  process.env.npm_config_package_import_method = 'copy';
+  process.env.pnpm_config_package_import_method = 'copy';
   const main = process.env.DSH_GO_DIRECT_MAIN === '1';
   delete process.env.DSH_GO_DIRECT_MAIN;
   if (main) fs.writeFileSync(`${rootfs}/tmp/dsh-web.pid`, `${process.pid}\n`, { mode: 0o600 });
