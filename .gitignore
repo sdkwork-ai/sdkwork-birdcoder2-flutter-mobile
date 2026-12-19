@@ -65,3 +65,10 @@ temp/
 coverage/
 build/
 target/
+
+# OS noise, logs and root-local env files (never commit)
+.DS_Store
+Thumbs.db
+*.log
+/.env
+/.env.*
