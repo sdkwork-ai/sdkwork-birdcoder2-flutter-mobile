@@ -1,0 +1,37 @@
+{
+  "@@locale": "es",
+  "tabTasks": "Tareas",
+  "tabSchedules": "Programación",
+  "tabDiscover": "Descubrir",
+  "tabProfile": "Mi perfil",
+  "schedulesViewTasks": "Tareas",
+  "schedulesViewResults": "Resultados",
+  "schedulesResultsEmpty": "Aún no hay resultados",
+  "schedulesResultsEmptyHint": "El resultado de una tarea programada aparece en la conversación a la que se envió",
+  "schedulesResultsReadFailed": "No se pudieron leer los resultados",
+  "discoverLibrary": "Biblioteca",
+  "discoverLibraryHint": "Todas las funciones y herramientas",
+  "discoverExperts": "Expertos",
+  "discoverExpertsHint": "Preajustes de agentes y cómo funcionan",
+  "discoverSkillsHint": "Usar habilidades en una conversación",
+  "discoverConnectors": "Conectores",
+  "discoverConnectorsHint": "Plugins instalados y la tienda",
+  "discoverProjects": "Proyectos",
+  "discoverProjectsHint": "Espacios de trabajo y carpetas",
+  "profileBalance": "Mi saldo",
+  "profileBalanceHint": "Inicio de sesión, saldo y recarga",
+  "profileTheme": "Tema",
+  "profilePreferences": "Preferencias",
+  "profileStorage": "Almacenamiento",
+  "profileStorageHint": "Motor local y espacio libre",
+  "profileStorageFree": "{gb} GB libres",
+  "@profileStorageFree": {
+    "placeholders": {
+      "gb": {
+        "type": "int"
+      }
+    }
+  },
+  "profileDevices": "Dispositivo inteligente",
+  "profileVersion": "Versión"
+}

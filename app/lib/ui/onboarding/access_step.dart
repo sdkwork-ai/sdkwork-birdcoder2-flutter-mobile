@@ -1,6 +1,5 @@
-// First run, step 3 of 4 on this phone, while the runtime unpacks
-// (docs/design/onboarding-parallel-setup.md): what BordCoder should do, then
-// each permission it needs, one at a time, then where they all ended up.
+// First run, step 3 of 4 on this phone, while the runtime unpacks: what BordCoder
+// should do, then each permission it needs, one at a time, then where they all ended up.
 
 import 'dart:async';
 

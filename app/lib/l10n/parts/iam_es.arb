@@ -1,0 +1,14 @@
+{
+  "@@locale": "es",
+  "iamLoginTitle": "Inicia sesión en BordCoder",
+  "iamLoginSubtitle": "Inicia sesión para continuar tus tareas y conversaciones.",
+  "iamRegisterTitle": "Crea una cuenta de BordCoder",
+  "iamRegisterSubtitle": "Regístrate con un correo o número de teléfono para entrar en la app.",
+  "iamErrorInvalidCredentials": "Cuenta o contraseña incorrectas",
+  "iamErrorAccountExists": "Esa cuenta ya existe. Inicia sesión o usa otra.",
+  "iamErrorPasswordPolicy": "Usa de 8 a 64 caracteres con al menos una letra y un número.",
+  "iamErrorCodeRequired": "Introduce el código de verificación.",
+  "iamErrorRequestFailed": "La solicitud falló. Inténtalo de nuevo.",
+  "iamSignOutTitle": "¿Cerrar sesión en BordCoder?",
+  "iamSignOutBody": "Tendrás que iniciar sesión de nuevo para usar la app."
+}

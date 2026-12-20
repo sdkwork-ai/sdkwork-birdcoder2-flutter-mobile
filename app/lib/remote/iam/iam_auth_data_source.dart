@@ -66,9 +66,16 @@ class IamAuthDataSource implements IamFlutterMobileAuthDataSource, IamFlutterMob
   Future<IamFlutterMobileLoginResult> signInWithPassword({
     required String password,
     required String username,
+    String? accountType,
   }) async {
     final data = await _credentialEntry(
-      () => _client.auth.sessionsCreate(_PasswordSessionCommand(password: password, username: username)),
+      () => _client.auth.sessionsCreate(
+        _PasswordSessionCommand(
+          password: password,
+          username: username,
+          loginScope: _loginScopeForAccountType(accountType),
+        ),
+      ),
     );
     final challenge = parseIamLoginContextSelectionChallenge(data);
     if (challenge != null) return IamFlutterMobileLoginContextSelectionRequiredResult(challenge);
@@ -205,6 +212,7 @@ class IamAuthDataSource implements IamFlutterMobileAuthDataSource, IamFlutterMob
   Future<IamFlutterMobileLoginResult> signInWithCode({
     required String account,
     required String code,
+    String? accountType,
   }) {
     // The generated IAM app SDK's `sessions.create` command has no code field,
     // so this build never advertises code login; a caller reaching here is a
@@ -237,15 +245,25 @@ String iamAuthErrorText(Object error) {
 /// rejects a credential-entry body that carries a context selector field at
 /// all, even null. This override sends only the fields the grant uses.
 class _PasswordSessionCommand extends AppbaseSessionCreateCommand {
-  _PasswordSessionCommand({super.password, super.username}) : super(grantType: 'password');
+  _PasswordSessionCommand({super.password, super.username, super.loginScope}) : super(grantType: 'password');
 
   @override
   Map<String, dynamic> toJson() => <String, dynamic>{
     'grantType': grantType!,
     'username': username!,
     'password': password!,
+    if (loginScope != null) 'loginScope': loginScope,
   };
 }
+
+/// Maps the wire account type chosen on the sign-in form to the session
+/// command's login scope; unknown or absent leaves the server default.
+String? _loginScopeForAccountType(String? accountType) =>
+    switch (accountType?.trim().toLowerCase()) {
+      'enterprise' => 'ORGANIZATION',
+      'personal' => 'TENANT',
+      _ => null,
+    };
 
 /// Keeps [AppSecureStorage] (Android Keystore / HarmonyOS HUKS) as the one
 /// place session tokens are persisted, instead of a second plaintext store.

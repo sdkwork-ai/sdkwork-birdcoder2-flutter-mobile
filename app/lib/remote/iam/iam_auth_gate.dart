@@ -31,7 +31,8 @@ final iamAuthMessagesProvider = FutureProvider<Map<String, String>>((ref) async 
   final language = ref.watch(appLanguageProvider);
   final locale = switch (language) {
     AppLanguage.zh => 'zh-CN',
-    AppLanguage.en => 'en-US',
+    // The IAM auth package ships zh-CN and en-US; other app languages use en-US.
+    AppLanguage.en || AppLanguage.ja || AppLanguage.ru || AppLanguage.es || AppLanguage.ko => 'en-US',
     // The system choice follows the phone's own language for this surface.
     AppLanguage.system => WidgetsBinding.instance.platformDispatcher.locale.languageCode == 'zh' ? 'zh-CN' : 'en-US',
   };

@@ -1,0 +1,14 @@
+{
+  "@@locale": "ja",
+  "iamLoginTitle": "BordCoder にサインイン",
+  "iamLoginSubtitle": "サインインしてタスクと会話を続けましょう。",
+  "iamRegisterTitle": "BordCoder アカウントを作成",
+  "iamRegisterSubtitle": "メールアドレスまたは電話番号で登録してアプリを始めましょう。",
+  "iamErrorInvalidCredentials": "アカウントまたはパスワードが正しくありません",
+  "iamErrorAccountExists": "そのアカウントはすでに存在します。サインインするか別のアカウントを使用してください。",
+  "iamErrorPasswordPolicy": "8～64 文字で、英字と数字をそれぞれ 1 文字以上含めてください。",
+  "iamErrorCodeRequired": "認証コードを入力してください。",
+  "iamErrorRequestFailed": "リクエストに失敗しました。もう一度お試しください。",
+  "iamSignOutTitle": "BordCoder からサインアウトしますか？",
+  "iamSignOutBody": "アプリを使うには再度サインインが必要です。"
+}

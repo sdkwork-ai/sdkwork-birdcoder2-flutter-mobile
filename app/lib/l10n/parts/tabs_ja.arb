@@ -1,0 +1,37 @@
+{
+  "@@locale": "ja",
+  "tabTasks": "タスク",
+  "tabSchedules": "スケジュール",
+  "tabDiscover": "発見",
+  "tabProfile": "マイページ",
+  "schedulesViewTasks": "タスク",
+  "schedulesViewResults": "実行結果",
+  "schedulesResultsEmpty": "実行結果はまだありません",
+  "schedulesResultsEmptyHint": "スケジュールタスクの結果は、送信先の会話に表示されます",
+  "schedulesResultsReadFailed": "実行結果を読み込めませんでした",
+  "discoverLibrary": "ライブラリ",
+  "discoverLibraryHint": "すべての機能とツール",
+  "discoverExperts": "エキスパート",
+  "discoverExpertsHint": "エージェントプリセットとその仕組み",
+  "discoverSkillsHint": "会話でスキルを使う",
+  "discoverConnectors": "コネクタ",
+  "discoverConnectorsHint": "インストール済みプラグインとマーケット",
+  "discoverProjects": "プロジェクト",
+  "discoverProjectsHint": "ワークスペースとフォルダー",
+  "profileBalance": "残高",
+  "profileBalanceHint": "ログイン、残高、チャージ",
+  "profileTheme": "テーマ",
+  "profilePreferences": "設定",
+  "profileStorage": "ストレージ",
+  "profileStorageHint": "オンデバイスエンジンと空き容量",
+  "profileStorageFree": "空き {gb} GB",
+  "@profileStorageFree": {
+    "placeholders": {
+      "gb": {
+        "type": "int"
+      }
+    }
+  },
+  "profileDevices": "スマートデバイス",
+  "profileVersion": "バージョン"
+}

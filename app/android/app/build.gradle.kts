@@ -31,7 +31,7 @@ val variantSuffix = when {
     sideBuild -> ".test"
     else -> ""
 }
-// Static shortcuts name their target package literally; side/run release
+// Static shortcuts name their target package literally; side/run
 // resources get a copy naming their own, and run builds also get a distinct
 // warm amber adaptive-icon background (registered further down).
 abstract class VariantResources : DefaultTask() {
@@ -87,6 +87,8 @@ abstract class VariantResources : DefaultTask() {
 val runtimeOut = rootProject.file("../../runtime/out")
 // libtawcroot.so for the opt-in tawcroot launch method (runtime/tawcroot/build.py; missing = unavailable).
 val tawcrootOut = rootProject.file("../../runtime/out-tawcroot")
+// libdsh-pty.so for interactive UID 0 PTY sessions (runtime/root-pty/build.py; missing = unavailable).
+val rootPtyOut = rootProject.file("../../runtime/out-root-pty")
 
 // versionCode is the build minute, same encoding as tooling/build_number.py:
 // (year - 2026) * 10^8 + MMDDhhmm at UTC+8. tooling/build-apk.sh passes it as
@@ -148,6 +150,7 @@ android {
     sourceSets {
         getByName("main") {
             jniLibs.srcDir(File(tawcrootOut, "jniLibs"))
+            jniLibs.srcDir(File(rootPtyOut, "jniLibs"))
         }
         getByName("arm64") {
             assets.srcDir(File(runtimeOut, "arm64-v8a/assets"))
@@ -170,7 +173,7 @@ android {
             // Dart uses the Sherpa C API; the C++ wrapper has no app consumer.
             excludes += "lib/*/libsherpa-onnx-cxx-api.so"
             // Keep the Termux binaries byte-identical to runtime/out (their hashes are in the manifest).
-            keepDebugSymbols += listOf("**/libproot.so", "**/libproot-loader.so", "**/libtalloc.so", "**/libandroid-shmem.so", "**/libtawcroot.so")
+            keepDebugSymbols += listOf("**/libproot.so", "**/libproot-loader.so", "**/libtalloc.so", "**/libandroid-shmem.so", "**/libtawcroot.so", "**/libdsh-pty.so")
         }
         // BouncyCastle's Picnic signature tables (1.2 MB compressed): nothing here registers the PQC provider.
         resources.excludes += listOf(
@@ -234,6 +237,12 @@ flutter {
     source = "../.."
 }
 
+// bcpkix asks for [1.81,1.82) of these, which takes a version listing from Maven Central on
+// every fresh build and fails the build when that one request does.
+configurations.configureEach {
+    resolutionStrategy.force("org.bouncycastle:bcutil-jdk15to18:1.81", "org.bouncycastle:bcprov-jdk15to18:1.81")
+}
+
 // Local JVM tests need the desktop JNI library, not Android's classes.jar.
 configurations.matching { it.name.endsWith("UnitTestRuntimeClasspath") }.configureEach {
     exclude(group = "com.microsoft.onnxruntime", module = "onnxruntime-android")
@@ -274,8 +283,8 @@ if (variantSuffix.isNotEmpty()) {
         generateRunIconBackground.set(runBuild)
         outputDir.set(layout.buildDirectory.dir(if (runBuild) "generated/run-res" else "generated/side-res"))
     }
-    // Generated resources sit above main's; only release builds may be side/run builds.
-    androidComponents.onVariants(androidComponents.selector().withBuildType("release")) { variant ->
+    // Generated resources sit above main's for every side/run variant.
+    androidComponents.onVariants(androidComponents.selector().all()) { variant ->
         variant.sources.res?.addGeneratedSourceDirectory(variantResources, VariantResources::outputDir)
     }
 }

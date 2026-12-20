@@ -165,7 +165,6 @@ final class PetOverlayFrameRenderer {
   }
 
   private static var pausedLine: String {
-    Locale.preferredLanguages.first?.hasPrefix("zh") == true
-      ? "已暂停 · 返回 BordCoder 继续或停止" : "Paused · Return to BordCoder to continue or stop"
+    AppLocalizer.string("Paused · Return to BordCoder to continue or stop")
   }
 }

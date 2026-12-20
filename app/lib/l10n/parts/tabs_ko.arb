@@ -1,0 +1,37 @@
+{
+  "@@locale": "ko",
+  "tabTasks": "작업",
+  "tabSchedules": "예약 작업",
+  "tabDiscover": "탐색",
+  "tabProfile": "내 정보",
+  "schedulesViewTasks": "작업",
+  "schedulesViewResults": "결과",
+  "schedulesResultsEmpty": "아직 실행 결과가 없습니다",
+  "schedulesResultsEmptyHint": "예약 작업의 결과는 전송된 대화에 표시됩니다",
+  "schedulesResultsReadFailed": "실행 결과를 읽지 못했습니다",
+  "discoverLibrary": "라이브러리",
+  "discoverLibraryHint": "모든 기능과 도구",
+  "discoverExperts": "전문가",
+  "discoverExpertsHint": "에이전트 프리셋과 동작 방식",
+  "discoverSkillsHint": "대화에서 스킬 사용하기",
+  "discoverConnectors": "커넥터",
+  "discoverConnectorsHint": "설치된 플러그인과 마켓",
+  "discoverProjects": "프로젝트",
+  "discoverProjectsHint": "작업 공간과 폴더",
+  "profileBalance": "내 잔액",
+  "profileBalanceHint": "로그인, 잔액 및 충전",
+  "profileTheme": "테마",
+  "profilePreferences": "환경설정",
+  "profileStorage": "저장 공간",
+  "profileStorageHint": "온디바이스 엔진과 여유 공간",
+  "profileStorageFree": "{gb} GB 여유",
+  "@profileStorageFree": {
+    "placeholders": {
+      "gb": {
+        "type": "int"
+      }
+    }
+  },
+  "profileDevices": "스마트 기기",
+  "profileVersion": "버전"
+}

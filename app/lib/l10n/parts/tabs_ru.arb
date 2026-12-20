@@ -1,0 +1,37 @@
+{
+  "@@locale": "ru",
+  "tabTasks": "Задачи",
+  "tabSchedules": "Расписание",
+  "tabDiscover": "Обзор",
+  "tabProfile": "Профиль",
+  "schedulesViewTasks": "Задачи",
+  "schedulesViewResults": "Результаты",
+  "schedulesResultsEmpty": "Результатов пока нет",
+  "schedulesResultsEmptyHint": "Результат задачи по расписанию появляется в чате, куда она отправлена",
+  "schedulesResultsReadFailed": "Не удалось загрузить результаты",
+  "discoverLibrary": "Библиотека",
+  "discoverLibraryHint": "Все функции и инструменты",
+  "discoverExperts": "Эксперты",
+  "discoverExpertsHint": "Пресеты агентов и принцип работы",
+  "discoverSkillsHint": "Использование навыков в чате",
+  "discoverConnectors": "Коннекторы",
+  "discoverConnectorsHint": "Установленные плагины и маркетплейс",
+  "discoverProjects": "Проекты",
+  "discoverProjectsHint": "Рабочие пространства и папки",
+  "profileBalance": "Мой баланс",
+  "profileBalanceHint": "Вход, баланс и пополнение",
+  "profileTheme": "Тема",
+  "profilePreferences": "Настройки",
+  "profileStorage": "Хранилище",
+  "profileStorageHint": "Локальный движок и свободное место",
+  "profileStorageFree": "Свободно {gb} ГБ",
+  "@profileStorageFree": {
+    "placeholders": {
+      "gb": {
+        "type": "int"
+      }
+    }
+  },
+  "profileDevices": "Умные устройства",
+  "profileVersion": "Версия"
+}

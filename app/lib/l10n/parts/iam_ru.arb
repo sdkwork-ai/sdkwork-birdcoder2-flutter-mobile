@@ -1,0 +1,14 @@
+{
+  "@@locale": "ru",
+  "iamLoginTitle": "Вход в BordCoder",
+  "iamLoginSubtitle": "Войдите, чтобы продолжить работу с задачами и чатами.",
+  "iamRegisterTitle": "Создать аккаунт BordCoder",
+  "iamRegisterSubtitle": "Зарегистрируйтесь по email или номеру телефона, чтобы войти в приложение.",
+  "iamErrorInvalidCredentials": "Неверный аккаунт или пароль",
+  "iamErrorAccountExists": "Такой аккаунт уже существует. Войдите или используйте другой.",
+  "iamErrorPasswordPolicy": "Используйте 8–64 символа, как минимум одну букву и одну цифру.",
+  "iamErrorCodeRequired": "Введите код подтверждения.",
+  "iamErrorRequestFailed": "Запрос не выполнен. Попробуйте снова.",
+  "iamSignOutTitle": "Выйти из BordCoder?",
+  "iamSignOutBody": "Для использования приложения потребуется войти снова."
+}

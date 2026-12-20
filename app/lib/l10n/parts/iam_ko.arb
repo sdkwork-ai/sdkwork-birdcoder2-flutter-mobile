@@ -1,0 +1,14 @@
+{
+  "@@locale": "ko",
+  "iamLoginTitle": "BordCoder 로그인",
+  "iamLoginSubtitle": "로그인하여 작업과 대화를 이어가세요.",
+  "iamRegisterTitle": "BordCoder 계정 만들기",
+  "iamRegisterSubtitle": "이메일 또는 휴대폰 번호로 가입하여 앱을 시작하세요.",
+  "iamErrorInvalidCredentials": "계정 또는 비밀번호가 올바르지 않습니다",
+  "iamErrorAccountExists": "이미 존재하는 계정입니다. 로그인하거나 다른 계정을 사용하세요.",
+  "iamErrorPasswordPolicy": "8~64자이며 영문자와 숫자를 각각 하나 이상 포함해야 합니다.",
+  "iamErrorCodeRequired": "인증 코드를 입력하세요.",
+  "iamErrorRequestFailed": "요청에 실패했습니다. 다시 시도하세요.",
+  "iamSignOutTitle": "BordCoder에서 로그아웃하시겠습니까?",
+  "iamSignOutBody": "앱을 사용하려면 다시 로그인해야 합니다."
+}

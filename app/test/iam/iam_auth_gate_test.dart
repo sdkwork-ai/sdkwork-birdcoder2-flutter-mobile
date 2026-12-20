@@ -59,7 +59,11 @@ class _FakeSource implements IamFlutterMobileAuthDataSource, IamFlutterMobileAut
   );
 
   @override
-  Future<IamFlutterMobileLoginResult> signInWithPassword({required String password, required String username}) async {
+  Future<IamFlutterMobileLoginResult> signInWithPassword({
+    required String password,
+    required String username,
+    String? accountType,
+  }) async {
     if (password != 'secret') throw StateError('invalid credentials');
     _session = _open(username);
     return IamFlutterMobileLoginSessionResult(_session!);
@@ -72,7 +76,11 @@ class _FakeSource implements IamFlutterMobileAuthDataSource, IamFlutterMobileAut
   }
 
   @override
-  Future<IamFlutterMobileLoginResult> signInWithCode({required String account, required String code}) {
+  Future<IamFlutterMobileLoginResult> signInWithCode({
+    required String account,
+    required String code,
+    String? accountType,
+  }) {
     throw UnsupportedError('code login is not offered');
   }
 
