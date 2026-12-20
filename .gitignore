@@ -78,3 +78,7 @@ Thumbs.db
 *.log
 /.env
 /.env.*
+
+# Node dependencies and local agent scratch
+**/node_modules/
+.workbuddy-ai/
