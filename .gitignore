@@ -82,3 +82,8 @@ Thumbs.db
 # Node dependencies and local agent scratch
 **/node_modules/
 .workbuddy-ai/
+
+# IDE and package-manager local state
+.idea/
+.vscode/
+.pnpm-store/
