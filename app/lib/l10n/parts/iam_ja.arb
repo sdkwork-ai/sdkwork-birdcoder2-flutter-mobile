@@ -10,5 +10,20 @@
   "iamErrorCodeRequired": "認証コードを入力してください。",
   "iamErrorRequestFailed": "リクエストに失敗しました。もう一度お試しください。",
   "iamSignOutTitle": "BordCoder からサインアウトしますか？",
-  "iamSignOutBody": "アプリを使うには再度サインインが必要です。"
+  "iamSignOutBody": "アプリを使うには再度サインインが必要です。",
+  "iamAuthUnavailableTitle": "サインインは一時的に利用できません",
+  "iamAuthUnavailableBody": "このアプリのサインイン設定を読み込めませんでした。もう一度お試しください。",
+  "iamAuthSsoTitle": "シングルサインオンが必要です",
+  "iamAuthSsoBody": "このアプリはシングルサインオン（SSO）を使用しています。SSO でサインインしてから再試行してください。",
+  "iamErrorPersonalLoginDisabled": "このアプリでは個人アカウントのサインインが無効です。企業アカウントを使用してください。",
+  "iamErrorEnterpriseLoginDisabled": "このアプリでは企業アカウントのサインインが無効です。個人アカウントを使用してください。",
+  "iamErrorEnterpriseMembershipRequired": "このアカウントはまだ有効な組織に所属していません。管理者に連絡するか、企業認証を完了してください。",
+  "iamErrorAccountTypeInvalid": "アカウントの種類が正しくありません。もう一度選択してください。",
+  "iamErrorPersonalRegistrationDisabled": "このアプリでは個人アカウントの登録が無効です。",
+  "iamErrorEnterpriseRegistrationDisabled": "このアプリでは企業アカウントの登録が無効です。",
+  "iamErrorOrganizationNameRequired": "組織名を入力してください。",
+  "iamErrorPasswordMismatch": "パスワードが一致しません。",
+  "iamErrorInvalidCode": "認証コードが正しくないか、期限切れです。",
+  "iamErrorTooManyRequests": "試行回数が多すぎます。しばらくしてから再試行してください。",
+  "iamErrorVerificationUnavailable": "認証コードサービスは一時的に利用できません。もう一度お試しください。"
 }

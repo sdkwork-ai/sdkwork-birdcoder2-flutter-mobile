@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "kind": "sdkwork.deployment-index",
+  "application": "sdkwork-birdcoder2",
+  "defaultProfile": "standalone.development",
+  "environments": {
+    "development": {
+      "applicationOrigin": "http://127.0.0.1:3901/",
+      "cloudApiBaseUrl": "https://api-dev.birdcoder.com"
+    },
+    "test": {
+      "applicationOrigin": "https://mobile-test.birdcoder.com/",
+      "cloudApiBaseUrl": "https://api-test.birdcoder.com"
+    },
+    "staging": {
+      "applicationOrigin": "https://mobile-staging.birdcoder.com/",
+      "cloudApiBaseUrl": "https://api-staging.birdcoder.com"
+    },
+    "demo": {
+      "applicationOrigin": "https://mobile-demo.birdcoder.com/",
+      "cloudApiBaseUrl": "https://api-demo.birdcoder.com"
+    },
+    "production": {
+      "applicationOrigin": "https://mobile.birdcoder.com/",
+      "cloudApiBaseUrl": "https://api.birdcoder.com"
+    }
+  },
+  "profiles": {
+    "standalone.development": {
+      "config": "topology/standalone.development.env"
+    },
+    "standalone.test": {
+      "config": "topology/standalone.test.env"
+    },
+    "standalone.staging": {
+      "config": "topology/standalone.staging.env"
+    },
+    "standalone.demo": {
+      "config": "topology/standalone.demo.env"
+    },
+    "standalone.production": {
+      "config": "topology/standalone.production.env"
+    },
+    "cloud.development": {
+      "config": "topology/cloud.development.env"
+    },
+    "cloud.test": {
+      "config": "topology/cloud.test.env"
+    },
+    "cloud.staging": {
+      "config": "topology/cloud.staging.env"
+    },
+    "cloud.demo": {
+      "config": "topology/cloud.demo.env"
+    },
+    "cloud.production": {
+      "config": "topology/cloud.production.env"
+    }
+  }
+}

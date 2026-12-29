@@ -10,5 +10,20 @@
   "iamErrorCodeRequired": "Введите код подтверждения.",
   "iamErrorRequestFailed": "Запрос не выполнен. Попробуйте снова.",
   "iamSignOutTitle": "Выйти из BordCoder?",
-  "iamSignOutBody": "Для использования приложения потребуется войти снова."
+  "iamSignOutBody": "Для использования приложения потребуется войти снова.",
+  "iamAuthUnavailableTitle": "Вход недоступен",
+  "iamAuthUnavailableBody": "Не удалось загрузить политику входа для этого приложения. Попробуйте снова.",
+  "iamAuthSsoTitle": "Требуется единый вход",
+  "iamAuthSsoBody": "Для этого приложения требуется единый вход (SSO). Завершите вход там и попробуйте снова.",
+  "iamErrorPersonalLoginDisabled": "Вход с личным аккаунтом отключён для этого приложения. Используйте корпоративный аккаунт.",
+  "iamErrorEnterpriseLoginDisabled": "Вход с корпоративным аккаунтом отключён для этого приложения. Используйте личный аккаунт.",
+  "iamErrorEnterpriseMembershipRequired": "Этот аккаунт пока не входит ни в одну активную организацию. Обратитесь к администратору или пройдите корпоративную проверку.",
+  "iamErrorAccountTypeInvalid": "Недопустимый тип аккаунта. Выберите его снова.",
+  "iamErrorPersonalRegistrationDisabled": "Регистрация личных аккаунтов отключена для этого приложения.",
+  "iamErrorEnterpriseRegistrationDisabled": "Регистрация корпоративных аккаунтов отключена для этого приложения.",
+  "iamErrorOrganizationNameRequired": "Введите название организации.",
+  "iamErrorPasswordMismatch": "Пароли не совпадают.",
+  "iamErrorInvalidCode": "Неверный или просроченный код подтверждения.",
+  "iamErrorTooManyRequests": "Слишком много попыток. Повторите позже.",
+  "iamErrorVerificationUnavailable": "Сервис кодов подтверждения временно недоступен. Попробуйте снова."
 }

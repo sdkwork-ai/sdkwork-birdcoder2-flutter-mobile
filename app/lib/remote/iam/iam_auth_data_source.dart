@@ -11,7 +11,7 @@ import 'iam_runtime.dart';
 /// the Keystore/HUKS-backed storage the session is mirrored into.
 ///
 /// [IamRuntime.initialize] must complete before the first login screen builds,
-/// so [iamAuthGateProvider] waits for it.
+/// so `IamAuthGate` waits for it.
 final iamRuntimeProvider = FutureProvider<IamRuntime>((ref) async {
   final storage = ref.watch(credentialStorageProvider);
   final runtime = buildIamRuntime(storage);
@@ -35,16 +35,27 @@ final iamAppSdkClientProvider = Provider<SdkworkAppClient>((ref) {
   return client;
 });
 
+/// Sends a refresh-token proof and returns the refreshed session document.
+typedef IamSessionRefreshRequest = Future<Map<String, dynamic>?> Function(String refreshToken);
+
 /// [IamFlutterMobileAuthDataSource] over the generated app SDK.
 ///
 /// Credential-entry calls send only the public bootstrap `Access-Token`: no
 /// user session, API key or context-projection header may select the tenant
 /// (sdkwork-specs `IAM_LOGIN_INTEGRATION_SPEC` section 5.1).
 class IamAuthDataSource implements IamFlutterMobileAuthDataSource, IamFlutterMobileAuthExtendedDataSource {
-  IamAuthDataSource({required this._client, required this._runtime});
+  IamAuthDataSource({required SdkworkAppClient client, required IamRuntime runtime, IamSessionRefreshRequest? refreshRequest})
+    : _client = client,
+      _runtime = runtime,
+      _refreshRequest =
+          refreshRequest ??
+          ((refreshToken) async =>
+              _commandData(await client.auth.sessionsRefresh(<String, dynamic>{'refreshToken': refreshToken})));
 
   final SdkworkAppClient _client;
   final IamRuntime _runtime;
+  final IamSessionRefreshRequest _refreshRequest;
+  Future<void>? _refreshInFlight;
 
   @override
   IamFlutterMobileAuthSession? get currentSession {
@@ -67,19 +78,40 @@ class IamAuthDataSource implements IamFlutterMobileAuthDataSource, IamFlutterMob
     required String password,
     required String username,
     String? accountType,
-  }) async {
-    final data = await _credentialEntry(
+  }) => _sessionResult(
+    _credentialEntry(
       () => _client.auth.sessionsCreate(
-        _PasswordSessionCommand(
+        _SessionCreateCommand(
+          grantType: 'password',
           password: password,
           username: username,
           loginScope: _loginScopeForAccountType(accountType),
         ),
       ),
+    ),
+  );
+
+  @override
+  Future<IamFlutterMobileLoginResult> signInWithCode({
+    required String account,
+    required String code,
+    String? accountType,
+  }) async {
+    final target = account.trim();
+    final isEmail = target.contains('@');
+    return _sessionResult(
+      _credentialEntry(
+        () => _client.auth.sessionsCreate(
+          _SessionCreateCommand(
+            grantType: isEmail ? 'email_code' : 'phone_code',
+            email: isEmail ? target : null,
+            phone: isEmail ? null : target,
+            code: code.trim(),
+            loginScope: _loginScopeForAccountType(accountType),
+          ),
+        ),
+      ),
     );
-    final challenge = parseIamLoginContextSelectionChallenge(data);
-    if (challenge != null) return IamFlutterMobileLoginContextSelectionRequiredResult(challenge);
-    return IamFlutterMobileLoginSessionResult(await _commit(data));
   }
 
   @override
@@ -97,16 +129,21 @@ class IamAuthDataSource implements IamFlutterMobileAuthDataSource, IamFlutterMob
   }
 
   @override
-  Future<void> requestPasswordResetCode(String account) =>
-      _client.auth.passwordResetRequestsCreate(<String, dynamic>{'account': account});
+  Future<void> requestPasswordResetCode(String account) async {
+    await _credentialRequest(() => _client.auth.passwordResetRequestsCreate(<String, dynamic>{'account': account.trim()}));
+  }
 
   @override
-  Future<void> resetPassword(IamFlutterMobileAuthResetDraft draft) => _client.auth.passwordResetsCreate(<String, dynamic>{
-    'account': draft.account.trim(),
-    'code': draft.code.trim(),
-    'confirmPassword': draft.confirmPassword,
-    'newPassword': draft.newPassword,
-  });
+  Future<void> resetPassword(IamFlutterMobileAuthResetDraft draft) async {
+    await _credentialRequest(
+      () => _client.auth.passwordResetsCreate(<String, dynamic>{
+        'account': draft.account.trim(),
+        'code': draft.code.trim(),
+        'confirmPassword': draft.confirmPassword,
+        'newPassword': draft.newPassword,
+      }),
+    );
+  }
 
   @override
   Future<void> signOut() async {
@@ -120,14 +157,61 @@ class IamAuthDataSource implements IamFlutterMobileAuthDataSource, IamFlutterMob
         ..setAuthToken(current.authToken!);
     }
     try {
-      await _client.auth.sessionsCurrentDelete();
+      final refreshToken = current?.refreshToken?.trim();
+      if (refreshToken != null && refreshToken.isNotEmpty) {
+        await _client.auth.sessionsCurrentLogout(SessionsCurrentLogoutRequest(refreshToken: refreshToken));
+      } else {
+        await _client.auth.sessionsCurrentDelete();
+      }
     } catch (_) {
-      // Local credentials are cleared even when server-side sign-out fails.
+      try {
+        await _client.auth.sessionsCurrentDelete();
+      } catch (_) {
+        // Local credentials are cleared even when server-side sign-out fails.
+      }
     }
     await _runtime.clearSession();
     _client
       ..setAccessToken(_runtime.bootstrapAccessToken ?? '')
       ..setAuthToken('');
+  }
+
+  /// Rotates the session through the refresh operation and commits the
+  /// resulting dual-token session. Concurrent callers share one refresh.
+  Future<void> refreshSession() {
+    final existing = _refreshInFlight;
+    if (existing != null) return existing;
+    late final Future<void> tracked;
+    tracked = _refreshSession().whenComplete(() {
+      if (identical(_refreshInFlight, tracked)) _refreshInFlight = null;
+    });
+    _refreshInFlight = tracked;
+    return tracked;
+  }
+
+  Future<void> _refreshSession() async {
+    final current = _runtime.contextStore.current;
+    final refreshToken = current?.refreshToken?.trim();
+    if (current == null || !current.isComplete || refreshToken == null || refreshToken.isEmpty) {
+      throw StateError('No refresh token is available to rotate the session.');
+    }
+    final data = await _refreshRequest(refreshToken);
+    if (data == null) throw StateError('The refresh response carried no data object.');
+    final payload = Map<String, dynamic>.from(data);
+    final returnedRefreshToken = (payload['refreshToken'] ?? payload['refresh_token'])?.toString().trim();
+    if (returnedRefreshToken == null || returnedRefreshToken.isEmpty) {
+      // A rotated token response without a new refresh credential keeps the
+      // current one (section 5).
+      payload['refreshToken'] = refreshToken;
+    }
+    await _commit(payload);
+  }
+
+  Future<IamFlutterMobileLoginResult> _sessionResult(Future<Map<String, dynamic>> pending) async {
+    final data = await pending;
+    final challenge = parseIamLoginContextSelectionChallenge(data);
+    if (challenge != null) return IamFlutterMobileLoginContextSelectionRequiredResult(challenge);
+    return IamFlutterMobileLoginSessionResult(await _commit(data));
   }
 
   Future<IamFlutterMobileAuthSession> _commit(Map<String, dynamic> data) async {
@@ -153,14 +237,17 @@ class IamAuthDataSource implements IamFlutterMobileAuthDataSource, IamFlutterMob
   }
 
   Future<Map<String, dynamic>> _credentialEntry(Future<SdkWorkResourceResponse?> Function() request) async {
+    final response = await _credentialRequest(request);
+    return _sessionData(response);
+  }
+
+  Future<T> _credentialRequest<T>(Future<T> Function() request) async {
     final bootstrap = _runtime.bootstrapAccessToken;
     if (bootstrap == null) throw StateError('The bootstrap credential is unavailable.');
     _client.setAccessToken(bootstrap);
     _client.setAuthToken('');
     try {
-      final data = (await request())?.data;
-      if (data is Map) return Map<String, dynamic>.from(data);
-      throw StateError('The sign-in response carried no data object.');
+      return await request();
     } catch (error) {
       if (!_runtime.hasSession) {
         _runtime.restoreBootstrapAccessToken();
@@ -177,22 +264,30 @@ class IamAuthDataSource implements IamFlutterMobileAuthDataSource, IamFlutterMob
   @override
   Future<IamFlutterMobileLoginResult> register(IamFlutterMobileRegisterDraft draft) async {
     final account = draft.account.trim();
-    final field = switch (draft.channel) {
+    final channel = (draft.channel?.trim().isNotEmpty ?? false)
+        ? draft.channel!.trim().toLowerCase()
+        : account.contains('@')
+        ? 'email'
+        : looksLikeIamFlutterMobileAuthPhone(account)
+        ? 'phone'
+        : 'username';
+    final field = switch (channel) {
       'email' => 'email',
       'phone' => 'phone',
-      'username' => 'username',
-      _ => throw StateError('Registration needs a username, email or phone channel.'),
+      _ => 'username',
     };
     final body = <String, dynamic>{
       field: account,
       'password': draft.password,
       'confirmPassword': draft.confirmPassword,
-      if (draft.code.trim().isNotEmpty) 'verificationCode': draft.code.trim(),
+      if (draft.accountType != null && draft.accountType!.trim().isNotEmpty) 'accountType': draft.accountType!.trim(),
+      if (draft.accountType == 'enterprise') 'organizationName': draft.organizationName.trim(),
+      if (draft.code.trim().isNotEmpty) ...<String, dynamic>{
+        if (draft.channel != null && draft.channel!.trim().isNotEmpty) 'channel': draft.channel!.trim(),
+        'verificationCode': draft.code.trim(),
+      },
     };
-    final data = await _credentialEntry(() => _client.auth.registrationsCreate(body));
-    final challenge = parseIamLoginContextSelectionChallenge(data);
-    if (challenge != null) return IamFlutterMobileLoginContextSelectionRequiredResult(challenge);
-    return IamFlutterMobileLoginSessionResult(await _commit(data));
+    return _sessionResult(_credentialEntry(() => _client.auth.registrationsCreate(body)));
   }
 
   @override
@@ -200,24 +295,14 @@ class IamAuthDataSource implements IamFlutterMobileAuthDataSource, IamFlutterMob
     required String account,
     required IamFlutterMobileVerificationScene scene,
   }) async {
-    await _credentialEntry(
+    final target = account.trim();
+    await _credentialRequest(
       () => _client.auth.verificationCodeRequestsCreate(<String, dynamic>{
-        'target': account.trim(),
+        'account': target,
+        'target': target,
         'scene': scene.wireName,
       }),
     );
-  }
-
-  @override
-  Future<IamFlutterMobileLoginResult> signInWithCode({
-    required String account,
-    required String code,
-    String? accountType,
-  }) {
-    // The generated IAM app SDK's `sessions.create` command has no code field,
-    // so this build never advertises code login; a caller reaching here is a
-    // configuration error, not a credential problem.
-    throw UnsupportedError('Verification-code sign-in is not offered by this build.');
   }
 }
 
@@ -225,33 +310,87 @@ class IamAuthDataSource implements IamFlutterMobileAuthDataSource, IamFlutterMob
 ///
 /// The generated SDK throws a plain `Exception` whose text carries the
 /// ProblemDetail JSON; the form prints `StateError.message` as-is, so extract
-/// `detail` and map the few credential-entry failures people actually hit.
+/// the stable domain code or `detail` and map the credential-entry failures
+/// people actually hit (section 5.0.3).
 String iamAuthErrorText(Object error) {
   final raw = '$error';
   final detail = RegExp(r'"detail"\s*:\s*"([^"]*)"').firstMatch(raw)?.group(1)?.trim();
-  if (detail == null || detail.isEmpty) return appL10n.iamErrorRequestFailed;
-  final lower = detail.toLowerCase();
-  if (lower.contains('invalid username or password')) return appL10n.iamErrorInvalidCredentials;
-  if (lower.contains('account already exists')) return appL10n.iamErrorAccountExists;
-  if (lower.contains('password must be')) return appL10n.iamErrorPasswordPolicy;
+  final lower = '${detail ?? ''} ${raw.replaceAll(RegExp(r'\s+'), ' ')}'.toLowerCase();
+  if (lower.contains('iam_personal_login_disabled') || lower.contains('personal login is disabled')) {
+    return appL10n.iamErrorPersonalLoginDisabled;
+  }
+  if (lower.contains('iam_enterprise_login_disabled') || lower.contains('enterprise login is disabled')) {
+    return appL10n.iamErrorEnterpriseLoginDisabled;
+  }
+  if (lower.contains('iam_enterprise_membership_required') || lower.contains('no active organization')) {
+    return appL10n.iamErrorEnterpriseMembershipRequired;
+  }
+  if (lower.contains('iam_account_type_invalid') || lower.contains('loginscope must be personal or enterprise')) {
+    return appL10n.iamErrorAccountTypeInvalid;
+  }
+  if (lower.contains('iam_personal_registration_disabled') || lower.contains('personal registration is disabled')) {
+    return appL10n.iamErrorPersonalRegistrationDisabled;
+  }
+  if (lower.contains('iam_enterprise_registration_disabled') || lower.contains('enterprise registration is disabled')) {
+    return appL10n.iamErrorEnterpriseRegistrationDisabled;
+  }
+  if (lower.contains('iam_organization_name_required') || lower.contains('organizationname is required')) {
+    return appL10n.iamErrorOrganizationNameRequired;
+  }
+  if (lower.contains('iam_account_already_exists') || lower.contains('account already exists')) {
+    return appL10n.iamErrorAccountExists;
+  }
+  if (lower.contains('iam_invalid_credentials') || lower.contains('invalid username or password')) {
+    return appL10n.iamErrorInvalidCredentials;
+  }
+  if (lower.contains('iam_password_policy_violation') || lower.contains('password must be')) {
+    return appL10n.iamErrorPasswordPolicy;
+  }
+  if (lower.contains('iam_password_confirmation_mismatch') || lower.contains('password confirmation does not match')) {
+    return appL10n.iamErrorPasswordMismatch;
+  }
+  if (lower.contains('iam_verification_unavailable') || lower.contains('verification is not configured')) {
+    return appL10n.iamErrorVerificationUnavailable;
+  }
+  if (lower.contains('iam_verification_code_invalid') || lower.contains('verification code is invalid')) {
+    return appL10n.iamErrorInvalidCode;
+  }
+  if (lower.contains('iam_verification_code_required') || lower.contains('verification code is required')) {
+    return appL10n.iamErrorCodeRequired;
+  }
+  if (lower.contains('too many requests') || lower.contains('rate limit') || RegExp(r'(^|\D)429(\D|$)').hasMatch(raw)) {
+    return appL10n.iamErrorTooManyRequests;
+  }
   if (lower.contains('verification code')) return appL10n.iamErrorCodeRequired;
-  return detail;
+  if (detail != null && detail.isNotEmpty) return detail;
+  return appL10n.iamErrorRequestFailed;
 }
 
-/// `AppbaseSessionCreateCommand` for the password grant.
+/// `AppbaseSessionCreateCommand` for one credential-entry grant.
 ///
 /// The generated command's `toJson()` writes every field, including the null
 /// context selectors (`tenantId`, `organizationId`, ...); the IAM app API
 /// rejects a credential-entry body that carries a context selector field at
 /// all, even null. This override sends only the fields the grant uses.
-class _PasswordSessionCommand extends AppbaseSessionCreateCommand {
-  _PasswordSessionCommand({super.password, super.username, super.loginScope}) : super(grantType: 'password');
+class _SessionCreateCommand extends AppbaseSessionCreateCommand {
+  _SessionCreateCommand({
+    required super.grantType,
+    super.username,
+    super.password,
+    super.email,
+    super.phone,
+    super.code,
+    super.loginScope,
+  });
 
   @override
   Map<String, dynamic> toJson() => <String, dynamic>{
     'grantType': grantType!,
-    'username': username!,
-    'password': password!,
+    if (username != null) 'username': username,
+    if (password != null) 'password': password,
+    if (email != null) 'email': email,
+    if (phone != null) 'phone': phone,
+    if (code != null) 'code': code,
     if (loginScope != null) 'loginScope': loginScope,
   };
 }
@@ -264,6 +403,17 @@ String? _loginScopeForAccountType(String? accountType) =>
       'personal' => 'TENANT',
       _ => null,
     };
+
+Map<String, dynamic> _sessionData(SdkWorkResourceResponse? response) {
+  final data = response?.data;
+  if (data is Map) return Map<String, dynamic>.from(data);
+  throw StateError('The sign-in response carried no data object.');
+}
+
+Map<String, dynamic>? _commandData(SdkWorkCommandResponse? response) {
+  final data = response?.data;
+  return data is Map ? Map<String, dynamic>.from(data) : null;
+}
 
 /// Keeps [AppSecureStorage] (Android Keystore / HarmonyOS HUKS) as the one
 /// place session tokens are persisted, instead of a second plaintext store.

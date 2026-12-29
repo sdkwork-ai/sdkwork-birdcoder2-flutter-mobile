@@ -110,11 +110,16 @@ bool runtimeStepAsks(RuntimeStatus status) =>
 /// onboarding or the home shell, and auto-starts the local engine once per launch
 /// (设置 › 引擎 › 打开 App 时自动启动).
 class RootGate extends ConsumerStatefulWidget {
-  const RootGate({super.key, this.home});
+  const RootGate({super.key, this.home, this.gate});
 
   /// Stands in for [ModeHome] (tests).
   @visibleForTesting
   final Widget? home;
+
+  /// Wraps the product home only (for example the SDKWork IAM login gate), so
+  /// onboarding / runtime setup runs before login and a confirmed session lands
+  /// directly on the tabbar home without another intermediate page.
+  final Widget Function(Widget home)? gate;
 
   @override
   ConsumerState<RootGate> createState() => _RootGateState();
@@ -511,7 +516,8 @@ class _RootGateState extends ConsumerState<RootGate> {
         }
         // The native shell or the web page, by 界面 (ui_mode_state.dart); an
         // install from before usage statistics is told about them there, once.
-        child = UsageUpgradeNotice(child: widget.home ?? const ModeHome());
+        final home = widget.home ?? const ModeHome();
+        child = UsageUpgradeNotice(child: widget.home == null && widget.gate != null ? widget.gate!(home) : home);
       }
     }
     if (child is! _Splash && !_launchReady) {

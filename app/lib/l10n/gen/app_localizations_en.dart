@@ -17654,6 +17654,52 @@ class L10nEn extends L10n {
   String get iamSignOutBody => 'You\'ll need to sign in again to use the app.';
 
   @override
+  String get iamAuthUnavailableTitle => 'Sign-in unavailable';
+
+  @override
+  String get iamAuthUnavailableBody => 'The sign-in policy for this app could not be loaded. Try again.';
+
+  @override
+  String get iamAuthSsoTitle => 'Single sign-on required';
+
+  @override
+  String get iamAuthSsoBody => 'This app requires single sign-on (SSO). Finish signing in there, then try again.';
+
+  @override
+  String get iamErrorPersonalLoginDisabled => 'Personal sign-in is disabled for this app. Use an enterprise account.';
+
+  @override
+  String get iamErrorEnterpriseLoginDisabled => 'Enterprise sign-in is disabled for this app. Use a personal account.';
+
+  @override
+  String get iamErrorEnterpriseMembershipRequired =>
+      'This account has no active organization yet. Ask an administrator or complete enterprise verification.';
+
+  @override
+  String get iamErrorAccountTypeInvalid => 'That account type is not valid. Choose it again.';
+
+  @override
+  String get iamErrorPersonalRegistrationDisabled => 'Personal registration is disabled for this app.';
+
+  @override
+  String get iamErrorEnterpriseRegistrationDisabled => 'Enterprise registration is disabled for this app.';
+
+  @override
+  String get iamErrorOrganizationNameRequired => 'Enter an organization name.';
+
+  @override
+  String get iamErrorPasswordMismatch => 'The passwords do not match.';
+
+  @override
+  String get iamErrorInvalidCode => 'The verification code is incorrect or has expired.';
+
+  @override
+  String get iamErrorTooManyRequests => 'Too many attempts. Try again later.';
+
+  @override
+  String get iamErrorVerificationUnavailable => 'Verification codes are temporarily unavailable. Try again.';
+
+  @override
   String get iosSaveToFiles => 'Save to Files';
 
   @override

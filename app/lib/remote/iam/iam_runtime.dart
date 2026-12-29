@@ -53,6 +53,7 @@ class IamRuntime {
   final IamRead _read;
   final IamWrite _write;
   final IamDelete _delete;
+  final List<void Function()> _listeners = <void Function()>[];
 
   /// Shared by every IAM app-api call for this session.
   final SdkworkTokenManager tokenManager = SdkworkTokenManager();
@@ -60,8 +61,25 @@ class IamRuntime {
   /// The one session context store.
   final IamFlutterMobileCoreContextStore contextStore = IamFlutterMobileCoreContextStore();
 
+  /// Notifies the auth gate when the session is established, refreshed or
+  /// cleared (including a terminal refresh failure, which happens off the
+  /// sign-in controller).
+  void Function() addListener(void Function() listener) {
+    _listeners.add(listener);
+    return () => _listeners.remove(listener);
+  }
+
+  void _notifySessionChanged() {
+    for (final listener in List<void Function()>.of(_listeners)) {
+      listener();
+    }
+  }
+
   /// Runtime configuration this build carries (`--dart-define-from-file`).
   final SdkworkRuntimeEnv environment = resolveIamRuntimeEnv();
+
+  /// Selected OEM identity carried by the generated Flutter profile carrier.
+  final IamOemIdentity oem = IamOemIdentity.current;
 
   String? _bootstrapAccessToken;
   bool _initialized = false;
@@ -114,15 +132,17 @@ class IamRuntime {
     if (!context.isComplete) throw StateError('The session context is incomplete or incoherent.');
     final previous = contextStore.current;
     try {
+      // Order: persist tokens, write context, then sync the global token
+      // manager (IAM_LOGIN_INTEGRATION_SPEC section 5).
       await _persistSession(context);
+      contextStore.set(context);
       tokenManager.setTokens(
         accessToken: context.accessToken,
         authToken: context.authToken,
         refreshToken: context.refreshToken,
       );
-      contextStore.set(context);
     } catch (_) {
-      // A failed commit must not leave new token-manager state behind.
+      // A failed commit must not leave new in-memory or persisted state behind.
       tokenManager.setTokens(
         accessToken: previous?.accessToken ?? _bootstrapAccessToken,
         authToken: previous?.authToken,
@@ -130,11 +150,20 @@ class IamRuntime {
       );
       if (previous == null) {
         contextStore.clear();
+        try {
+          for (final key in IamSessionKeys.all) {
+            await _delete(key);
+          }
+        } catch (_) {}
       } else {
         contextStore.set(previous);
+        try {
+          await _persistSession(previous);
+        } catch (_) {}
       }
       rethrow;
     }
+    _notifySessionChanged();
   }
 
   /// Restores the public application token after the session ends.
@@ -146,8 +175,14 @@ class IamRuntime {
     restoreBootstrapAccessToken();
     contextStore.clear();
     for (final key in IamSessionKeys.all) {
-      await _delete(key);
+      try {
+        await _delete(key);
+      } catch (_) {
+        // Local in-memory credentials are already gone; one unreadable storage
+        // key must not block logout or a terminal refresh failure.
+      }
     }
+    _notifySessionChanged();
   }
 
   Future<void> _restorePersistedSession() async {
@@ -245,6 +280,26 @@ class IamRuntime {
     await _write(IamSessionKeys.organizationId, context.organizationId);
     await _write(IamSessionKeys.sessionId, context.sessionId);
     await _write(IamSessionKeys.loginScope, context.loginScope);
+  }
+}
+
+/// Access-token expiry in milliseconds since epoch, read for refresh timing
+/// only; authorization still comes from the server's verified session.
+int? iamAccessTokenExpiryMs(String? token) {
+  if (token == null || token.isEmpty) return null;
+  final segments = token.split('.');
+  if (segments.length < 2) return null;
+  try {
+    var payload = segments[1].replaceAll('-', '+').replaceAll('_', '/');
+    while (payload.length % 4 != 0) {
+      payload += '=';
+    }
+    final claims = jsonDecode(utf8.decode(base64Decode(payload)));
+    if (claims is! Map) return null;
+    final exp = claims['exp'];
+    return exp is num ? (exp * 1000).toInt() : null;
+  } catch (_) {
+    return null;
   }
 }
 

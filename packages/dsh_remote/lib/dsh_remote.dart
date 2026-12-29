@@ -6,8 +6,10 @@
 /// Entry point: [RemoteAccount] (sign-in, Host list, [RemoteAccount.connectHost]).
 ///
 /// Layers, lowest first:
-/// * [RemoteServerApi] — REST (`/api/v1/*`): providers, QR / password
-///   login, device registration, token refresh, Host directory.
+/// * [RemoteServerApi] — REST (`/api/v1/*`, plus the SDKWork app-api device
+///   authority `/app/v3/api/ai/devices/*` when an IAM session is supplied):
+///   providers, QR / password login, device registration, token refresh,
+///   Host directory.
 /// * [RelayTransport] — Control WebSocket: hello, connect, relay frames,
 ///   ping/pong, WebRTC signaling.
 /// * [WebRtcTransport] — LAN / P2P / TURN: Noise ciphertext over a

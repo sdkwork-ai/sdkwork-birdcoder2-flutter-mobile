@@ -9,5 +9,20 @@
   "iamErrorCodeRequired": "Enter the verification code.",
   "iamErrorRequestFailed": "The request failed. Try again.",
   "iamSignOutTitle": "Sign out of BordCoder?",
-  "iamSignOutBody": "You'll need to sign in again to use the app."
+  "iamSignOutBody": "You'll need to sign in again to use the app.",
+  "iamAuthUnavailableTitle": "Sign-in unavailable",
+  "iamAuthUnavailableBody": "The sign-in policy for this app could not be loaded. Try again.",
+  "iamAuthSsoTitle": "Single sign-on required",
+  "iamAuthSsoBody": "This app requires single sign-on (SSO). Finish signing in there, then try again.",
+  "iamErrorPersonalLoginDisabled": "Personal sign-in is disabled for this app. Use an enterprise account.",
+  "iamErrorEnterpriseLoginDisabled": "Enterprise sign-in is disabled for this app. Use a personal account.",
+  "iamErrorEnterpriseMembershipRequired": "This account has no active organization yet. Ask an administrator or complete enterprise verification.",
+  "iamErrorAccountTypeInvalid": "That account type is not valid. Choose it again.",
+  "iamErrorPersonalRegistrationDisabled": "Personal registration is disabled for this app.",
+  "iamErrorEnterpriseRegistrationDisabled": "Enterprise registration is disabled for this app.",
+  "iamErrorOrganizationNameRequired": "Enter an organization name.",
+  "iamErrorPasswordMismatch": "The passwords do not match.",
+  "iamErrorInvalidCode": "The verification code is incorrect or has expired.",
+  "iamErrorTooManyRequests": "Too many attempts. Try again later.",
+  "iamErrorVerificationUnavailable": "Verification codes are temporarily unavailable. Try again."
 }

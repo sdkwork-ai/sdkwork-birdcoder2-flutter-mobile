@@ -325,18 +325,25 @@ class _Credentials {
     required this.refreshToken,
     required this.refreshTokenExpiresAt,
     this.provider,
+    this.iamScope,
   });
 
-  factory _Credentials.fromTokens(String deviceId, String account, DeviceTokenPair tokens, {String? provider}) =>
-      _Credentials(
-        deviceId: deviceId,
-        account: account,
-        accessToken: tokens.accessToken,
-        accessTokenExpiresAt: tokens.accessTokenExpiresAt,
-        refreshToken: tokens.refreshToken,
-        refreshTokenExpiresAt: tokens.refreshTokenExpiresAt,
-        provider: provider,
-      );
+  factory _Credentials.fromTokens(
+    String deviceId,
+    String account,
+    DeviceTokenPair tokens, {
+    String? provider,
+    String? iamScope,
+  }) => _Credentials(
+    deviceId: deviceId,
+    account: account,
+    accessToken: tokens.accessToken,
+    accessTokenExpiresAt: tokens.accessTokenExpiresAt,
+    refreshToken: tokens.refreshToken,
+    refreshTokenExpiresAt: tokens.refreshTokenExpiresAt,
+    provider: provider,
+    iamScope: iamScope,
+  );
 
   factory _Credentials.fromJson(JsonMap json) => _Credentials(
     deviceId: json['deviceId']! as String,
@@ -346,6 +353,7 @@ class _Credentials {
     refreshToken: json['refreshToken']! as String,
     refreshTokenExpiresAt: DateTime.fromMillisecondsSinceEpoch(json['refreshTokenExpiresAt']! as int),
     provider: asString(json['provider']),
+    iamScope: asString(json['iamScope']),
   );
 
   final String deviceId;
@@ -358,6 +366,10 @@ class _Credentials {
   /// Provider the device signed in with, when recorded.
   final String? provider;
 
+  /// Server-projected IAM login scope (tenant, organization, user) that issued
+  /// these device credentials; not a credential itself.
+  final String? iamScope;
+
   JsonMap toJson() => {
     'v': 1,
     'deviceId': deviceId,
@@ -367,6 +379,7 @@ class _Credentials {
     'refreshToken': refreshToken,
     'refreshTokenExpiresAt': refreshTokenExpiresAt.millisecondsSinceEpoch,
     'provider': ?provider,
+    'iamScope': ?iamScope,
   };
 }
 
@@ -472,6 +485,9 @@ class RemoteAccount {
   final ControlSocketConnector? _socketConnector;
   late final String _scope;
 
+  IamSessionTokens? _iamSession;
+  Future<RemoteUser>? _pendingIamSignIn;
+  String? _pendingIamKey;
   _Identity? _identity;
   Future<_Identity>? _creatingIdentity;
   _Credentials? _credentials;
@@ -497,6 +513,31 @@ class RemoteAccount {
 
   // ---------------------------------------------------------------------------
   // Account state
+
+  /// Supplies (or clears) the embedding app's verified SDKWork IAM dual-token
+  /// session. The pair stays in memory and is used only for the app-api
+  /// device authority (`/app/v3/api/ai/devices/*`); stored device credentials
+  /// stay authoritative for the tunnel.
+  void setIamSession(IamSessionTokens? session) {
+    _iamSession = session != null && session.isComplete
+        ? IamSessionTokens(authToken: session.authToken.trim(), accessToken: session.accessToken.trim())
+        : null;
+  }
+
+  /// Whether a complete SDKWork IAM session is available for app-api calls.
+  bool get hasIamSession => _iamSession != null;
+
+  /// Whether the signed-in device credentials belong to the SDKWork app-api
+  /// authority. Stored device credentials decide the authority: a legacy
+  /// self-hosted sign-in stays on `/api/v1/*` even while the embedding app
+  /// also holds an IAM session; an IAM-issued device keeps using the app-api
+  /// routes for refresh/revoke. Without credentials yet, an IAM session
+  /// selects the app-api directory for sign-in.
+  bool get _usesIamAuthority {
+    final credentials = _credentials;
+    if (credentials != null) return credentials.provider == 'sdkwork-iam';
+    return _iamSession != null;
+  }
 
   /// The signed-in user, restoring stored credentials on first call; `null`
   /// when signed out or the refresh token expired.
@@ -636,6 +677,85 @@ class RemoteAccount {
     return _registerWithAccountToken(login.token, login.account, provider: 'password');
   });
 
+  /// Registers (or restores) this client device with the SDKWork app-api
+  /// device authority using the embedding app's verified IAM session.
+  ///
+  /// The IAM pair stays in memory and is never persisted; the returned device
+  /// token pair is what the tunnel authenticates with. An already stored
+  /// device for the same account keeps its pair; a rejected/expired refresh
+  /// is renewed from the same IAM session instead of requiring a second login.
+  Future<RemoteUser> signInWithIamSession(
+    IamSessionTokens session, {
+    String account = 'sdkwork-iam',
+    String? scope,
+  }) {
+    final normalizedScope = scope?.trim();
+    final scopeValue = normalizedScope == null || normalizedScope.isEmpty ? null : normalizedScope;
+    final key = '${session.authToken}|${session.accessToken}|$account|${scopeValue ?? ''}';
+    final pending = _pendingIamSignIn;
+    if (pending != null && _pendingIamKey == key) return pending;
+    final future = _signInWithIamSession(session, account: account, scope: scopeValue);
+    _pendingIamSignIn = future;
+    _pendingIamKey = key;
+    future.whenComplete(() {
+      if (identical(_pendingIamSignIn, future)) {
+        _pendingIamSignIn = null;
+        _pendingIamKey = null;
+      }
+    }).ignore();
+    return future;
+  }
+
+  Future<RemoteUser> _signInWithIamSession(
+    IamSessionTokens session, {
+    String account = 'sdkwork-iam',
+    String? scope,
+  }) => _guard(() async {
+        if (!session.isComplete) {
+          throw const RemoteApiException('IAM_SESSION_REQUIRED', 'A complete SDKWork IAM session is required.');
+        }
+        setIamSession(session);
+        await _restore();
+        final display = account.trim().isEmpty ? 'sdkwork-iam' : account.trim();
+        final existing = _credentials;
+        // A different tenant/organization is a different data boundary: old
+        // host tunnels and account-derived state from the previous scope must
+        // not survive the switch.
+        if (existing != null &&
+            existing.provider == 'sdkwork-iam' &&
+            scope != null &&
+            existing.iamScope != scope) {
+          ++_accountEpoch;
+          await _retireAllConnections();
+        }
+        if (existing != null &&
+            existing.provider == 'sdkwork-iam' &&
+            existing.account == display &&
+            (scope == null || existing.iamScope == scope) &&
+            existing.refreshTokenExpiresAt.isAfter(DateTime.now().add(const Duration(seconds: 30)))) {
+          return RemoteUser(
+            account: existing.account,
+            deviceId: existing.deviceId,
+            serverUrl: serverUrl,
+            provider: existing.provider,
+          );
+        }
+        var identity = await _ensureIdentity();
+        DeviceTokenPair tokens;
+        try {
+          tokens = await api.registerIamDevice(_descriptor(identity), session);
+        } on RemoteApiException catch (error) {
+          if (error.code != 'DEVICE_REVOKED' && error.code != 'PEER_IDENTITY_MISMATCH') rethrow;
+          identity = await _ensureIdentity(rotate: true);
+          tokens = await api.registerIamDevice(_descriptor(identity), session);
+        }
+        await _saveCredentials(
+          _Credentials.fromTokens(identity.deviceId, display, tokens, provider: 'sdkwork-iam', iamScope: scope),
+          signIn: true,
+        );
+        return RemoteUser(account: display, deviceId: identity.deviceId, serverUrl: serverUrl, provider: 'sdkwork-iam');
+      });
+
   /// Adopts a device identity and credentials another authority already issued
   /// for this Server, instead of signing in here.
   ///
@@ -770,9 +890,15 @@ class RemoteAccount {
     final credentials = _credentials;
     if (revokeDevice && credentials != null) {
       try {
-        final token = await accessToken();
-        if (!isCurrent()) return;
-        await api.revokeSelf(token);
+        if (credentials.provider == 'sdkwork-iam') {
+          if (_iamSession case final session?) {
+            await api.revokeIamDevice(session, credentials.deviceId);
+          }
+        } else {
+          final token = await accessToken();
+          if (!isCurrent()) return;
+          await api.revokeSelf(token);
+        }
       } on Object {
         // Offline or already revoked: still sign out locally.
       }
@@ -813,16 +939,30 @@ class RemoteAccount {
   }
 
   Future<String> _rotate(_Credentials credentials) async {
+    final iamSession = _iamSession;
+    final iamAuthority = credentials.provider == 'sdkwork-iam';
     if (!credentials.refreshTokenExpiresAt.isAfter(DateTime.now())) {
+      if (iamAuthority && iamSession != null) {
+        final renewal = await _renewFromIam(credentials, iamSession);
+        if (renewal != null) return renewal;
+      }
       await _dropCredentials(owner: credentials);
       throw const RemoteConnectException(
         RemoteFailure('ACCOUNT_AUTH_REQUIRED', 'The device sign-in expired; sign in again.', retryable: false),
       );
     }
     try {
-      final tokens = await api.refresh(credentials.deviceId, credentials.refreshToken);
+      final tokens = iamAuthority
+          ? await api.refreshIamDevice(credentials.deviceId, credentials.refreshToken)
+          : await api.refresh(credentials.deviceId, credentials.refreshToken);
       await _saveCredentials(
-        _Credentials.fromTokens(credentials.deviceId, credentials.account, tokens, provider: credentials.provider),
+        _Credentials.fromTokens(
+          credentials.deviceId,
+          credentials.account,
+          tokens,
+          provider: credentials.provider,
+          iamScope: credentials.iamScope,
+        ),
         beforeWrite: () {
           if (!identical(_credentials, credentials)) {
             throw const RemoteConnectException(
@@ -836,6 +976,13 @@ class RemoteAccount {
       if (error.retryable || error.code == 'CONNECTION_FAILED' || error.code == 'RATE_LIMITED') {
         throw RemoteConnectException(RemoteFailure(error.code, error.message, retryable: true));
       }
+      // The app-api authority retires a redeemed refresh token immediately.
+      // The embedding app's verified IAM session is the re-authorization
+      // boundary: register this exact device identity again for a fresh pair.
+      if (iamAuthority && iamSession != null && (error.code == 'AUTH_INVALID' || error.code == 'TOKEN_EXPIRED')) {
+        final renewal = await _renewFromIam(credentials, iamSession);
+        if (renewal != null) return renewal;
+      }
       await _dropCredentials(owner: credentials);
       throw RemoteConnectException(
         RemoteFailure(
@@ -844,6 +991,40 @@ class RemoteAccount {
           retryable: false,
         ),
       );
+    }
+  }
+
+  /// Re-registers this exact device identity from the in-memory IAM session.
+  /// Returns the new access token, or throws for a transient failure; `null`
+  /// means the authority definitively refused the renewal.
+  Future<String?> _renewFromIam(_Credentials credentials, IamSessionTokens session) async {
+    await _restore();
+    final identity = _identity;
+    if (identity == null || identity.deviceId != credentials.deviceId) return null;
+    try {
+      final tokens = await api.registerIamDevice(_descriptor(identity), session);
+      await _saveCredentials(
+        _Credentials.fromTokens(
+          credentials.deviceId,
+          credentials.account,
+          tokens,
+          provider: 'sdkwork-iam',
+          iamScope: credentials.iamScope,
+        ),
+        beforeWrite: () {
+          if (!identical(_credentials, credentials)) {
+            throw const RemoteConnectException(
+              RemoteFailure('ACCOUNT_AUTH_REQUIRED', 'The device sign-in changed during refresh.', retryable: false),
+            );
+          }
+        },
+      );
+      return tokens.accessToken;
+    } on RemoteApiException catch (error) {
+      if (error.retryable || error.code == 'CONNECTION_FAILED' || error.code == 'RATE_LIMITED') {
+        throw RemoteConnectException(RemoteFailure(error.code, error.message, retryable: true));
+      }
+      return null;
     }
   }
 
@@ -1129,11 +1310,24 @@ class RemoteAccount {
   /// Hosts on this account with presence, versions and pin status. Fetches
   /// every Host's descriptor (identity key) in parallel.
   Future<List<RemoteHost>> listHosts() => _guard(() async {
-    final listings = await _withToken(api.listHosts);
+    await _restore();
+    final iamSession = _iamSession;
+    final usesIamAuthority = _usesIamAuthority;
+    if (usesIamAuthority && iamSession == null) {
+      throw const RemoteApiException('ACCOUNT_AUTH_REQUIRED', 'Sign in through SDKWork IAM to list Remote Hosts.');
+    }
+    final List<ServerHostListing> listings;
+    if (usesIamAuthority) {
+      listings = await api.listIamHosts(iamSession!);
+    } else {
+      listings = await _withToken(api.listHosts);
+    }
     final pins = await _loadPins();
     return Future.wait(
       listings.map((listing) async {
-        final peer = await _withToken((token) => api.device(token, listing.deviceId));
+        final peer = usesIamAuthority
+            ? await api.iamDevice(iamSession!, listing.deviceId)
+            : await _withToken((token) => api.device(token, listing.deviceId));
         final pin = pins[listing.deviceId];
         final key = peer.role == 'host' && identityKeyPattern.hasMatch(peer.identityKey) ? peer.identityKey : null;
         final trust = key == null
@@ -1413,12 +1607,23 @@ class RemoteAccount {
 
     // 1. Authorized descriptor + pin check (fails closed before any socket).
     AuthorizedPeer peer;
-    try {
-      peer = await api.device(token, host.id);
-    } on RemoteApiException catch (error) {
-      if (error.status == 403 || !error.isAuthFailure) rethrow;
-      token = await accessToken(forceRefresh: true);
-      peer = await api.device(token, host.id);
+    final iamSession = _iamSession;
+    final usesIamAuthority = _usesIamAuthority;
+    if (usesIamAuthority && iamSession == null) {
+      throw const RemoteConnectException(
+        RemoteFailure('ACCOUNT_AUTH_REQUIRED', 'Sign in through SDKWork IAM to reach this Host.', retryable: false),
+      );
+    }
+    if (usesIamAuthority) {
+      peer = await api.iamDevice(iamSession!, host.id);
+    } else {
+      try {
+        peer = await api.device(token, host.id);
+      } on RemoteApiException catch (error) {
+        if (error.status == 403 || !error.isAuthFailure) rethrow;
+        token = await accessToken(forceRefresh: true);
+        peer = await api.device(token, host.id);
+      }
     }
     if (peer.role != 'host' || peer.deviceId != host.id || !identityKeyPattern.hasMatch(peer.identityKey)) {
       throw const RemoteConnectException(
@@ -1434,7 +1639,8 @@ class RemoteAccount {
 
     // 2. Data plane: direct when enabled and negotiated, else the Relay
     // (refresh once when the token is refused).
-    route.gateway = await route.load() ??
+    route.gateway =
+        await route.load() ??
         await _withToken((current) {
           token = current;
           return api.discoverHostGateway(current, host.id);

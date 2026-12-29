@@ -18410,6 +18410,56 @@ class L10nRu extends L10n {
   String get iamSignOutBody => 'Для использования приложения потребуется войти снова.';
 
   @override
+  String get iamAuthUnavailableTitle => 'Вход недоступен';
+
+  @override
+  String get iamAuthUnavailableBody => 'Не удалось загрузить политику входа для этого приложения. Попробуйте снова.';
+
+  @override
+  String get iamAuthSsoTitle => 'Требуется единый вход';
+
+  @override
+  String get iamAuthSsoBody =>
+      'Для этого приложения требуется единый вход (SSO). Завершите вход там и попробуйте снова.';
+
+  @override
+  String get iamErrorPersonalLoginDisabled =>
+      'Вход с личным аккаунтом отключён для этого приложения. Используйте корпоративный аккаунт.';
+
+  @override
+  String get iamErrorEnterpriseLoginDisabled =>
+      'Вход с корпоративным аккаунтом отключён для этого приложения. Используйте личный аккаунт.';
+
+  @override
+  String get iamErrorEnterpriseMembershipRequired =>
+      'Этот аккаунт пока не входит ни в одну активную организацию. Обратитесь к администратору или пройдите корпоративную проверку.';
+
+  @override
+  String get iamErrorAccountTypeInvalid => 'Недопустимый тип аккаунта. Выберите его снова.';
+
+  @override
+  String get iamErrorPersonalRegistrationDisabled => 'Регистрация личных аккаунтов отключена для этого приложения.';
+
+  @override
+  String get iamErrorEnterpriseRegistrationDisabled =>
+      'Регистрация корпоративных аккаунтов отключена для этого приложения.';
+
+  @override
+  String get iamErrorOrganizationNameRequired => 'Введите название организации.';
+
+  @override
+  String get iamErrorPasswordMismatch => 'Пароли не совпадают.';
+
+  @override
+  String get iamErrorInvalidCode => 'Неверный или просроченный код подтверждения.';
+
+  @override
+  String get iamErrorTooManyRequests => 'Слишком много попыток. Повторите позже.';
+
+  @override
+  String get iamErrorVerificationUnavailable => 'Сервис кодов подтверждения временно недоступен. Попробуйте снова.';
+
+  @override
   String get iosSaveToFiles => 'Сохранить в «Файлы»';
 
   @override

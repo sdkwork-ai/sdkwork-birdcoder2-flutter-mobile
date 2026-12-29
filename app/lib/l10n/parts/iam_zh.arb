@@ -9,5 +9,20 @@
   "iamErrorCodeRequired": "请输入验证码",
   "iamErrorRequestFailed": "请求失败，请稍后重试",
   "iamSignOutTitle": "退出 BordCoder 账号？",
-  "iamSignOutBody": "退出后需要重新登录才能进入应用。"
+  "iamSignOutBody": "退出后需要重新登录才能进入应用。",
+  "iamAuthUnavailableTitle": "登录暂不可用",
+  "iamAuthUnavailableBody": "暂时无法读取此应用的登录配置，请稍后重试。",
+  "iamAuthSsoTitle": "需要使用统一登录",
+  "iamAuthSsoBody": "此应用已启用统一登录（SSO），请在统一登录完成后重试。",
+  "iamErrorPersonalLoginDisabled": "此应用已关闭个人账号登录，请使用企业账号。",
+  "iamErrorEnterpriseLoginDisabled": "此应用已关闭企业账号登录，请使用个人账号。",
+  "iamErrorEnterpriseMembershipRequired": "该账号还没有加入任何可用组织，请联系管理员或先完成企业认证。",
+  "iamErrorAccountTypeInvalid": "账号类型无效，请重新选择。",
+  "iamErrorPersonalRegistrationDisabled": "此应用已关闭个人账号注册。",
+  "iamErrorEnterpriseRegistrationDisabled": "此应用已关闭企业账号注册。",
+  "iamErrorOrganizationNameRequired": "请输入组织名称。",
+  "iamErrorPasswordMismatch": "两次输入的密码不一致。",
+  "iamErrorInvalidCode": "验证码不正确或已过期。",
+  "iamErrorTooManyRequests": "操作过于频繁，请稍后再试。",
+  "iamErrorVerificationUnavailable": "验证码服务暂时不可用，请稍后重试。"
 }

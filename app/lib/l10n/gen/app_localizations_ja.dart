@@ -16902,6 +16902,51 @@ class L10nJa extends L10n {
   String get iamSignOutBody => 'アプリを使うには再度サインインが必要です。';
 
   @override
+  String get iamAuthUnavailableTitle => 'サインインは一時的に利用できません';
+
+  @override
+  String get iamAuthUnavailableBody => 'このアプリのサインイン設定を読み込めませんでした。もう一度お試しください。';
+
+  @override
+  String get iamAuthSsoTitle => 'シングルサインオンが必要です';
+
+  @override
+  String get iamAuthSsoBody => 'このアプリはシングルサインオン（SSO）を使用しています。SSO でサインインしてから再試行してください。';
+
+  @override
+  String get iamErrorPersonalLoginDisabled => 'このアプリでは個人アカウントのサインインが無効です。企業アカウントを使用してください。';
+
+  @override
+  String get iamErrorEnterpriseLoginDisabled => 'このアプリでは企業アカウントのサインインが無効です。個人アカウントを使用してください。';
+
+  @override
+  String get iamErrorEnterpriseMembershipRequired => 'このアカウントはまだ有効な組織に所属していません。管理者に連絡するか、企業認証を完了してください。';
+
+  @override
+  String get iamErrorAccountTypeInvalid => 'アカウントの種類が正しくありません。もう一度選択してください。';
+
+  @override
+  String get iamErrorPersonalRegistrationDisabled => 'このアプリでは個人アカウントの登録が無効です。';
+
+  @override
+  String get iamErrorEnterpriseRegistrationDisabled => 'このアプリでは企業アカウントの登録が無効です。';
+
+  @override
+  String get iamErrorOrganizationNameRequired => '組織名を入力してください。';
+
+  @override
+  String get iamErrorPasswordMismatch => 'パスワードが一致しません。';
+
+  @override
+  String get iamErrorInvalidCode => '認証コードが正しくないか、期限切れです。';
+
+  @override
+  String get iamErrorTooManyRequests => '試行回数が多すぎます。しばらくしてから再試行してください。';
+
+  @override
+  String get iamErrorVerificationUnavailable => '認証コードサービスは一時的に利用できません。もう一度お試しください。';
+
+  @override
   String get iosSaveToFiles => '「ファイル」に保存';
 
   @override

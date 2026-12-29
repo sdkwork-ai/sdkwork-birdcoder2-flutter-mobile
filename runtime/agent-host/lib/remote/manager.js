@@ -9,13 +9,14 @@ import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { generateKey } from '../gateway/noise.js';
 import { ClientHivePool } from './client-hive.js';
+import { HostPresence } from './host-presence.js';
 import { HostTunnel } from './host-tunnel.js';
 import {
   formatFingerprint, fromBase64Url, identityFingerprint, IDENTITY_KEY_RE,
   pairingFingerprint, remoteClientVersion, toBase64Url, uuidV7,
 } from './protocol.js';
 import {
-  DEFAULT_REMOTE_SERVER, DEVICE_PAIRING_QR_FORMAT, normalizeServerUrl, parseTokenPair,
+  DEFAULT_REMOTE_SERVER, DEVICE_PAIRING_QR_FORMAT, normalizeIamSession, normalizeServerUrl, parseTokenPair,
   RemoteApiError, RemoteServerApi,
 } from './server-api.js';
 
@@ -72,7 +73,10 @@ export class RemoteManager extends EventEmitter {
 
   #store;
   #api;
+  #iamSession = null;
   #hostTunnel = null;
+  #hostPresence = null;
+  #webSocketFactory;
   #peerPool = new ClientHivePool();
   #refreshPromises = new Map(); // role ('host'|'client') -> Promise<string>
   #hosts = [];
@@ -91,6 +95,7 @@ export class RemoteManager extends EventEmitter {
   constructor({
     dataRoot, hub, gateway, dsh, version = '0.1.0', env = process.env, rtcFactory,
     fetchImpl = globalThis.fetch, oauthPollMs = 2000, pairingPollMs = 2500, logger,
+    webSocketFactory = url => new WebSocket(url),
   }) {
     super();
     this.#hub = hub;
@@ -103,16 +108,20 @@ export class RemoteManager extends EventEmitter {
     this.#oauthPollMs = oauthPollMs;
     this.#pairingPollMs = pairingPollMs;
     this.#logger = logger;
+    this.#webSocketFactory = webSocketFactory;
 
     this.#dir = join(dataRoot, 'remote');
     mkdirSync(this.#dir, { recursive: true, mode: 0o700 });
     this.#file = join(this.#dir, 'account.json');
     this.#store = this.#loadStore();
     this.#api = new RemoteServerApi(this.#store.serverUrl, { fetchImpl: this.#fetchImpl });
+    this.#api.setAccountProvider(this.#store.signedIn ? this.#store.provider : null);
+    this.#api.setIamSession(this.#iamSession);
 
     this.#peerPool.on('change', () => this.#changedSoon());
     if (this.#store.signedIn && this.#store.host?.tokens?.accessToken) {
       this.#startHostTunnel();
+      this.#applyHostPresence();
     }
   }
 
@@ -130,6 +139,7 @@ export class RemoteManager extends EventEmitter {
       signedIn: raw?.signedIn === true,
       account: typeof raw?.account === 'string' ? raw.account : null,
       provider: typeof raw?.provider === 'string' ? raw.provider : null,
+      iamScope: typeof raw?.iamScope === 'string' && raw.iamScope ? raw.iamScope : null,
       hostOnly: raw?.hostOnly === true,
       host: {
         deviceId: typeof host.deviceId === 'string' && host.deviceId ? host.deviceId : uuidV7(),
@@ -178,7 +188,10 @@ export class RemoteManager extends EventEmitter {
     if (!serverUrl) return this.#api;
     const canonical = normalizeServerUrl(serverUrl);
     if (canonical === this.#api.serverUrl) return this.#api;
-    return new RemoteServerApi(canonical, { fetchImpl: this.#fetchImpl });
+    const api = new RemoteServerApi(canonical, { fetchImpl: this.#fetchImpl });
+    api.setAccountProvider(this.#store.signedIn ? this.#store.provider : null);
+    api.setIamSession(this.#iamSession);
+    return api;
   }
 
   // ── Identities & Descriptors ──────────────────────────────────────────────
@@ -315,21 +328,53 @@ export class RemoteManager extends EventEmitter {
     const gen = this.#authGen;
     const api = this.#api;
     const pending = (async () => {
+      const commit = next => {
+        if (this.#closed || gen !== this.#authGen || !this.#store.signedIn || this.#store[role].deviceId !== bucket.deviceId) {
+          throw new RemoteApiError('ACCOUNT_AUTH_REQUIRED', 'Sign-in changed during token refresh.');
+        }
+        this.#store[role].tokens = next;
+        this.#saveStore();
+        return next.accessToken;
+      };
       if (!tokens.refreshToken || tokens.refreshTokenExpiresAt <= Date.now()) {
+        if (this.#iamSession && api.hasIamSession()) {
+          const renewed = await this.#registerRoleWithIam(role, bucket.deviceId);
+          return commit(renewed);
+        }
         throw new RemoteApiError('ACCOUNT_AUTH_REQUIRED', 'Device refresh token expired; sign in again.');
       }
-      const next = await api.refreshTokens(bucket.deviceId, tokens.refreshToken);
-      if (this.#closed || gen !== this.#authGen || !this.#store.signedIn || this.#store[role].deviceId !== bucket.deviceId) {
-        throw new RemoteApiError('ACCOUNT_AUTH_REQUIRED', 'Sign-in changed during token refresh.');
+      try {
+        return commit(await api.refreshTokens(bucket.deviceId, tokens.refreshToken));
+      } catch (error) {
+        // A redeemed refresh token is retired immediately; the in-memory IAM
+        // session re-registers the same identity instead of stranding the role.
+        if (this.#iamSession && api.hasIamSession() && error instanceof RemoteApiError
+          && !error.retryable && (error.code === 'AUTH_INVALID' || error.code === 'TOKEN_EXPIRED')) {
+          try {
+            return commit(await this.#registerRoleWithIam(role, bucket.deviceId));
+          } catch (renewalError) {
+            if (!(renewalError instanceof RemoteApiError) || renewalError.retryable) throw renewalError;
+          }
+        }
+        throw error;
       }
-      this.#store[role].tokens = next;
-      this.#saveStore();
-      return next.accessToken;
     })().finally(() => {
       if (this.#refreshPromises.get(role) === pending) this.#refreshPromises.delete(role);
     });
     this.#refreshPromises.set(role, pending);
     return pending;
+  }
+
+  #descriptorForRole(role) {
+    return role === 'host' ? this.#hostDescriptor() : Promise.resolve(this.#clientDescriptor());
+  }
+
+  async #registerRoleWithIam(role, expectedDeviceId) {
+    const descriptor = await this.#descriptorForRole(role);
+    if (descriptor.deviceId !== expectedDeviceId) {
+      throw new RemoteApiError('ACCOUNT_AUTH_REQUIRED', 'Device identity changed during renewal.');
+    }
+    return this.#api.registerIamDevice(descriptor, this.#iamSession);
   }
 
   // ── Host Tunnel Lifecycle ─────────────────────────────────────────────────
@@ -368,7 +413,97 @@ export class RemoteManager extends EventEmitter {
     tunnel.stop();
   }
 
+  #applyHostPresence({ restart = false } = {}) {
+    const enabled = () => !this.#closed && this.#store.signedIn
+      && this.#store.provider === 'sdkwork-iam'
+      && Boolean(this.#store.host?.tokens?.accessToken);
+    if (!enabled()) {
+      this.#hostPresence?.stop();
+      return;
+    }
+    this.#hostPresence ??= new HostPresence({
+      serverUrl: () => this.#store.serverUrl,
+      deviceId: () => this.#store.host.deviceId,
+      accessToken: force => this.#getRoleAccessToken('host', force),
+      enabled,
+      createSocket: this.#webSocketFactory,
+      logger: this.#logger,
+    });
+    if (restart) this.#hostPresence.restart();
+    else this.#hostPresence.apply();
+  }
+
   // ── Account Operations ────────────────────────────────────────────────────
+
+  /**
+   * Adopt the embedding application's verified SDKWork IAM session.
+   *
+   * Memory only: the pair authorizes the app-api device authority and is
+   * never persisted or logged. An already authorized SDKWork device keeps its
+   * pair; a fresh session registers the Host and Client roles via the authority.
+   */
+  async setIamSession(tokens, { serverUrl, account } = {}) {
+    await this.#applyOptionalServer(serverUrl);
+    if (this.#closed) return this.state();
+    const session = normalizeIamSession(tokens);
+    this.#iamSession = session;
+    this.#api.setIamSession(session);
+    if (session === null) {
+      this.#applyHostPresence();
+      this.#changedSoon();
+      return this.state();
+    }
+    const label = typeof account === 'string' && account.trim() ? account.trim() : 'sdkwork-iam';
+    const scope = session.scope ?? null;
+    const sameScope = scope === null || this.#store.iamScope === scope;
+    if (this.#store.signedIn && this.#store.provider === 'sdkwork-iam'
+      && this.#store.account === label && sameScope
+      && this.#store.host.tokens && this.#store.client.tokens) {
+      this.#api.setAccountProvider('sdkwork-iam');
+      const tunnel = this.#hostTunnel;
+      if (!tunnel || tunnel.status === 'off' || tunnel.status === 'error') this.#startHostTunnel();
+      this.#applyHostPresence({ restart: true });
+      this.#changedSoon();
+      return this.state();
+    }
+    const gen = ++this.#authGen;
+    this.#cancelOAuthInternal();
+    this.#cancelPairingInternal(false);
+    this.#stopHostTunnel();
+    this.#peerPool.disconnect();
+
+    const registerRole = async (rotate, descriptorFn) => {
+      let descriptor = await descriptorFn();
+      try {
+        return { descriptor, tokens: await this.#api.registerIamDevice(descriptor, session) };
+      } catch (err) {
+        if (!(err instanceof RemoteApiError) || !ROTATE_ON_CODES.has(err.code)) throw err;
+        rotate();
+        descriptor = await descriptorFn();
+        return { descriptor, tokens: await this.#api.registerIamDevice(descriptor, session) };
+      }
+    };
+    const host = await registerRole(() => this.#rotateHostIdentity(), () => this.#hostDescriptor());
+    if (this.#closed || gen !== this.#authGen) return this.state();
+    const client = await registerRole(() => this.#rotateClientIdentity(), () => this.#clientDescriptor());
+    if (this.#closed || gen !== this.#authGen) return this.state();
+
+    this.#store.signedIn = true;
+    this.#store.account = label;
+    this.#store.provider = 'sdkwork-iam';
+    this.#store.iamScope = scope ?? this.#store.iamScope ?? null;
+    this.#store.hostOnly = false;
+    this.#store.host.tokens = host.tokens;
+    this.#store.client.tokens = client.tokens;
+    this.#managerError = null;
+    this.#hosts = [];
+    this.#saveStore();
+    this.#api.setAccountProvider('sdkwork-iam');
+    this.#startHostTunnel();
+    this.#applyHostPresence({ restart: true });
+    this.#changedSoon();
+    return this.state();
+  }
 
   async providers({ serverUrl } = {}) {
     const api = this.#apiFor(serverUrl);
@@ -392,8 +527,11 @@ export class RemoteManager extends EventEmitter {
     this.#cancelPairingInternal(false);
     this.#store.serverUrl = canonical;
     this.#api = new RemoteServerApi(canonical, { fetchImpl: this.#fetchImpl });
+    this.#api.setIamSession(this.#iamSession);
+    this.#api.setAccountProvider(null);
     this.#managerError = null;
     this.#saveStore();
+    this.#applyHostPresence();
     this.#changedSoon();
     return this.state();
   }
@@ -412,7 +550,10 @@ export class RemoteManager extends EventEmitter {
       this.#cancelPairingInternal(false);
       this.#store.serverUrl = canonical;
       this.#api = new RemoteServerApi(canonical, { fetchImpl: this.#fetchImpl });
+      this.#api.setIamSession(this.#iamSession);
+      this.#api.setAccountProvider(this.#store.signedIn ? this.#store.provider : null);
       this.#saveStore();
+      this.#applyHostPresence();
     }
   }
 
@@ -469,13 +610,16 @@ export class RemoteManager extends EventEmitter {
     this.#store.signedIn = true;
     this.#store.account = account;
     this.#store.provider = provider;
+    this.#store.iamScope = null;
     this.#store.hostOnly = hostOnly;
     this.#store.host.tokens = hostTokens;
     this.#store.client.tokens = clientTokens;
     this.#managerError = null;
     this.#hosts = [];
     this.#saveStore();
+    this.#api.setAccountProvider(provider);
     this.#startHostTunnel();
+    this.#applyHostPresence();
     this.#changedSoon();
     return this.state();
   }
@@ -700,13 +844,17 @@ export class RemoteManager extends EventEmitter {
       this.#store.signedIn = true;
       this.#store.account = account;
       this.#store.provider = 'pairing';
+      this.#store.iamScope = null;
       this.#store.hostOnly = hostOnly;
       this.#store.host.tokens = tokens;
       this.#store.client.tokens = clientTokens;
       this.#managerError = null;
       this.#hosts = [];
       this.#saveStore();
+      entry.api.setAccountProvider('pairing');
+      this.#api.setAccountProvider('pairing');
       this.#startHostTunnel();
+      this.#applyHostPresence();
       this.#changedSoon();
     })();
     entry.commitPromise = commit;
@@ -972,13 +1120,15 @@ export class RemoteManager extends EventEmitter {
     this.#cancelOAuthInternal();
     this.#cancelPairingInternal(true);
     this.#peerPool.disconnect();
+    this.#hostPresence?.stop();
     this.#stopHostTunnel();
 
     const api = this.#api;
     const revoke = async role => {
       try {
         const token = await this.#getRoleAccessToken(role, false);
-        await api.revokeSelf(token);
+        const deviceId = role === 'host' ? this.#store.host.deviceId : this.#store.client.deviceId;
+        await api.revokeSelf(token, deviceId);
       } catch { /* best-effort */ }
     };
     if (this.#store.signedIn) {
@@ -992,6 +1142,7 @@ export class RemoteManager extends EventEmitter {
     this.#store.signedIn = false;
     this.#store.account = null;
     this.#store.provider = null;
+    this.#store.iamScope = null;
     this.#store.hostOnly = false;
     // Fresh deviceId on next sign-in so a revoked id does not collide, while preserving gateway.key unification.
     this.#store.host = {
@@ -1011,6 +1162,8 @@ export class RemoteManager extends EventEmitter {
     this.#hosts = [];
     this.#managerError = null;
     this.#saveStore();
+    this.#api.setAccountProvider(null);
+    this.#applyHostPresence();
     this.#changedSoon();
     return this.state();
   }
@@ -1049,6 +1202,9 @@ export class RemoteManager extends EventEmitter {
     try {
       if (action === 'providers') return send(res, 200, await this.providers({ serverUrl: body.serverUrl }));
       if (action === 'set-server') return send(res, 200, await this.setServer(body.serverUrl));
+      if (action === 'set-iam-session') {
+        return send(res, 200, await this.setIamSession(body.tokens, { serverUrl: body.serverUrl, account: body.account }));
+      }
       if (action === 'oauth-start') return send(res, 200, await this.startOAuth({ providerId: body.providerId, serverUrl: body.serverUrl }));
       if (action === 'oauth-cancel') return send(res, 200, this.cancelOAuth());
       if (action === 'login-password') return send(res, 200, await this.loginWithPassword({ email: body.email, password: body.password, serverUrl: body.serverUrl }));
@@ -1075,6 +1231,8 @@ export class RemoteManager extends EventEmitter {
     this.#cancelOAuthInternal();
     this.#cancelPairingInternal(false);
     this.#peerPool.close();
+    this.#hostPresence?.stop();
+    this.#hostPresence = null;
     this.#stopHostTunnel();
     for (const [res, done] of [...this.#watching]) {
       done();

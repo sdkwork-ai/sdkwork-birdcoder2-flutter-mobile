@@ -7,7 +7,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../desktop/platform.dart';
+import '../desktop/this_computer.dart';
 import '../l10n/l10n.dart';
+import '../remote/iam/iam_auth_data_source.dart';
+import '../remote/iam/iam_remote_session.dart';
+import '../remote/iam/iam_runtime_env.dart';
 import '../remote/link_status.dart';
 import '../remote/relay/dsh_remote_backend.dart';
 import 'android_features.dart';
@@ -514,7 +518,6 @@ class _RelayServerActions {
     await ref.read(relayServerProvider.notifier)._set(selection);
     if (_owns(operation, selection)) ref.invalidate(relayAccountProvider);
   }
-
 }
 
 const defaultRelayServer = 'https://dsh.r2049.cn';
@@ -525,9 +528,10 @@ final relayServerProvider = NotifierProvider<RelayServerController, String?>(Rel
 /// override with a fake; [UnavailableRelayBackend] turns the native relay off.
 final relayBackendProvider = Provider<RelayBackend>((ref) {
   final history = ref.read(remoteCompactHistoryProvider.notifier);
+  final iamOrigin = resolveIamRuntimeEnv().appApiBaseUrl;
   final backend = DshRemoteRelayBackend(
     secrets: ref.watch(secretStoreProvider),
-    serverUrl: ref.watch(relayServerProvider),
+    serverUrl: ref.watch(relayServerProvider) ?? (iamOrigin.isEmpty ? null : iamOrigin),
     clientVersion: AppInfo.version.split('+').first,
     // flutter_webrtc has no HarmonyOS implementation: straight to the relay,
     // not two handshakes that fail on the way there.
@@ -547,6 +551,34 @@ final relayBackendProvider = Provider<RelayBackend>((ref) {
     SharedPreferences.getInstance().then((prefs) => prefs.remove('remote_direct_p2p')).catchError((_) => false),
   );
   ref.onDispose(() => unawaited(backend.close()));
+  if (ref.exists(iamRuntimeProvider)) {
+    final runtime = ref.read(iamRuntimeProvider).asData?.value;
+    if (runtime != null && runtime.hasSession) {
+      Future<void>.microtask(() {
+        if (!ref.mounted) return;
+        unawaited(
+          syncIamRemoteSession(
+            runtime,
+            backend: backend,
+            invalidateRemoteAccount: () {
+              if (ref.mounted) ref.invalidate(relayAccountProvider);
+            },
+            syncLocalHost: ref.exists(thisComputerProvider)
+                ? ({authToken, accessToken, account, serverUrl, scope}) => ref
+                      .read(thisComputerProvider.notifier)
+                      .syncIamSession(
+                        authToken: authToken,
+                        accessToken: accessToken,
+                        account: account,
+                        serverUrl: serverUrl,
+                        scope: scope,
+                      )
+                : null,
+          ),
+        );
+      });
+    }
+  }
   return backend;
 });
 
@@ -796,7 +828,14 @@ class RelayAccountController extends AsyncNotifier<RelayAccountState> {
     await (backend as RelayHostRemovalBackend).removeHost(host);
     if (!_isCurrent(epoch, backend)) return;
     unawaited(ref.read(activeHostProvider.notifier).forget((h) => h == HostRef.relay(host.id)));
-    state = AsyncData(_now.copyWith(hosts: [for (final h in _now.hosts) if (h.id != host.id) h]));
+    state = AsyncData(
+      _now.copyWith(
+        hosts: [
+          for (final h in _now.hosts)
+            if (h.id != host.id) h,
+        ],
+      ),
+    );
     unawaited(refresh());
   }
 }

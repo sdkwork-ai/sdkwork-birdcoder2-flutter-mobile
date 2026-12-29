@@ -147,6 +147,8 @@ class FakeRemoteServer {
   final Map<String, FakeDevice> devices = {};
   final Map<String, FakeToken> _tokens = {};
   final Set<String> _webTokens = {};
+  final Map<String, String> iamSessions = {};
+  bool iamProblemErrors = false;
   final Map<String, Map<String, Object?>> _qr = {};
   final Map<String, FakePeer> peers = {};
   final Map<String, Set<FakePeer>> _clientPeers = {};
@@ -237,6 +239,20 @@ class FakeRemoteServer {
     return token;
   }
 
+  /// Adds a verified SDKWork IAM dual-token session accepted by the app-api
+  /// device authority (`/app/v3/api/ai/devices/*`).
+  void addIamSession(String authToken, String accessToken) {
+    iamSessions[authToken] = accessToken;
+  }
+
+  bool _hasValidIamSession(HttpRequest request) {
+    final auth = request.headers.value(HttpHeaders.authorizationHeader);
+    final access = request.headers.value('Access-Token');
+    if (auth == null || !auth.startsWith('Bearer ') || access == null) return false;
+    final expected = iamSessions[auth.substring(7)];
+    return expected != null && expected == access;
+  }
+
   Map<String, Object?> _descriptor(FakeDevice d) => {
     ...d.descriptor,
     'membershipId': 'account:fake',
@@ -250,14 +266,16 @@ class FakeRemoteServer {
     final response = request.response;
     final beforeResponse = switch (path) {
       '/api/v1/auth/me' => beforeAccountLookupResponse,
-      '/api/v1/devices/register' => beforeRegistrationResponse,
-      '/api/v1/auth/refresh' => beforeRefreshResponse,
+      '/api/v1/devices/register' || '/app/v3/api/ai/devices/register' => beforeRegistrationResponse,
+      '/api/v1/auth/refresh' || '/app/v3/api/ai/devices/refresh' => beforeRefreshResponse,
       '/api/v1/devices/self' => beforeRevokeResponse,
       _ => null,
     };
     if (path == '/api/v1/auth/me') beforeAccountLookupResponse = null;
-    if (path == '/api/v1/devices/register') beforeRegistrationResponse = null;
-    if (path == '/api/v1/auth/refresh') beforeRefreshResponse = null;
+    if (path == '/api/v1/devices/register' || path == '/app/v3/api/ai/devices/register') {
+      beforeRegistrationResponse = null;
+    }
+    if (path == '/api/v1/auth/refresh' || path == '/app/v3/api/ai/devices/refresh') beforeRefreshResponse = null;
     if (path == '/api/v1/devices/self') beforeRevokeResponse = null;
     Future<void> json(int status, Object? body) async {
       if (beforeResponse != null) await beforeResponse();
@@ -348,7 +366,7 @@ class FakeRemoteServer {
       _tokens.removeWhere((_, t) => t.deviceId == device['deviceId']);
       return json(200, _issue(device['deviceId']! as String));
     }
-    if (request.method == 'POST' && path == '/api/v1/auth/refresh') {
+    if (request.method == 'POST' && (path == '/api/v1/auth/refresh' || path == '/app/v3/api/ai/devices/refresh')) {
       if (failNextRefresh) {
         failNextRefresh = false;
         return error(503, 'SERVICE_UNAVAILABLE');
@@ -368,6 +386,9 @@ class FakeRemoteServer {
       token.used = true;
       refreshCount++;
       return json(200, _issue(token.deviceId, refreshExpires: token.expires));
+    }
+    if (path.startsWith('/app/v3/api/ai/devices')) {
+      return _handleIamDeviceAuthority(request, path, auth, json, error, body);
     }
     final source = _authenticate(auth);
     if (source == null) return error(401, 'AUTH_INVALID');
@@ -437,6 +458,68 @@ class FakeRemoteServer {
       return json(200, result);
     }
     return error(404, 'METHOD_NOT_FOUND');
+  }
+
+  Future<void> _handleIamDeviceAuthority(
+    HttpRequest request,
+    String path,
+    String? auth,
+    Future<void> Function(int status, Object? body) json,
+    Future<void> Function(int status, String code) error,
+    Future<Map<String, Object?>> Function() body,
+  ) async {
+    final authorized = _hasValidIamSession(request);
+    Future<void> unauthorized() async {
+      if (!iamProblemErrors) return error(401, 'AUTH_INVALID');
+      request.response.headers.contentType = ContentType.json;
+      return json(401, {
+        'code': 40101,
+        'title': 'Authentication Required',
+        'detail': 'a verified SDKWork IAM dual-token session is required',
+        'status': 401,
+      });
+    }
+
+    if (request.method == 'POST' && path == '/app/v3/api/ai/devices/register') {
+      if (!authorized) return unauthorized();
+      final device = ((await body())['device']! as Map).cast<String, Object?>();
+      if (device['role'] == 'client' && device.containsKey('harnessVersion')) {
+        return error(400, 'INVALID_MESSAGE');
+      }
+      final old = devices[device['deviceId']];
+      if (old != null && old.revoked) return error(403, 'DEVICE_REVOKED');
+      if (old != null && old.descriptor['identityKey'] != device['identityKey']) {
+        return error(409, 'PEER_IDENTITY_MISMATCH');
+      }
+      devices[device['deviceId']! as String] = FakeDevice(device);
+      _tokens.removeWhere((_, t) => t.deviceId == device['deviceId']);
+      return json(200, _issue(device['deviceId']! as String));
+    }
+    if (!authorized) return unauthorized();
+    if (request.method == 'GET' && path == '/app/v3/api/ai/devices') {
+      return json(200, {
+        'items': devices.values
+            .where((d) => d.role == 'host' && !d.revoked)
+            .map((d) => _descriptor(d)..remove('identityKey'))
+            .toList(),
+        'nextCursor': null,
+      });
+    }
+    final match = RegExp(r'^/app/v3/api/ai/devices/([^/]+)$').firstMatch(path);
+    if (match == null) return error(404, 'METHOD_NOT_FOUND');
+    final deviceId = Uri.decodeComponent(match.group(1)!);
+    final target = devices[deviceId];
+    if (request.method == 'GET') {
+      if (target == null || target.revoked) return error(404, 'DEVICE_NOT_FOUND');
+      return json(200, _descriptor(target));
+    }
+    if (request.method == 'DELETE') {
+      if (target == null) return error(404, 'DEVICE_NOT_FOUND');
+      if (target.revoked) return error(403, 'DEVICE_REVOKED');
+      target.revoked = true;
+      return json(200, {'status': 'revoked'});
+    }
+    return error(405, 'METHOD_NOT_FOUND');
   }
 
   // --- Control gateway (relay only) ----------------------------------------

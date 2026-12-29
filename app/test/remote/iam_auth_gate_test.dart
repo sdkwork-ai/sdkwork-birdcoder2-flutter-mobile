@@ -87,4 +87,18 @@ void main() {
       expect(stored.containsKey(key), isFalse, reason: '$key must be cleared');
     }
   });
+
+  test('session commits and clears notify the auth gate', () async {
+    runtime = build();
+    var changes = 0;
+    runtime.addListener(() => changes++);
+    await runtime.establishSession(
+      accessToken: 'access',
+      authToken: 'auth',
+      userId: 'user-1',
+      tenantId: '100001',
+    );
+    await runtime.clearSession();
+    expect(changes, 2);
+  });
 }

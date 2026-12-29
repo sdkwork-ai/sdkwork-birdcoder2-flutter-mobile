@@ -22,6 +22,7 @@ import {
   ProtocolError, remoteClientVersion, toBase64Url, uuidV7,
 } from './protocol.js';
 import { controlSocketUrl, RemoteApiError } from './server-api.js';
+import { isAllowedRemoteEndpoint } from './remote-allowlist.js';
 
 const REMOTE_DATA_CHANNEL_LABEL = 'dsh';
 const MAX_STREAMS_PER_CONN = 32;
@@ -1065,6 +1066,12 @@ export class HostTunnel extends EventEmitter {
   }
 
   async #dispatchUnary(conn, endpoint, args) {
+    if (!isAllowedRemoteEndpoint(endpoint)) {
+      return {
+        ok: false,
+        error: { code: 'METHOD_NOT_ALLOWED', message: 'Endpoint is not available over Remote.', details: {} },
+      };
+    }
     if (endpoint === 'agentBackends/call') {
       const request = args?.request ?? {};
       try {
@@ -1162,6 +1169,10 @@ export class HostTunnel extends EventEmitter {
   }
 
   async #openStream(conn, streamId, endpoint, args, respond, reject) {
+    if (!isAllowedRemoteEndpoint(endpoint)) {
+      await reject('METHOD_NOT_ALLOWED', 'Endpoint is not available over Remote.');
+      return;
+    }
     const ac = new AbortController();
     const onConnAbort = () => ac.abort();
     conn.abort.signal.addEventListener('abort', onConnAbort, { once: true });

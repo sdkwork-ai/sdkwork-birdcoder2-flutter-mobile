@@ -87,11 +87,18 @@ abstract class ThisComputerController extends Notifier<ThisComputer> {
 
   Future<void> remoteOAuthCancel() async {}
 
-  Future<RemotePasswordLoginResult> remoteLoginPassword(
-    String email,
-    String password, {
+  Future<RemotePasswordLoginResult> remoteLoginPassword(String email, String password, {String? serverUrl}) async =>
+      RemotePasswordSignedIn(state.remoteAccount ?? const RemoteAccountState());
+
+  /// Supplies (or clears) the app's verified SDKWork IAM session to the
+  /// built-in Remote manager. Memory only; never persisted.
+  Future<void> syncIamSession({
+    String? authToken,
+    String? accessToken,
+    String? account,
     String? serverUrl,
-  }) async => RemotePasswordSignedIn(state.remoteAccount ?? const RemoteAccountState());
+    String? scope,
+  }) async {}
 
   Future<void> remoteLogin2fa(String challengeToken, String code) async {}
 

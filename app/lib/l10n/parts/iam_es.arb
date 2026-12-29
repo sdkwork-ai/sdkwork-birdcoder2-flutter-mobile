@@ -10,5 +10,20 @@
   "iamErrorCodeRequired": "Introduce el código de verificación.",
   "iamErrorRequestFailed": "La solicitud falló. Inténtalo de nuevo.",
   "iamSignOutTitle": "¿Cerrar sesión en BordCoder?",
-  "iamSignOutBody": "Tendrás que iniciar sesión de nuevo para usar la app."
+  "iamSignOutBody": "Tendrás que iniciar sesión de nuevo para usar la app.",
+  "iamAuthUnavailableTitle": "Inicio de sesión no disponible",
+  "iamAuthUnavailableBody": "No se pudo cargar la política de inicio de sesión de esta app. Inténtalo de nuevo.",
+  "iamAuthSsoTitle": "Se requiere inicio de sesión único",
+  "iamAuthSsoBody": "Esta app requiere inicio de sesión único (SSO). Completa el inicio allí y vuelve a intentarlo.",
+  "iamErrorPersonalLoginDisabled": "El inicio de sesión personal está desactivado para esta app. Usa una cuenta de empresa.",
+  "iamErrorEnterpriseLoginDisabled": "El inicio de sesión de empresa está desactivado para esta app. Usa una cuenta personal.",
+  "iamErrorEnterpriseMembershipRequired": "Esta cuenta aún no tiene ninguna organización activa. Pide ayuda a un administrador o completa la verificación de empresa.",
+  "iamErrorAccountTypeInvalid": "El tipo de cuenta no es válido. Vuelve a elegirlo.",
+  "iamErrorPersonalRegistrationDisabled": "El registro personal está desactivado para esta app.",
+  "iamErrorEnterpriseRegistrationDisabled": "El registro de empresa está desactivado para esta app.",
+  "iamErrorOrganizationNameRequired": "Introduce el nombre de la organización.",
+  "iamErrorPasswordMismatch": "Las contraseñas no coinciden.",
+  "iamErrorInvalidCode": "El código de verificación es incorrecto o ha caducado.",
+  "iamErrorTooManyRequests": "Demasiados intentos. Inténtalo más tarde.",
+  "iamErrorVerificationUnavailable": "El servicio de códigos de verificación no está disponible temporalmente. Inténtalo de nuevo."
 }

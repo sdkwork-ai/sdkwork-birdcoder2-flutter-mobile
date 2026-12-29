@@ -138,6 +138,41 @@ class AccountLogin {
   final DateTime? expiresAt;
 }
 
+/// The embedding application's verified SDKWork IAM dual-token session.
+///
+/// Memory only: the pair authorizes the app-api device authority
+/// (`/app/v3/api/ai/devices/*`) and is never persisted or logged. Once the
+/// device pair is issued, tunnel calls authenticate with that device pair.
+class IamSessionTokens {
+  const IamSessionTokens({required this.authToken, required this.accessToken});
+
+  final String authToken;
+  final String accessToken;
+
+  bool get isComplete => authToken.trim().isNotEmpty && accessToken.trim().isNotEmpty;
+}
+
+/// App-api device authority paths shared by SDKWork agents and the device
+/// contract (`sdkwork-agents` `REMOTE_ROUTES`).
+const String iamDeviceAuthorityPath = '/app/v3/api/ai/devices';
+
+Map<String, String> _iamHeaders(IamSessionTokens session) {
+  if (!session.isComplete) {
+    throw const RemoteApiException('IAM_SESSION_REQUIRED', 'A complete SDKWork IAM session is required.');
+  }
+  return {'Authorization': 'Bearer ${session.authToken}', 'Access-Token': session.accessToken};
+}
+
+/// Unwraps the optional SDKWork `SdkWorkApiResponse` envelope (`{data: ...}`)
+/// while keeping bare legacy responses unchanged.
+Object? _unwrapIamResponse(Object? value) {
+  final map = asMap(value);
+  if (map == null || !map.containsKey('data')) return value;
+  final data = map['data'];
+  final dataMap = asMap(data);
+  return dataMap != null && dataMap.containsKey('item') ? dataMap['item'] : data;
+}
+
 /// Device descriptor sent at registration. Client descriptors never
 /// carry `harnessVersion`.
 class DeviceDescriptor {
@@ -453,14 +488,52 @@ class RemoteServerApi {
     );
   }
 
+  /// `POST /app/v3/api/ai/devices/register` under SDKWork IAM dual tokens.
+  ///
+  /// The app-api authority resolves the owner from the verified session and
+  /// returns a bare device token pair (or the SDKWork envelope around it).
+  Future<DeviceTokenPair> registerIamDevice(DeviceDescriptor device, IamSessionTokens session) async {
+    device.validate();
+    final headers = _iamHeaders(session);
+    return DeviceTokenPair.parse(
+      _unwrapIamResponse(
+        await _request(
+          'POST',
+          '$iamDeviceAuthorityPath/register',
+          body: {'v': 1, 'device': device.toJson()},
+          headers: headers,
+        ),
+      ),
+    );
+  }
+
   /// `POST /api/v1/auth/refresh` (rotates the refresh token).
   Future<DeviceTokenPair> refresh(String deviceId, String refreshToken) async => DeviceTokenPair.parse(
     await _request('POST', '/api/v1/auth/refresh', body: {'deviceId': deviceId, 'refreshToken': refreshToken}),
   );
 
+  /// `POST /app/v3/api/ai/devices/refresh` (credential-free device authority).
+  Future<DeviceTokenPair> refreshIamDevice(String deviceId, String refreshToken) async => DeviceTokenPair.parse(
+    _unwrapIamResponse(
+      await _request(
+        'POST',
+        '$iamDeviceAuthorityPath/refresh',
+        body: {'deviceId': deviceId, 'refreshToken': refreshToken},
+      ),
+    ),
+  );
+
   /// Hosts this client may reach (same-account membership).
-  Future<List<ServerHostListing>> listHosts(String accessToken) async {
-    final items = asMap(await _request('GET', '/api/v1/devices', bearer: accessToken))?['items'];
+  Future<List<ServerHostListing>> listHosts(String accessToken) async =>
+      _parseHostListings(await _request('GET', '/api/v1/devices', bearer: accessToken));
+
+  /// SDKWork app-api Host directory (caller-scoped dual-token read).
+  Future<List<ServerHostListing>> listIamHosts(IamSessionTokens session) async => _parseHostListings(
+    _unwrapIamResponse(await _request('GET', iamDeviceAuthorityPath, headers: _iamHeaders(session))),
+  );
+
+  static List<ServerHostListing> _parseHostListings(Object? body) {
+    final items = asMap(_unwrapIamResponse(body))?['items'];
     if (items is! List) {
       throw const RemoteApiException('INVALID_MESSAGE', 'The server returned an invalid device list.');
     }
@@ -495,30 +568,66 @@ class RemoteServerApi {
   /// `GET /api/v1/devices/{id}`: descriptor with the identity key.
   Future<AuthorizedPeer> device(String accessToken, String deviceId) async {
     final item = asMap(await _request('GET', '/api/v1/devices/${Uri.encodeComponent(deviceId)}', bearer: accessToken));
+    final peer = _parseAuthorizedPeer(item, deviceId);
+    // Older deployments inline presence; newer Servers expose it separately.
+    // Absence is not an offline verdict. Never downgrade authentication or
+    // malformed responses to an offline Host.
+    if (item != null && item['online'] is bool) {
+      return AuthorizedPeer(
+        deviceId: peer.deviceId,
+        name: peer.name,
+        role: peer.role,
+        platform: peer.platform,
+        identityKey: peer.identityKey,
+        membershipId: peer.membershipId,
+        online: peer.online,
+        lastSeenAt: peer.lastSeenAt,
+        clientVersion: peer.clientVersion,
+        harnessVersion: peer.harnessVersion,
+      );
+    }
+    final value = asMap(
+      await _request('GET', '/api/v1/devices/${Uri.encodeComponent(deviceId)}/presence', bearer: accessToken),
+    );
+    if (value == null || value['online'] is! bool || (value['deviceId'] != null && value['deviceId'] != deviceId)) {
+      throw const RemoteApiException('INVALID_MESSAGE', 'The server returned invalid device presence.');
+    }
+    final lastSeen = asInt(value['lastSeenAt']);
+    return AuthorizedPeer(
+      deviceId: peer.deviceId,
+      name: peer.name,
+      role: peer.role,
+      platform: peer.platform,
+      identityKey: peer.identityKey,
+      membershipId: peer.membershipId,
+      online: value['online']! as bool,
+      lastSeenAt: lastSeen == null || lastSeen <= 0 ? peer.lastSeenAt : DateTime.fromMillisecondsSinceEpoch(lastSeen),
+      clientVersion: peer.clientVersion,
+      harnessVersion: peer.harnessVersion,
+    );
+  }
+
+  /// `GET /app/v3/api/ai/devices/{deviceId}`: app-api peer descriptor.
+  Future<AuthorizedPeer> iamDevice(IamSessionTokens session, String deviceId) async {
+    final body = _unwrapIamResponse(
+      await _request('GET', '$iamDeviceAuthorityPath/${Uri.encodeComponent(deviceId)}', headers: _iamHeaders(session)),
+    );
+    return _parseAuthorizedPeer(asMap(body), deviceId);
+  }
+
+  static AuthorizedPeer _parseAuthorizedPeer(JsonMap? item, String expectedDeviceId) {
     final role = item?['role'];
     if (item == null ||
         (role != 'host' && role != 'client') ||
         (asString(item['deviceId']) ?? '').isEmpty ||
+        (asString(item['deviceId']) != expectedDeviceId) ||
         (asString(item['name']) ?? '').isEmpty ||
         asString(item['platform']) == null ||
         (asString(item['identityKey']) ?? '').isEmpty ||
         (asString(item['membershipId']) ?? '').isEmpty) {
       throw const RemoteApiException('INVALID_MESSAGE', 'The server returned an invalid peer descriptor.');
     }
-    // Older deployments inline presence; newer Servers expose it separately.
-    // Absence is not an offline verdict. Never downgrade authentication or
-    // malformed responses to an offline Host.
-    Map<String, Object?> presence = item;
-    if (item['online'] is! bool) {
-      final value = asMap(
-        await _request('GET', '/api/v1/devices/${Uri.encodeComponent(deviceId)}/presence', bearer: accessToken),
-      );
-      if (value == null || value['online'] is! bool || (value['deviceId'] != null && value['deviceId'] != deviceId)) {
-        throw const RemoteApiException('INVALID_MESSAGE', 'The server returned invalid device presence.');
-      }
-      presence = value;
-    }
-    final lastSeen = asInt(presence['lastSeenAt']);
+    final lastSeen = asInt(item['lastSeenAt']);
     return AuthorizedPeer(
       deviceId: item['deviceId']! as String,
       name: item['name']! as String,
@@ -526,7 +635,7 @@ class RemoteServerApi {
       platform: item['platform']! as String,
       identityKey: item['identityKey']! as String,
       membershipId: item['membershipId']! as String,
-      online: presence['online']! as bool,
+      online: item['online'] is bool ? item['online']! as bool : null,
       lastSeenAt: lastSeen == null || lastSeen <= 0 ? null : DateTime.fromMillisecondsSinceEpoch(lastSeen),
       clientVersion: asString(item['clientVersion']),
       harnessVersion: asString(item['harnessVersion']),
@@ -535,6 +644,10 @@ class RemoteServerApi {
 
   /// `DELETE /api/v1/devices/self`: revokes this device on the Server.
   Future<void> revokeSelf(String accessToken) => _request('DELETE', '/api/v1/devices/self', bearer: accessToken);
+
+  /// `DELETE /app/v3/api/ai/devices/{deviceId}`: SDKWork app-api revoke.
+  Future<void> revokeIamDevice(IamSessionTokens session, String deviceId) =>
+      _request('DELETE', '$iamDeviceAuthorityPath/${Uri.encodeComponent(deviceId)}', headers: _iamHeaders(session));
 
   /// `DELETE /api/v1/device-memberships/{peerDeviceId}` (upstream `docs/device-pairing-v1.md` §6):
   /// revokes only this device's membership with [peerDeviceId] without deleting the peer or account.
@@ -707,20 +820,41 @@ class RemoteServerApi {
       }
     }
     if (status >= 200 && status < 300) return decoded;
-    final error = asMap(asMap(decoded)?['error']);
-    final serverCode = asString(error?['code']) ?? asString(asMap(decoded)?['code']);
+    final decodedMap = asMap(decoded);
+    final error = asMap(decodedMap?['error']);
+    final rawProblemCode = decodedMap?['code'];
+    final problemCode = rawProblemCode is String
+        ? rawProblemCode
+        : rawProblemCode is num
+        ? '$rawProblemCode'
+        : null;
+    var serverCode = asString(error?['code']) ?? problemCode;
+    // SDKWork app-api refusals use RFC 9457 with a numeric result code
+    // (`40101` etc.) and `detail`; classify them through the transport status
+    // so an invalid IAM session is recognized as AUTH_INVALID rather than prose.
+    if ((status == 401 || status == 403) && serverCode != null && RegExp(r'^\d+$').hasMatch(serverCode)) {
+      serverCode = 'AUTH_INVALID';
+    }
     // A proxy may throttle a registration with a misleading DEVICE_REVOKED body.
     final code = switch (status) {
       429 => 'RATE_LIMITED',
       405 => 'METHOD_NOT_FOUND',
       404
           when (path.startsWith('/api/v1/routing/hosts/') || path.startsWith('/api/v1/device-memberships/')) &&
-              (serverCode == null || serverCode.isEmpty) =>
+              (serverCode == null ||
+                  serverCode.isEmpty ||
+                  // SDKWork app-api route-less 404s are RFC 9457 ProblemDetail
+                  // with a numeric code (40401); the route is absent, not the device.
+                  RegExp(r'^\d+$').hasMatch(serverCode)) =>
         'NOT_FOUND',
       _ => serverCode ?? _statusCode(status),
     };
     final message =
-        asString(error?['message']) ?? asString(asMap(decoded)?['detail']) ?? 'The server rejected the request.';
+        asString(error?['message']) ??
+        asString(decodedMap?['detail']) ??
+        asString(decodedMap?['title']) ??
+        asString(decodedMap?['message']) ??
+        'The server rejected the request.';
     throw RemoteApiException(
       code,
       message,

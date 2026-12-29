@@ -77,6 +77,17 @@ await client.close();                                // or account.logout()
 
 `RemoteHost` fields: `id`, `name` (untrusted, escape it in the UI), `platform`, `online`, `harnessVersion` (DSH on the Host), `pluginVersion` (ds-harness-remote), `lastSeenAt`, `identityKey`, `fingerprint` (`ABCD EF01 2345`), `pinnedIdentityKey`, and `trust` (`pinned | unpinned | keyChanged | unknown`).
 
+### SDKWork IAM device authority
+
+On SDKWork deployments the user signs in through IAM once, and the app supplies that in-memory dual-token session with `RemoteAccount.setIamSession(IamSessionTokens(authToken, accessToken))` (or registers with `signInWithIamSession`). Under that session the client uses the app-api device authority implemented by `sdkwork-agents`:
+
+- `POST /app/v3/api/ai/devices/register` (dual token headers) registers or renews the device and returns the bare device token pair.
+- `POST /app/v3/api/ai/devices/refresh` rotates the device pair without IAM.
+- `GET /app/v3/api/ai/devices` and `GET /app/v3/api/ai/devices/{deviceId}` read the caller's Hosts and one authorized peer descriptor with its `identityKey`.
+- `DELETE /app/v3/api/ai/devices/{deviceId}` revokes the device.
+
+The IAM tokens stay in memory and are never written to `SecretStore` or logs. A rejected refresh renews the same device identity from the IAM session when one is present; without an IAM session the legacy `/api/v1/*` self-hosted contract remains available.
+
 ### `connectHost`
 
 It returns once the first `$events` generation is ready. It throws `RemoteConnectException(failure)` in three cases: immediately for terminal failures, immediately for `HOST_OFFLINE`, and otherwise after `timeout`. Opening a connection does this:

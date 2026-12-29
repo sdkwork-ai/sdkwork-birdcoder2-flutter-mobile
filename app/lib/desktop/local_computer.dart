@@ -16,8 +16,7 @@ import '../l10n/l10n.dart' show appL10n;
 import '../remote/ssh/agent_host_package.dart';
 import '../state/agent_host_state.dart' show agentHostPackageProvider;
 import '../state/app_info.dart';
-import '../state/connection_state.dart'
-    show HostConnection, thisHostAgentsConnectionProvider, thisHostPlaceProvider;
+import '../state/connection_state.dart' show HostConnection, thisHostAgentsConnectionProvider, thisHostPlaceProvider;
 import '../state/hosts_state.dart' show HostKind, HostRef, defaultHostProvider;
 import 'dsh_presence.dart';
 import 'this_computer.dart';
@@ -139,12 +138,7 @@ class LocalHost {
     }
     if (running != null) return running.host;
     node ??= await _findNode();
-    final printed = await _node(node, [
-      _entry(installed),
-      'start',
-      '--json',
-      ..._data,
-    ], const Duration(seconds: 75));
+    final printed = await _node(node, [_entry(installed), 'start', '--json', ..._data], const Duration(seconds: 75));
     final lines = const LineSplitter().convert(printed.trim());
     final started = AgentHostPlace.parse(lines.isEmpty ? null : lines.last);
     if (started == null || await _answers(started) == null) {
@@ -180,7 +174,9 @@ class LocalHost {
       final budget = left();
       final requestTimeout = budget < minRequest ? minRequest : budget;
       if (requestTimeout <= Duration.zero) return;
-      final response = await connection.postJson('/dsh-go/v1/agent-host', const {'action': 'stop'}, timeout: requestTimeout);
+      final response = await connection.postJson('/dsh-go/v1/agent-host', const {
+        'action': 'stop',
+      }, timeout: requestTimeout);
       wait = response.statusCode == 200 || response.statusCode == 503;
     } on DshException {
       return;
@@ -378,6 +374,7 @@ class LocalComputerController extends ThisComputerController {
   StreamSubscription<RemoteAccountState>? _remoteSub;
   Timer? _remoteRetry;
   RemoteAccountState? _remoteAccount;
+  ({String authToken, String accessToken, String? account, String? serverUrl, String? scope})? _iamSession;
   AgentHostPlace? _place;
   Completer<AgentHostPlace> _placed = Completer<AgentHostPlace>();
 
@@ -514,6 +511,7 @@ class LocalComputerController extends ThisComputerController {
         // The SSE watch sends the current gateway state immediately as its first event.
         final epoch = _ups;
         _startRemoteWatch(connection, round, epoch);
+        unawaited(_applyIamSession(connection));
         await watchGateway(
           connection,
           (next) {
@@ -573,12 +571,29 @@ class LocalComputerController extends ThisComputerController {
     final next = await connection.remoteAccountDo(action, params: params);
     if (ref.mounted && _connection == connection) {
       _remoteAccount = next;
-      state = ThisComputer(
-        phase: state.phase,
-        gateway: state.gateway,
-        remoteAccount: next,
-        hostEpoch: _ups,
+      state = ThisComputer(phase: state.phase, gateway: state.gateway, remoteAccount: next, hostEpoch: _ups);
+    }
+  }
+
+  Future<void> _applyIamSession(DshConnection connection) async {
+    final session = _iamSession;
+    try {
+      await connection.remoteAccountDo(
+        'set-iam-session',
+        params: {
+          'tokens': session == null
+              ? null
+              : {
+                  'authToken': session.authToken,
+                  'accessToken': session.accessToken,
+                  'scope': ?session.scope,
+                },
+          'account': ?session?.account,
+          'serverUrl': ?session?.serverUrl,
+        },
       );
+    } on Object {
+      // Older hosts may not know the action yet; the next connection retries.
     }
   }
 
@@ -635,20 +650,14 @@ class LocalComputerController extends ThisComputerController {
   Future<void> remoteSetServer(String serverUrl) => _remoteDo('set-server', params: {'serverUrl': serverUrl});
 
   @override
-  Future<void> remoteOAuthStart(String providerId, {String? serverUrl}) => _remoteDo(
-    'oauth-start',
-    params: {'providerId': providerId, 'serverUrl': ?serverUrl},
-  );
+  Future<void> remoteOAuthStart(String providerId, {String? serverUrl}) =>
+      _remoteDo('oauth-start', params: {'providerId': providerId, 'serverUrl': ?serverUrl});
 
   @override
   Future<void> remoteOAuthCancel() => _remoteDo('oauth-cancel');
 
   @override
-  Future<RemotePasswordLoginResult> remoteLoginPassword(
-    String email,
-    String password, {
-    String? serverUrl,
-  }) async {
+  Future<RemotePasswordLoginResult> remoteLoginPassword(String email, String password, {String? serverUrl}) async {
     final connection = _connection ?? (throw StateError('the host is not up'));
     final result = await connection.remoteAccountLoginPassword(email, password, serverUrl: serverUrl);
     if (result case RemotePasswordSignedIn(:final state)) {
@@ -666,12 +675,27 @@ class LocalComputerController extends ThisComputerController {
   }
 
   @override
+  Future<void> syncIamSession({
+    String? authToken,
+    String? accessToken,
+    String? account,
+    String? serverUrl,
+    String? scope,
+  }) async {
+    final valid = authToken != null && authToken.isNotEmpty && accessToken != null && accessToken.isNotEmpty;
+    _iamSession = valid
+        ? (authToken: authToken, accessToken: accessToken, account: account, serverUrl: serverUrl, scope: scope)
+        : null;
+    final connection = _connection;
+    if (connection != null) await _applyIamSession(connection);
+  }
+
+  @override
   Future<void> remoteLogin2fa(String challengeToken, String code) =>
       _remoteDo('login-2fa', params: {'challengeToken': challengeToken, 'code': code});
 
   @override
-  Future<void> remotePairStart({String? serverUrl}) =>
-      _remoteDo('pair-start', params: {'serverUrl': ?serverUrl});
+  Future<void> remotePairStart({String? serverUrl}) => _remoteDo('pair-start', params: {'serverUrl': ?serverUrl});
 
   @override
   Future<void> remotePairConfirm(String code) => _remoteDo('pair-confirm', params: {'code': code});
@@ -686,8 +710,7 @@ class LocalComputerController extends ThisComputerController {
   Future<void> remoteConnectHost(String hostId) => _remoteDo('connect-host', params: {'hostId': hostId});
 
   @override
-  Future<void> remoteDisconnectHost({String? hostId}) =>
-      _remoteDo('disconnect-host', params: {'hostId': ?hostId});
+  Future<void> remoteDisconnectHost({String? hostId}) => _remoteDo('disconnect-host', params: {'hostId': ?hostId});
 
   @override
   Future<void> remoteRemoveHost(String hostId) => _remoteDo('remove-host', params: {'hostId': hostId});

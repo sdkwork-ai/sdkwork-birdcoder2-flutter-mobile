@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "kind": "sdkwork.brand-domains",
+  "primary": "birdcoder.com",
+  "bases": [
+    "birdcoder.com"
+  ]
+}

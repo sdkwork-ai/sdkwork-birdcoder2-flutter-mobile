@@ -43,6 +43,10 @@ import 'ui_config/ui_config_state.dart';
 import 'usage/usage_stats.dart';
 import 'remote/iam/iam_auth_gate.dart';
 
+/// Protects the product home with SDKWork IAM (onboarding runs before login so
+/// a confirmed session lands directly on the tabbar home).
+Widget _iamProtectedHome(Widget home) => IamAuthGate(child: home);
+
 /// Unified theme-pack resolution across preview, `ui.json`, and user/plugin selection:
 /// 1. In-memory preview ([themePreviewOverrideProvider]) always wins.
 /// 2. Explicit `ui.json` `theme.accent` / `theme.accentPreset` pauses any active theme pack.
@@ -377,9 +381,9 @@ class _DshAppState extends ConsumerState<DshApp> with WidgetsBindingObserver {
           ),
         );
       },
-      // Signing in comes first: product routes (onboarding, the home shell and
-      // every host behind it) mount only after a confirmed SDKWork IAM session.
-      home: widget.home ?? const IamAuthGate(child: RootGate()),
+      // Onboarding finishes first; the home shell (tabbar home) mounts only
+      // after a confirmed SDKWork IAM session.
+      home: widget.home ?? const RootGate(gate: _iamProtectedHome),
     );
   }
 }

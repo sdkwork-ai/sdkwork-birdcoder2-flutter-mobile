@@ -383,6 +383,8 @@ void main() {
         'Not found',
         for (final code in ['NOT_FOUND', 'METHOD_NOT_FOUND', 'REQUEST_FAILED', 'INVALID_MESSAGE'])
           jsonEncode({'error': {'code': code}}),
+        // SDKWork app-api route-less 404s are RFC 9457 ProblemDetail with a numeric code.
+        jsonEncode({'code': 40401, 'title': 'Not Found', 'detail': 'route not found', 'status': 404}),
       ]) {
         text = body;
         expect(await getRoute(), Uri.parse(_primary));

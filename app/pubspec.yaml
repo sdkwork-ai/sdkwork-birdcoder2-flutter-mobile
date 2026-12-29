@@ -190,6 +190,9 @@ flutter:
           style: italic
 
   assets:
+    # Generated OEM build evidence (assets/sdkwork/oem-build-record.json and
+    # oem-runtime-env.json) staged by tooling/flutter OEM build wrappers.
+    - assets/sdkwork/
     # The Mac's menu bar icon (tooling/desktop/make-macos-icons.py).
     - path: assets/brand/menu_bar.png
       platforms: [macos]

@@ -54,11 +54,13 @@ App 以 APK 分发、不上商店，更新靠 App 自己查 GitHub Releases、�
 所有 APK，不论开发包还是正式包，一律用 `tooling/build-apk.sh` 出：
 
 ```sh
-tooling/build-apk.sh                 # release arm64（真机）
-tooling/build-apk.sh -f x64          # 本地模拟器验证，不公开发布
-tooling/build-apk.sh -f all          # 双架构本地验证；正式发版不用此选项
-tooling/build-apk.sh --dry-run -f all   # 只打印要执行的命令
+tooling/build-apk.sh --oem-domain <domain>                 # release arm64（真机）
+tooling/build-apk.sh --oem-domain <domain> -f x64          # 本地模拟器验证，不公开发布
+tooling/build-apk.sh --oem-domain <domain> -f all          # 双架构本地验证；正式发版不用此选项
+tooling/build-apk.sh --oem-domain <domain> --dry-run -f all   # 只打印要执行的命令
 ```
+
+OEM-hosting 根必须显式传 `--oem-domain <domain>`（或设置 `SDKWORK_OEM_DOMAIN`），不接受 binding key 或目录默认值；打包脚本会校验记录在 `etc/oem/` 的绑定与 carrier，产物按 `dist/oem/<domain>/<profileId>/<surfaceId>/` 隔离并回读校验 OEM build record，详见 [design/oem-flutter.md](design/oem-flutter.md)。
 
 脚本把构建时间编成 versionCode，传给 `--build-number`，同时传 `--build-name` 和 `DSH_APP_VERSION`：
 
@@ -81,7 +83,7 @@ versionCode = (年 - 2026) × 10^8 + MMDDhhmm      时钟固定按 UTC+8
 2. **只打包 arm64 正式版**（运行时要先 `runtime/build-runtime.sh arm64-v8a` 产出 `runtime/out/arm64-v8a/`；不带参数会多建一份用不上的 x86_64）。x64 仅供必要的本地模拟器验证，不上传、不放入正式更新清单：
 
    ```sh
-   tooling/build-apk.sh
+   tooling/build-apk.sh --oem-domain <domain>
    ```
 
    运行时里的 Node 和 Linux ONNX Runtime 装包前把调试信息（DWARF）清零了，文件布局不动。带调试信息的原件和打进 APK 的运行时出自同一次构建：用 Runtime 工作流的产物打包，就取同一次运行的 `runtime-debug-arm64-v8a` artifact（只保留 90 天）；在本机构建，就取 `runtime/out/arm64-v8a/debug/`。两种情况都连同同一次的 `build-report.json`（记着原件和装包件的 SHA-256）一起留存，以后定位引擎崩溃用，不上传到发布线路。
@@ -145,7 +147,7 @@ CF_TOKEN_FILE=<token 文件> scripts/beta-keys.sh add beta-1 --out <文件>   # 
 **每次发内测版**：
 
 1. 改版本名（`app/pubspec.yaml`）并同步使用说明（同上「发版步骤」第 1 步，`guide_sync.py --check` 通过），在 `docs/changelog.md` 写好 `## X.Y.Z · 日期`，下面 `### 中文`、`### English` 两节——页面和 App 弹窗的更新说明从这里取，缺一节脚本就停。
-2. 打包：`tooling/build-apk.sh --beta`（arm64）。须有非空的通道令牌文件，缺失时脚本报错。第一行要带 `· beta channel`，说明令牌已编进去；`--debug` / `--profile` 不带通道令牌，不走内测通道。
+2. 打包：`tooling/build-apk.sh --oem-domain <domain> --beta`（arm64）。须有非空的通道令牌文件，缺失时脚本报错。第一行要带 `· beta channel`，说明令牌已编进去；`--debug` / `--profile` 不带通道令牌，不走内测通道。
 3. 确认签名（同上第 3 步），生成资产：`python3 tooling/release_assets.py`，产物在 `dist/`。
 4. 上传并实测：
 

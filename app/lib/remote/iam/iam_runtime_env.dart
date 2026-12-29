@@ -17,6 +17,45 @@ const _apiBaseUrl = String.fromEnvironment('SDKWORK_API_BASE_URL');
 const _appApiBaseUrl = String.fromEnvironment('SDKWORK_APP_API_BASE_URL');
 const _openApiBaseUrl = String.fromEnvironment('SDKWORK_OPEN_API_BASE_URL');
 const _iamIssuer = String.fromEnvironment('SDKWORK_IAM_ISSUER');
+const _oem = String.fromEnvironment('SDKWORK_OEM');
+const _oemDomain = String.fromEnvironment('SDKWORK_OEM_DOMAIN');
+const _oemBindingSha256 = String.fromEnvironment('SDKWORK_OEM_BINDING_SHA256');
+const _brandName = String.fromEnvironment('SDKWORK_BRAND_NAME');
+const _vendorName = String.fromEnvironment('SDKWORK_VENDOR_NAME');
+const _primaryDomain = String.fromEnvironment('SDKWORK_PRIMARY_DOMAIN');
+
+/// Non-secret OEM identity projected from the selected binding into the
+/// materialized Flutter profile carrier. Display/diagnostics only; never a
+/// second selection authority or credential.
+class IamOemIdentity {
+  const IamOemIdentity({
+    this.key = '',
+    this.domain = '',
+    this.bindingSha256 = '',
+    this.brandName = '',
+    this.vendorName = '',
+    this.primaryDomain = '',
+  });
+
+  /// Identity carried by this build's `env/sdkwork.<profileId>.json`.
+  static const current = IamOemIdentity(
+    key: _oem,
+    domain: _oemDomain,
+    bindingSha256: _oemBindingSha256,
+    brandName: _brandName,
+    vendorName: _vendorName,
+    primaryDomain: _primaryDomain,
+  );
+
+  final String key;
+  final String domain;
+  final String bindingSha256;
+  final String brandName;
+  final String vendorName;
+  final String primaryDomain;
+
+  bool get isBound => key.isNotEmpty && domain.isNotEmpty;
+}
 
 /// This build's non-secret IAM runtime configuration.
 SdkworkRuntimeEnv resolveIamRuntimeEnv() => SdkworkRuntimeEnv(

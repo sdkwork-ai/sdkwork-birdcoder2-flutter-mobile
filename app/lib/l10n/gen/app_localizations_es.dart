@@ -17860,6 +17860,57 @@ class L10nEs extends L10n {
   String get iamSignOutBody => 'Tendrás que iniciar sesión de nuevo para usar la app.';
 
   @override
+  String get iamAuthUnavailableTitle => 'Inicio de sesión no disponible';
+
+  @override
+  String get iamAuthUnavailableBody =>
+      'No se pudo cargar la política de inicio de sesión de esta app. Inténtalo de nuevo.';
+
+  @override
+  String get iamAuthSsoTitle => 'Se requiere inicio de sesión único';
+
+  @override
+  String get iamAuthSsoBody =>
+      'Esta app requiere inicio de sesión único (SSO). Completa el inicio allí y vuelve a intentarlo.';
+
+  @override
+  String get iamErrorPersonalLoginDisabled =>
+      'El inicio de sesión personal está desactivado para esta app. Usa una cuenta de empresa.';
+
+  @override
+  String get iamErrorEnterpriseLoginDisabled =>
+      'El inicio de sesión de empresa está desactivado para esta app. Usa una cuenta personal.';
+
+  @override
+  String get iamErrorEnterpriseMembershipRequired =>
+      'Esta cuenta aún no tiene ninguna organización activa. Pide ayuda a un administrador o completa la verificación de empresa.';
+
+  @override
+  String get iamErrorAccountTypeInvalid => 'El tipo de cuenta no es válido. Vuelve a elegirlo.';
+
+  @override
+  String get iamErrorPersonalRegistrationDisabled => 'El registro personal está desactivado para esta app.';
+
+  @override
+  String get iamErrorEnterpriseRegistrationDisabled => 'El registro de empresa está desactivado para esta app.';
+
+  @override
+  String get iamErrorOrganizationNameRequired => 'Introduce el nombre de la organización.';
+
+  @override
+  String get iamErrorPasswordMismatch => 'Las contraseñas no coinciden.';
+
+  @override
+  String get iamErrorInvalidCode => 'El código de verificación es incorrecto o ha caducado.';
+
+  @override
+  String get iamErrorTooManyRequests => 'Demasiados intentos. Inténtalo más tarde.';
+
+  @override
+  String get iamErrorVerificationUnavailable =>
+      'El servicio de códigos de verificación no está disponible temporalmente. Inténtalo de nuevo.';
+
+  @override
   String get iosSaveToFiles => 'Guardar en Archivos';
 
   @override

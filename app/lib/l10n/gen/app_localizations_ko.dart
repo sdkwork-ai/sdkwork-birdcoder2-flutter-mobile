@@ -16932,6 +16932,51 @@ class L10nKo extends L10n {
   String get iamSignOutBody => '앱을 사용하려면 다시 로그인해야 합니다.';
 
   @override
+  String get iamAuthUnavailableTitle => '로그인을 사용할 수 없습니다';
+
+  @override
+  String get iamAuthUnavailableBody => '이 앱의 로그인 정책을 불러오지 못했습니다. 다시 시도하세요.';
+
+  @override
+  String get iamAuthSsoTitle => '통합 로그인이 필요합니다';
+
+  @override
+  String get iamAuthSsoBody => '이 앱은 통합 로그인(SSO)을 사용합니다. SSO에서 로그인한 뒤 다시 시도하세요.';
+
+  @override
+  String get iamErrorPersonalLoginDisabled => '이 앱에서는 개인 계정 로그인이 비활성화되어 있습니다. 기업 계정을 사용하세요.';
+
+  @override
+  String get iamErrorEnterpriseLoginDisabled => '이 앱에서는 기업 계정 로그인이 비활성화되어 있습니다. 개인 계정을 사용하세요.';
+
+  @override
+  String get iamErrorEnterpriseMembershipRequired => '이 계정은 아직 활성 조직에 속해 있지 않습니다. 관리자에게 문의하거나 기업 인증을 완료하세요.';
+
+  @override
+  String get iamErrorAccountTypeInvalid => '계정 유형이 올바르지 않습니다. 다시 선택하세요.';
+
+  @override
+  String get iamErrorPersonalRegistrationDisabled => '이 앱에서는 개인 계정 가입이 비활성화되어 있습니다.';
+
+  @override
+  String get iamErrorEnterpriseRegistrationDisabled => '이 앱에서는 기업 계정 가입이 비활성화되어 있습니다.';
+
+  @override
+  String get iamErrorOrganizationNameRequired => '조직 이름을 입력하세요.';
+
+  @override
+  String get iamErrorPasswordMismatch => '비밀번호가 일치하지 않습니다.';
+
+  @override
+  String get iamErrorInvalidCode => '인증 코드가 올바르지 않거나 만료되었습니다.';
+
+  @override
+  String get iamErrorTooManyRequests => '시도 횟수가 너무 많습니다. 잠시 후 다시 시도하세요.';
+
+  @override
+  String get iamErrorVerificationUnavailable => '인증 코드 서비스를 일시적으로 사용할 수 없습니다. 다시 시도하세요.';
+
+  @override
   String get iosSaveToFiles => '\'파일\'에 저장';
 
   @override

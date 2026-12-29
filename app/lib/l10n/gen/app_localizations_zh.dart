@@ -16867,6 +16867,51 @@ class L10nZh extends L10n {
   String get iamSignOutBody => '退出后需要重新登录才能进入应用。';
 
   @override
+  String get iamAuthUnavailableTitle => '登录暂不可用';
+
+  @override
+  String get iamAuthUnavailableBody => '暂时无法读取此应用的登录配置，请稍后重试。';
+
+  @override
+  String get iamAuthSsoTitle => '需要使用统一登录';
+
+  @override
+  String get iamAuthSsoBody => '此应用已启用统一登录（SSO），请在统一登录完成后重试。';
+
+  @override
+  String get iamErrorPersonalLoginDisabled => '此应用已关闭个人账号登录，请使用企业账号。';
+
+  @override
+  String get iamErrorEnterpriseLoginDisabled => '此应用已关闭企业账号登录，请使用个人账号。';
+
+  @override
+  String get iamErrorEnterpriseMembershipRequired => '该账号还没有加入任何可用组织，请联系管理员或先完成企业认证。';
+
+  @override
+  String get iamErrorAccountTypeInvalid => '账号类型无效，请重新选择。';
+
+  @override
+  String get iamErrorPersonalRegistrationDisabled => '此应用已关闭个人账号注册。';
+
+  @override
+  String get iamErrorEnterpriseRegistrationDisabled => '此应用已关闭企业账号注册。';
+
+  @override
+  String get iamErrorOrganizationNameRequired => '请输入组织名称。';
+
+  @override
+  String get iamErrorPasswordMismatch => '两次输入的密码不一致。';
+
+  @override
+  String get iamErrorInvalidCode => '验证码不正确或已过期。';
+
+  @override
+  String get iamErrorTooManyRequests => '操作过于频繁，请稍后再试。';
+
+  @override
+  String get iamErrorVerificationUnavailable => '验证码服务暂时不可用，请稍后重试。';
+
+  @override
   String get iosSaveToFiles => '存到「文件」';
 
   @override

@@ -1,85 +1,120 @@
 # SDKWork IAM 登录与注册
 
-启动顺序：**SDKWork IAM 登录/注册 → 产品路由**。四 Tab 主界面（`RootGate` → `ModeHome`
-→ `HomeShell(tabs:)`）只在拿到完整的 `authToken + accessToken` 会话后挂载；首次安装
-随后进入运行环境设置，已经设置好的设备登录后直接看到「任务 / 定时任务 / 发现 / 我的」。
+产品首页（四 Tab：`RootGate` → `ModeHome` → `HomeShell(tabs:)`）由 SDKWork IAM
+登录门保护：首次安装先完成运行环境设置（本机解压/密钥等），之后进入 IAM 登录；
+**登录验证成功后直接进入四 Tab 首页**（任务 / 定时任务 / 发现 / 我的），不再经过中间页。
+已设置好的设备启动后直接停在 IAM 登录门，登录后直达四 Tab 首页。
 
-规范依据：`sdkwork-specs` 的 `IAM_LOGIN_INTEGRATION_SPEC.md`、`IAM_SPEC.md`、
-`APP_SDK_INTEGRATION_SPEC.md`、`APP_ACCESS_TOKEN_SPEC.md`、`ENVIRONMENT_SPEC.md`。
+规范依据：`sdkwork-specs` 的 `IAM_LOGIN_INTEGRATION_SPEC.md`、`IAM_SSO_SPEC.md`、
+`IAM_SPEC.md`、`APP_SDK_INTEGRATION_SPEC.md`、`APP_ACCESS_TOKEN_SPEC.md`、
+`ENVIRONMENT_SPEC.md`。
 
 ## 1. 结构
 
 ```text
 MaterialApp.home
-  └─ IamAuthGate                     app/lib/remote/iam/iam_auth_gate.dart
-       ├─ IamAuthSplash              运行时/IPC/文案未就绪
-       ├─ IamFlutterMobileAuthScreen          登录（IAM 包自有 UI）
-       │    ├─ 忘记密码 → IamFlutterMobileAuthForgotPasswordScreen
-       │    ├─ 注册     → IamFlutterMobileAuthRegisterScreen
-       │    └─ 上下文选择 → IamFlutterMobileAuthContextSelectionScreen
-       └─ RootGate（产品路由）        仅有完整双 token 会话时才渲染
+  └─ RootGate                       app/lib/ui/shell/root_gate.dart
+       ├─ OnboardingFlow            首次安装：运行环境设置
+       └─ gate(ModeHome)            app/lib/app.dart 传入 IamAuthGate
+            └─ IamAuthGate          app/lib/remote/iam/iam_auth_gate.dart
+                 ├─ IamAuthSplash   运行时/策略/文案未就绪
+                 ├─ IamAuthNotice   登录入口 UNAVAILABLE / SSO / 读取失败重试
+                 ├─ IamFlutterMobileAuthScreen          登录（IAM 包自有 UI）
+                 │    ├─ 忘记密码 → IamFlutterMobileAuthForgotPasswordScreen
+                 │    ├─ 注册     → IamFlutterMobileAuthRegisterScreen
+                 │    └─ 上下文选择 → IamFlutterMobileAuthContextSelectionScreen
+                 └─ ModeHome       仅有完整双 token 会话时才渲染（四 Tab 首页）
 ```
 
-- 登录态来自 `IamRuntime.contextStore`，不来自缓存的 user/profile；退出、刷新失败、
-  账号切换后重新读它。
-- 启动时 `IamRuntime.initialize()` 先写入本次构建的公共 `Access-Token`，再恢复并
-  校验持久化会话（`auth/sessions/current`）。不完整、被撤销、离线或格式错误的会话
-  一律清除并回到匿名态。
+- 登录态来自 `IamRuntime.contextStore` 与 `IamFlutterMobileAuthController`，不来自缓存的
+  user/profile；退出、刷新失败、账号切换后同时失效并重新读它。
+- 启动时 `IamRuntime.initialize()` 先写入本次构建的公共 `Access-Token`，再恢复并校验
+  持久化会话（`auth/sessions/current`）。不完整、被撤销、离线或格式错误的会话一律清除
+  并回到匿名态。
+- 首次安装的运行环境设置不属于受保护产品数据，因此位于登录门前；登录成功后 IAM 门
+  直接挂载 `ModeHome`，不再插入运行环境设置。
 - `IamAuthGate` 也包住网页模式：两种界面都必须先通过 IAM。
 
-## 2. 登录
+## 2. 登录入口与账号范围策略
 
-- 密码登录：`AppbaseSessionCreateCommand` → `POST /app/v3/api/auth/sessions`（IAM app SDK
-  `auth.sessionsCreate`），只带公共 `Access-Token`，不发送 `Authorization`、租户或
-  组织选择。
-- 生成的 `AppbaseSessionCreateCommand.toJson()` 会写出全部字段（包括为 null 的
-  `tenantId` / `organizationId`），IAM app API 对 credential-entry 请求体里出现
-  context selector 字段一律拒绝。数据源用 `_PasswordSessionCommand` 只发送
-  `grantType`、`username`、`password`；实测 `api.birdcoder.com` 能走到密码校验并
-  返回 401，而不是 400。
-- 登录可能出现登录上下文选择挑战（个人 / 组织）；挑战不是会话，只有 continuation
-  成功后才提交 token 并进入产品。
-- 会话写入顺序：校验响应 → 写安全存储 → 写 context store → 更新 token manager。
-  任何一步失败都回滚到上一份会话，不留下半套 token。
+`IamAuthRuntimePolicy`（`app/lib/remote/iam/iam_auth_config.dart`）从服务端读取：
 
-## 3. 注册
+- `GET /app/v3/api/system/iam/runtime`（`system.iamRuntimeRetrieve`）是权威来源：
+  - `auth.loginEntry.state`：只有显式 `LOCAL` 才打开集成登录页；`SSO` 与 `UNAVAILABLE`、
+    缺失、未知状态或读取失败都渲染不可用/重试态，**绝不回退本地密码表单**。
+  - `accountScopePolicy`：个人/企业登录与注册开关；注册通道只在对应登录通道开启时生效；
+    两个登录通道都关闭时渲染不可用态。
+  - `auth.loginMethods` / `registerMethods` / `recoveryMethods` / `oauthLoginEnabled`。
+- `GET /app/v3/api/system/iam/verification_policy`
+  （`system.iamVerificationPolicyRetrieve`）补充验证码登录与邮箱/手机注册验证要求；读取
+  失败时验证码相关通道保持关闭，不凭客户端默认值放开。
+- `IamFlutterMobileAuthRuntimeConfig` 直接交给 `sdkwork_iam_flutter_mobile_auth` 的宿主
+  组合层，由包内的策略解析决定显示哪些通道、是否渲染个人/企业选择以及注册入口；界面
+  不自行重复实现账号范围判定。
+
+密码登录：`APP` SDK `auth.sessionsCreate`（`POST /app/v3/api/auth/sessions`），只带公共
+`Access-Token`，不发送 `Authorization`、租户或组织选择头。生成命令的 `toJson()` 会写出
+全部字段（包括为 null 的 `tenantId` / `organizationId`），IAM app API 对 credential-entry
+请求体里出现 context selector 字段一律拒绝，因此数据源用 `_SessionCreateCommand` 只发送
+该 grant 实际使用的字段（含 `loginScope`）。验证码登录使用同一命令的 `email_code` /
+`phone_code` grant，只在服务端策略允许时由界面提供。
+
+登录可能出现登录上下文选择挑战（个人 / 组织）；挑战不是会话，只有 continuation 成功后
+才提交 token 并进入产品。会话写入顺序：校验响应 → 写安全存储 → 写 context store → 更新
+token manager；任何一步失败都回滚到上一份会话，不留下半套 token。
+
+## 3. 注册与验证码
 
 `IamAuthDataSource` 同时实现 `IamFlutterMobileAuthDataSource` 与
 `IamFlutterMobileAuthExtendedDataSource`：
 
-- 注册：`auth.registrationsCreate`，按账号类型发送 `email` / `phone`，并原样发送
-  `password`、`confirmPassword`（不复制确认密码）。
+- 注册：`auth.registrationsCreate`，按 `draft.channel` 发送 `username` / `email` /
+  `phone`，并原样发送 `password`、`confirmPassword`（不复制确认密码）；企业注册发送
+  `accountType: enterprise` 与 `organizationName`。
 - 验证码：`auth.verificationCodeRequestsCreate`，body 为
-  `{target, scene: REGISTER|LOGIN|RESET_PASSWORD}`。IAM 的 app API 负责把验证码
-  交给 messaging（`sdkwork-iam-web-adapter/messaging_verification.rs`）。
-- 登录方式与注册入口由主机的
-  `GET /app/v3/api/system/iam/verification_policy` 决定：
-  `registrationEnabled`、`email/phoneRegistrationVerificationRequired`。
-  读不到时使用已验证的 standalone production 策略（邮箱/手机注册、免验证码），
-  不把注册入口藏在一次网络抖动后面。
-- 当前构建**不提供验证码登录**：生成的 IAM app SDK 的 `sessions.create` 命令没有
-  `code` 字段，不能用受批准的调用发送验证码；界面只声明密码登录。
+  `{account, target, scene: LOGIN|REGISTER|RESET_PASSWORD}`。IAM 的 app API 负责把验证码
+  交给 messaging。
+- 登录方式与注册入口由第 2 节的 runtime/verification policy 决定；读取失败时不编造通用
+  默认值。
+- 服务端稳定错误码（`iam_personal_login_disabled`、`iam_enterprise_login_disabled`、
+  `iam_enterprise_membership_required`、`iam_account_type_invalid`、注册/组织名称/密码/
+  验证码/限流等）映射为本地化文案，不吞错也不折叠成“账号或密码不正确”。
 
-## 4. 构建配置
+## 4. 会话刷新与登出
 
-Flutter profile 文件：`app/env/sdkwork.<deployment-profile>.<environment>.json`，
-通过 `--dart-define-from-file` 编译进包。本仓库把 `app/env/` 作为本地部署文件
-（`.gitignore`），因此 profile 在本机生成、不提交；公共 `Access-Token` 不是秘密，
-可以随包分发。
+- `IamAuthDataSource.refreshSession()` 用当前 `refreshToken` 调
+  `auth.sessionsRefresh`，并发调用合并为一次；刷新响应未返回新 refreshToken 时保留原值；
+  成功的双 token 会话按第 2 节顺序原子提交并更新客户端。
+- `IamAuthGate` 在登录后按访问令牌 `exp` 提前 60 秒调度刷新；瞬时错误（429/5xx/网络）
+  做有界退避重试，最终失败经唯一终端清理路径清除 token manager、context store、安全存储
+  并回到登录页。
+- 「我的 › 退出登录」调用同一个 `IamFlutterMobileAuthController.signOut()`：优先用
+  refresh token 调 `auth.sessions/current/logout`，失败再尝试
+  `auth.sessions/current` DELETE；无论远端是否成功都清空本地会话并恢复公共
+  `Access-Token`，`IamAuthGate` 收到未登录态后回到登录页。
 
-`tooling/build-apk.sh` 默认带：
+## 5. 构建配置
+
+Flutter profile 文件：`app/env/sdkwork.<deployment-profile>.<environment>.json`，由标准
+`oem-build-context.mjs --root . --oem-domain birdcoder.com` 从 `etc/oem/`、`etc/topology/`
+与 `etc/client-env.materialization.json` 物化，通过 `--dart-define-from-file` 编译进包。
+public `Access-Token` 随 `etc/oem/birdcoder/oem.json` 的 surface anchor 与 profile
+生成，不是秘密，可以随包分发；会话 token/refresh token 仍只存安全存储。
+OEM 打包与回读校验见 [`oem-flutter.md`](oem-flutter.md)。
+
+`tooling/build-apk.sh` 在 OEM-hosting 根上要求显式 `--oem-domain`（或 `SDKWORK_OEM_DOMAIN`），
+并默认使用 `standalone.production`：
 
 ```text
 --dart-define-from-file=env/sdkwork.standalone.production.json
 ```
 
-可用 `SDKWORK_ENV_FILE=<profile>` 换一份；`flutter run` 时手动带
-`--dart-define-from-file=env/sdkwork.standalone.production.json`。
+可用 `--sdkwork-profile <profileId>` 选择十套标准 profile 之一；`--dry-run` 会先校验
+build context 与 access-token hook。`flutter run` 时手动带
+`--dart-define-from-file=env/sdkwork.standalone.production.json`（或 development profile）。
 
 当前本机 profile 指向 `https://api.birdcoder.com`，deploy application anchor 为
-`381764687714324480`，tenant `100001`、organization `0`，与
-`https://api.birdcoder.com/app/v3/api/system/iam/verification_policy` 的返回值一致
-（密码登录开、注册开、邮箱/手机注册免验证码、验证码登录关）。
+`381764687714324480`，tenant `100001`、organization `0`。
 
 读取这些 define 的代码在 `app/lib/remote/iam/iam_runtime_env.dart`：核心包的
 `resolveSdkworkRuntimeEnv()` 在非 const 上下文调用 `String.fromEnvironment`，Dart
@@ -89,22 +124,16 @@ Flutter profile 文件：`app/env/sdkwork.<deployment-profile>.<environment>.jso
 缺少 profile 时 `IamAuthGate` 显示「IAM 配置缺失」而不是退回本地假登录；生产构建
 必须带 profile。
 
-## 5. 登出
-
-「我的 › 退出登录」调用同一个 `IamFlutterMobileAuthController.signOut()`：
-先用当前会话调用 `auth.sessionsCurrentDelete()`（失败也继续），再清 token manager、
-context store 和安全存储里的全部 `sdkwork.iam.session.*`，客户端回到公共
-`Access-Token`；`IamAuthGate` 收到未认证状态后回到登录页。
-
 ## 6. 验证
 
 ```bash
 (cd app && flutter analyze)
-(cd app && flutter test test/iam/iam_auth_gate_test.dart test/tabs/pages_test.dart)
+(cd app && flutter test test/iam/iam_auth_gate_test.dart test/remote/iam_auth_gate_test.dart test/tabs/pages_test.dart test/shell/main_tab_test.dart)
 python3 app/tool/l10n_merge.py --check
 ```
 
-- `iam_auth_gate_test.dart`：未登录不出现产品；密码登录进入产品；注册成功后进入
-  产品；退出回到登录；主机策略映射。
+- `iam_auth_gate_test.dart`：未登录不出现产品；密码登录直接进入产品；注册成功后进入
+  产品；退出回到登录；`LOCAL` / `SSO` / `UNAVAILABLE` 与读取失败重试；账号范围/验证
+  策略映射；错误码映射；并发刷新合并与 refreshToken 保留。
 - 真机还需要验证：安全存储写入/恢复、冷启动直接进产品、真机输入法下的表单、退出后
-  重新登录、注册后被 IAM 服务端接收。
+  重新登录、注册后被 IAM 服务端接收、令牌到期前自动刷新。

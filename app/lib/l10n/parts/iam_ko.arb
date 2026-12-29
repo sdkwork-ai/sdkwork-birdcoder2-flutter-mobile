@@ -10,5 +10,20 @@
   "iamErrorCodeRequired": "인증 코드를 입력하세요.",
   "iamErrorRequestFailed": "요청에 실패했습니다. 다시 시도하세요.",
   "iamSignOutTitle": "BordCoder에서 로그아웃하시겠습니까?",
-  "iamSignOutBody": "앱을 사용하려면 다시 로그인해야 합니다."
+  "iamSignOutBody": "앱을 사용하려면 다시 로그인해야 합니다.",
+  "iamAuthUnavailableTitle": "로그인을 사용할 수 없습니다",
+  "iamAuthUnavailableBody": "이 앱의 로그인 정책을 불러오지 못했습니다. 다시 시도하세요.",
+  "iamAuthSsoTitle": "통합 로그인이 필요합니다",
+  "iamAuthSsoBody": "이 앱은 통합 로그인(SSO)을 사용합니다. SSO에서 로그인한 뒤 다시 시도하세요.",
+  "iamErrorPersonalLoginDisabled": "이 앱에서는 개인 계정 로그인이 비활성화되어 있습니다. 기업 계정을 사용하세요.",
+  "iamErrorEnterpriseLoginDisabled": "이 앱에서는 기업 계정 로그인이 비활성화되어 있습니다. 개인 계정을 사용하세요.",
+  "iamErrorEnterpriseMembershipRequired": "이 계정은 아직 활성 조직에 속해 있지 않습니다. 관리자에게 문의하거나 기업 인증을 완료하세요.",
+  "iamErrorAccountTypeInvalid": "계정 유형이 올바르지 않습니다. 다시 선택하세요.",
+  "iamErrorPersonalRegistrationDisabled": "이 앱에서는 개인 계정 가입이 비활성화되어 있습니다.",
+  "iamErrorEnterpriseRegistrationDisabled": "이 앱에서는 기업 계정 가입이 비활성화되어 있습니다.",
+  "iamErrorOrganizationNameRequired": "조직 이름을 입력하세요.",
+  "iamErrorPasswordMismatch": "비밀번호가 일치하지 않습니다.",
+  "iamErrorInvalidCode": "인증 코드가 올바르지 않거나 만료되었습니다.",
+  "iamErrorTooManyRequests": "시도 횟수가 너무 많습니다. 잠시 후 다시 시도하세요.",
+  "iamErrorVerificationUnavailable": "인증 코드 서비스를 일시적으로 사용할 수 없습니다. 다시 시도하세요."
 }

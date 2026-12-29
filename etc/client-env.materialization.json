@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "kind": "sdkwork.client-env-materialization",
+  "application": "sdkwork-birdcoder2",
+  "command": "node ../sdkwork-specs/tools/oem-build-context.mjs --root . --oem-domain birdcoder.com",
+  "deploymentConfig": "sdkwork.deployment.config.json",
+  "sourceIdentity": {
+    "deploymentProfileKeys": [
+      "SDKWORK_DEPLOYMENT_PROFILE"
+    ],
+    "environmentKeys": [
+      "SDKWORK_ENVIRONMENT"
+    ],
+    "profileIdKeys": [
+      "SDKWORK_PROFILE_ID"
+    ]
+  },
+  "profiles": [
+    "standalone.development",
+    "standalone.test",
+    "standalone.staging",
+    "standalone.demo",
+    "standalone.production",
+    "cloud.development",
+    "cloud.test",
+    "cloud.staging",
+    "cloud.demo",
+    "cloud.production"
+  ],
+  "surfaces": [
+    {
+      "id": "sdkwork-birdcoder2-flutter-mobile",
+      "root": "app",
+      "format": "flutter",
+      "runtimeTarget": "flutter-android",
+      "includeKeys": [
+        "SDKWORK_OEM",
+        "SDKWORK_OEM_DOMAIN",
+        "SDKWORK_OEM_BINDING_SHA256",
+        "SDKWORK_OEM_APPLICATION_BASE_URL"
+      ],
+      "bindings": {
+        "SDKWORK_API_BASE_URL": {
+          "sources": [
+            "SDKWORK_FLUTTER_API_BASE_URL",
+            "SDKWORK_OEM_IAM_BASE_URL"
+          ],
+          "required": true
+        },
+        "SDKWORK_APP_API_BASE_URL": {
+          "sources": [
+            "SDKWORK_FLUTTER_API_BASE_URL",
+            "SDKWORK_OEM_IAM_BASE_URL"
+          ],
+          "required": true
+        },
+        "SDKWORK_OPEN_API_BASE_URL": {
+          "sources": [
+            "SDKWORK_FLUTTER_API_BASE_URL",
+            "SDKWORK_OEM_IAM_BASE_URL"
+          ],
+          "required": true
+        },
+        "SDKWORK_IAM_ISSUER": {
+          "sources": [
+            "SDKWORK_FLUTTER_API_BASE_URL",
+            "SDKWORK_OEM_IAM_BASE_URL"
+          ],
+          "required": true
+        }
+      },
+      "constants": {
+        "SDKWORK_APP_ID": "sdkwork-birdcoder2"
+      },
+      "requiredOutputKeys": [
+        "SDKWORK_ENVIRONMENT",
+        "SDKWORK_DEPLOYMENT_PROFILE",
+        "SDKWORK_PROFILE_ID",
+        "SDKWORK_RUNTIME_TARGET",
+        "SDKWORK_OEM",
+        "SDKWORK_OEM_DOMAIN",
+        "SDKWORK_OEM_BINDING_SHA256",
+        "SDKWORK_BRAND_NAME",
+        "SDKWORK_VENDOR_NAME",
+        "SDKWORK_PRIMARY_DOMAIN",
+        "SDKWORK_API_BASE_URL",
+        "SDKWORK_APP_API_BASE_URL",
+        "SDKWORK_OPEN_API_BASE_URL",
+        "SDKWORK_IAM_ISSUER"
+      ],
+      "accessToken": {
+        "appIdEnv": "SDKWORK_DEPLOY_APPLICATION_ID",
+        "tenantId": "100001",
+        "organizationId": "0",
+        "permissionScope": [
+          "iam:self"
+        ],
+        "ownershipScope": "TENANT"
+      }
+    }
+  ]
+}

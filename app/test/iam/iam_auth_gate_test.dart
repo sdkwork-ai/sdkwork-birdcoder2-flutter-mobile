@@ -1,6 +1,9 @@
 // SDKWork IAM is the app's door: no tabbar (the gate child) before a complete
 // dual-token session; registration is on the same IAM auth surface; signing out
-// returns there.
+// returns there. Server runtime metadata decides the login entry and policy,
+// and the session is refreshed before expiry.
+
+import 'dart:async';
 
 import 'package:dsh_app/remote/iam/iam_auth_config.dart';
 import 'package:dsh_app/remote/iam/iam_auth_data_source.dart';
@@ -10,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sdkwork_iam_app_sdk/sdkwork_iam_app_sdk.dart';
 import 'package:sdkwork_iam_flutter_mobile_auth/sdkwork_iam_flutter_mobile_auth.dart';
 
 const _messages = <String, String>{
@@ -30,6 +34,8 @@ const _messages = <String, String>{
   'codeChannelUnavailable': '该账号不支持验证码',
   'sendCodeAction': '发送验证码',
   'codeSent': '验证码已发送',
+  'loginWithCode': '验证码登录',
+  'loginWithPassword': '密码登录',
   'registerTitle': '注册',
   'registerSubtitle': '创建账号',
   'registerAction': '注册',
@@ -39,9 +45,24 @@ const _messages = <String, String>{
   'confirmMismatch': '两次密码不一致',
   'registerAccountRequired': '请输入邮箱或手机号',
   'registerChannelUnavailable': '暂不支持该账号',
+  'personalChoice': '个人账号',
+  'enterpriseChoice': '企业',
+  'organizationNameLabel': '组织名称',
+  'registerOrganizationNameRequired': '请输入组织名称',
 };
 
+const _localPolicy = IamAuthRuntimePolicy(
+  loginEntry: IamAuthLoginEntry(state: IamAuthLoginEntryState.local),
+  config: IamFlutterMobileAuthRuntimeConfig(
+    loginMethods: ['password'],
+    registerMethods: ['email', 'phone'],
+  ),
+);
+
 class _FakeSource implements IamFlutterMobileAuthDataSource, IamFlutterMobileAuthExtendedDataSource {
+  _FakeSource(this.runtime);
+
+  final IamRuntime runtime;
   IamFlutterMobileAuthSession? _session;
 
   @override
@@ -58,6 +79,21 @@ class _FakeSource implements IamFlutterMobileAuthDataSource, IamFlutterMobileAut
     loginScope: 'TENANT',
   );
 
+  Future<IamFlutterMobileLoginSessionResult> _commit(IamFlutterMobileAuthSession session) async {
+    await runtime.establishSession(
+      accessToken: session.accessToken!,
+      authToken: session.authToken!,
+      refreshToken: session.refreshToken,
+      userId: session.userId!,
+      tenantId: session.tenantId!,
+      organizationId: session.organizationId,
+      loginScope: session.loginScope,
+      sessionId: session.sessionId,
+    );
+    _session = session;
+    return IamFlutterMobileLoginSessionResult(session);
+  }
+
   @override
   Future<IamFlutterMobileLoginResult> signInWithPassword({
     required String password,
@@ -65,14 +101,12 @@ class _FakeSource implements IamFlutterMobileAuthDataSource, IamFlutterMobileAut
     String? accountType,
   }) async {
     if (password != 'secret') throw StateError('invalid credentials');
-    _session = _open(username);
-    return IamFlutterMobileLoginSessionResult(_session!);
+    return _commit(_open(username));
   }
 
   @override
   Future<IamFlutterMobileLoginResult> register(IamFlutterMobileRegisterDraft draft) async {
-    _session = _open(draft.account);
-    return IamFlutterMobileLoginSessionResult(_session!);
+    return _commit(_open(draft.account));
   }
 
   @override
@@ -100,21 +134,31 @@ class _FakeSource implements IamFlutterMobileAuthDataSource, IamFlutterMobileAut
   Future<void> resetPassword(IamFlutterMobileAuthResetDraft draft) async {}
 
   @override
-  Future<void> signOut() async => _session = null;
+  Future<void> signOut() async {
+    _session = null;
+    await runtime.clearSession();
+  }
 }
 
-Widget _app(IamFlutterMobileAuthController controller) {
+IamRuntime _runtime() =>
+    IamRuntime.create(read: (_) async => null, write: (_, _) async {}, delete: (_) async {});
+
+Widget _app(
+  IamFlutterMobileAuthController controller, {
+  IamAuthRuntimePolicy policy = _localPolicy,
+  IamRuntime? runtime,
+  Future<IamAuthRuntimePolicy> Function()? loadPolicy,
+}) {
+  final activeRuntime = runtime ?? _runtime();
   return ProviderScope(
     overrides: [
-      iamRuntimeProvider.overrideWith((ref) async => IamRuntime.create(read: (_) async => null, write: (_, _) async {}, delete: (_) async {})),
+      iamRuntimeProvider.overrideWith((ref) async => activeRuntime),
       iamAuthControllerProvider.overrideWithValue(controller),
       iamAuthMessagesProvider.overrideWith((ref) async => _messages),
-      iamAuthRuntimeConfigProvider.overrideWith(
-        (ref) async => const IamFlutterMobileAuthRuntimeConfig(
-          loginMethods: ['password'],
-          registerMethods: ['email', 'phone'],
-        ),
-      ),
+      if (loadPolicy != null)
+        iamAuthRuntimePolicyProvider.overrideWith((ref) async => loadPolicy())
+      else
+        iamAuthRuntimePolicyProvider.overrideWith((ref) async => policy),
     ],
     child: MaterialApp(
       home: IamAuthGate(
@@ -139,12 +183,14 @@ Widget _app(IamFlutterMobileAuthController controller) {
   );
 }
 
+IamFlutterMobileAuthController _controller(IamRuntime runtime) =>
+    IamFlutterMobileAuthController(service: IamFlutterMobileAuthService(dataSource: _FakeSource(runtime)));
+
 void main() {
   testWidgets('the tabbar waits for the IAM password sign-in', (tester) async {
-    final controller = IamFlutterMobileAuthController(
-      service: IamFlutterMobileAuthService(dataSource: _FakeSource()),
-    );
-    await tester.pumpWidget(_app(controller));
+    final runtime = _runtime();
+    final controller = _controller(runtime);
+    await tester.pumpWidget(_app(controller, runtime: runtime));
     await tester.pumpAndSettle();
 
     expect(find.text('tabbar'), findsNothing);
@@ -160,10 +206,9 @@ void main() {
   });
 
   testWidgets('registration signs in and lands on the tabbar', (tester) async {
-    final controller = IamFlutterMobileAuthController(
-      service: IamFlutterMobileAuthService(dataSource: _FakeSource()),
-    );
-    await tester.pumpWidget(_app(controller));
+    final runtime = _runtime();
+    final controller = _controller(runtime);
+    await tester.pumpWidget(_app(controller, runtime: runtime));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('注册'));
@@ -181,10 +226,9 @@ void main() {
   });
 
   testWidgets('signing out leaves the tabbar for the IAM door', (tester) async {
-    final controller = IamFlutterMobileAuthController(
-      service: IamFlutterMobileAuthService(dataSource: _FakeSource()),
-    );
-    await tester.pumpWidget(_app(controller));
+    final runtime = _runtime();
+    final controller = _controller(runtime);
+    await tester.pumpWidget(_app(controller, runtime: runtime));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).at(0), 'alice@example.com');
     await tester.enterText(find.byType(TextField).at(1), 'secret');
@@ -198,19 +242,159 @@ void main() {
     expect(find.text('登录'), findsWidgets);
   });
 
-  test('the host policy maps registration and verification flags', () {
-    final config = iamAuthRuntimeConfigFromPolicy({
-      'registrationEnabled': true,
-      'emailRegistrationVerificationRequired': true,
-      'phoneRegistrationVerificationRequired': false,
-    });
+  testWidgets('a missing login entry shows unavailable without a credential form', (tester) async {
+    final runtime = _runtime();
+    final controller = _controller(runtime);
+    await tester.pumpWidget(
+      _app(
+        controller,
+        runtime: runtime,
+        policy: const IamAuthRuntimePolicy(
+          loginEntry: IamAuthLoginEntry(state: IamAuthLoginEntryState.unavailable),
+          config: IamFlutterMobileAuthRuntimeConfig(loginMethods: ['password']),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('登录暂不可用'), findsOneWidget);
+    expect(find.byType(TextField), findsNothing);
+    expect(find.text('tabbar'), findsNothing);
+  });
+
+  testWidgets('SSO login entry does not render local credentials', (tester) async {
+    final runtime = _runtime();
+    final controller = _controller(runtime);
+    await tester.pumpWidget(
+      _app(
+        controller,
+        runtime: runtime,
+        policy: const IamAuthRuntimePolicy(
+          loginEntry: IamAuthLoginEntry(
+            state: IamAuthLoginEntryState.sso,
+            ssoLoginOrigin: 'https://sso.example.com',
+          ),
+          config: IamFlutterMobileAuthRuntimeConfig(loginMethods: ['password']),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('需要使用统一登录'), findsOneWidget);
+    expect(find.textContaining('https://sso.example.com'), findsOneWidget);
+    expect(find.byType(TextField), findsNothing);
+  });
+
+  testWidgets('a failed runtime policy read retries without showing local credentials', (tester) async {
+    var calls = 0;
+    final runtime = _runtime();
+    final controller = _controller(runtime);
+    await tester.pumpWidget(
+      _app(
+        controller,
+        runtime: runtime,
+        loadPolicy: () async {
+          calls++;
+          if (calls == 1) throw StateError('policy endpoint unavailable');
+          return _localPolicy;
+        },
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('登录暂不可用'), findsOneWidget);
+    expect(find.byType(TextField), findsNothing);
+
+    await tester.tap(find.text('重试'));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(FilledButton, '登录'), findsOneWidget);
+  });
+
+  test('runtime metadata maps login entry, account scope and verification policy', () {
+    final policy = iamAuthRuntimePolicyFromMetadata(
+      {
+        'auth': {
+          'loginEntry': {'state': 'LOCAL', 'policyRevision': '3'},
+          'loginMethods': ['password'],
+          'registerMethods': ['email', 'phone', 'username'],
+          'recoveryMethods': ['email', 'phone'],
+          'supportsLocalCredentials': true,
+        },
+        'accountScopePolicy': {
+          'personalLoginEnabled': false,
+          'enterpriseLoginEnabled': true,
+          'personalRegistrationEnabled': true,
+          'enterpriseRegistrationEnabled': true,
+        },
+      },
+      verificationPolicy: {
+        'registrationEnabled': true,
+        'emailCodeLoginEnabled': false,
+        'phoneCodeLoginEnabled': true,
+        'emailRegistrationVerificationRequired': true,
+        'phoneRegistrationVerificationRequired': false,
+      },
+    );
+    expect(policy.loginEntry.state, IamAuthLoginEntryState.local);
+    final config = policy.config;
     expect(config.passwordLoginEnabled, isTrue);
-    expect(config.registerEnabled, isTrue);
-    expect(config.registerMethod('a@example.com'), 'email');
-    expect(config.registerMethod('+15551234567'), 'phone');
+    expect(config.loginAccountTypes, ['enterprise']);
+    expect(config.registerAccountTypes, ['enterprise']);
+    expect(config.emailCodeLoginEnabled, isFalse);
+    expect(config.phoneCodeLoginEnabled, isTrue);
+    expect(config.codeLoginEnabled, isTrue);
+    expect(config.codeLoginChannel('+15551234567'), 'phone');
+    expect(config.codeLoginChannel('a@example.com'), isNull);
     expect(config.registerVerificationRequired('a@example.com'), isTrue);
     expect(config.registerVerificationRequired('+15551234567'), isFalse);
-    expect(config.codeLoginEnabled, isFalse);
+  });
+
+  test('missing or unknown login entry resolves to unavailable', () {
+    expect(
+      iamAuthRuntimePolicyFromMetadata(const {'auth': {}}).loginEntry.state,
+      IamAuthLoginEntryState.unavailable,
+    );
+    expect(
+      iamAuthRuntimePolicyFromMetadata(const {
+        'auth': {
+          'loginEntry': {'state': 'SOMETHING_ELSE'},
+        },
+      }).loginEntry.state,
+      IamAuthLoginEntryState.unavailable,
+    );
+  });
+
+  test('SSO login entry keeps its origin', () {
+    final policy = iamAuthRuntimePolicyFromMetadata(const {
+      'auth': {
+        'loginEntry': {
+          'state': 'SSO',
+          'ssoLoginOrigin': 'https://sso.example.com',
+          'ssoAuthorityId': 'authority-1',
+        },
+      },
+    });
+    expect(policy.loginEntry.state, IamAuthLoginEntryState.sso);
+    expect(policy.loginEntry.ssoLoginOrigin, 'https://sso.example.com');
+  });
+
+  test('disabled login channels resolve unavailable and close registration', () {
+    final policy = iamAuthRuntimePolicyFromMetadata(const {
+      'auth': {
+        'loginEntry': {'state': 'LOCAL'},
+        'loginMethods': ['password'],
+        'registerMethods': ['email', 'phone'],
+      },
+      'accountScopePolicy': {
+        'personalLoginEnabled': false,
+        'enterpriseLoginEnabled': false,
+        'personalRegistrationEnabled': true,
+        'enterpriseRegistrationEnabled': true,
+      },
+    });
+    expect(policy.config.loginUnavailable, isTrue);
+    expect(policy.config.loginAccountTypes, isEmpty);
+    expect(policy.config.registerAccountTypes, isEmpty);
   });
 
   testWidgets('the IAM auth copy ships with the app', (tester) async {
@@ -222,7 +406,7 @@ void main() {
     expect(messages['registerLink'], isNotEmpty);
   });
 
-  test('credential-entry failures show the server detail, not the SDK JSON', () {
+  test('credential-entry failures map stable server codes and detail', () {
     expect(
       iamAuthErrorText(
         Exception(
@@ -239,5 +423,76 @@ void main() {
       ),
       '密码需 8–64 位，且同时包含字母和数字',
     );
+    expect(
+      iamAuthErrorText(
+        Exception(
+          'SDKWork request failed (403): {"detail":"personal login is disabled for this application","code":"iam_personal_login_disabled"}',
+        ),
+      ),
+      '此应用已关闭个人账号登录，请使用企业账号。',
+    );
+    expect(
+      iamAuthErrorText(
+        Exception(
+          'SDKWork request failed (403): {"detail":"enterprise membership required","code":"iam_enterprise_membership_required"}',
+        ),
+      ),
+      '该账号还没有加入任何可用组织，请联系管理员或先完成企业认证。',
+    );
+  });
+
+  test('refreshSession coalesces concurrent calls and preserves the refresh token', () async {
+    final runtime = _runtime();
+    await runtime.establishSession(
+      accessToken: 'access-1',
+      authToken: 'auth-1',
+      refreshToken: 'refresh-1',
+      userId: 'user-1',
+      tenantId: '100001',
+      organizationId: '0',
+      loginScope: 'TENANT',
+      sessionId: 'session-1',
+    );
+    final completer = Completer<Map<String, dynamic>?>();
+    var requestCount = 0;
+    final source = IamAuthDataSource(
+      client: SdkworkAppClient.withBaseUrl(baseUrl: 'http://127.0.0.1:9'),
+      runtime: runtime,
+      refreshRequest: (refreshToken) {
+        requestCount++;
+        expect(refreshToken, 'refresh-1');
+        return completer.future;
+      },
+    );
+
+    final first = source.refreshSession();
+    final second = source.refreshSession();
+    completer.complete({
+      'accessToken': 'access-2',
+      'authToken': 'auth-2',
+      'context': {
+        'userId': 'user-1',
+        'tenantId': '100001',
+        'organizationId': '0',
+        'loginScope': 'TENANT',
+        'sessionId': 'session-1',
+      },
+    });
+    await Future.wait([first, second]);
+
+    expect(requestCount, 1);
+    final context = runtime.contextStore.current!;
+    expect(context.accessToken, 'access-2');
+    expect(context.authToken, 'auth-2');
+    expect(context.refreshToken, 'refresh-1');
+    expect(context.isComplete, isTrue);
+  });
+
+  test('token expiry helper reads exp for refresh scheduling only', () {
+    // Header {"alg":"none"}, payload {"exp":123}.
+    const token = 'eyJhbGciOiJub25lIn0.eyJleHAiOjEyM30.sig';
+    expect(iamAccessTokenExpiryMs(token), 123000);
+    expect(iamAccessTokenExpiryMs('not-a-jwt'), isNull);
+    expect(iamAccessTokenExpiryMs(null), isNull);
   });
 }

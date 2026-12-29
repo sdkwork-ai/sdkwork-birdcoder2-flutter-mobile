@@ -1,0 +1,23 @@
+{
+  "SDKWORK_ACCESS_TOKEN": "eyJhbGciOiJub25lIiwia2lkIjoicHVibGljLWFwcC10b2tlbiIsInR5cCI6IkpXVCJ9.eyJhcHBfaWQiOiIzODE3NjQ2ODc3MTQzMjQ0ODAiLCJhdWQiOiIzODE3NjQ2ODc3MTQzMjQ0ODAiLCJkZXBsb3ltZW50X21vZGUiOiJwcml2YXRlIiwiZGVwbG95bWVudF9wcm9maWxlIjoic3RhbmRhbG9uZSIsImVudmlyb25tZW50IjoicHJvZHVjdGlvbiIsImV4cCI6MCwiaWF0IjoxNzY3MjI1NjAwLCJpc3MiOiJzZGt3b3JrLWlhbS1wdWJsaWMiLCJsb2dpbl9zY29wZSI6IlRFTkFOVCIsIm9yZ2FuaXphdGlvbl9pZCI6IjAiLCJvd25lcnNoaXBfc2NvcGUiOiJURU5BTlQiLCJwZXJtaXNzaW9uX3Njb3BlIjpbImlhbTpzZWxmIl0sInJ1bnRpbWVfdGFyZ2V0IjoiZmx1dHRlci1hbmRyb2lkIiwic2Vzc2lvbl9pZCI6ImJvb3RzdHJhcC1wdWJsaWMtMzgxNzY0Njg3NzE0MzI0NDgwLXN0YW5kYWxvbmUucHJvZHVjdGlvbiIsInRlbmFudF9pZCI6IjEwMDAwMSIsInRva2VuX2NsYXNzIjoiYXBwbGljYXRpb24iLCJ0b2tlbl90eXBlIjoiYWNjZXNzIiwidG9rZW5fdmVyc2lvbiI6MSwidXNlcl9pZCI6IjAifQ.public",
+  "SDKWORK_API_BASE_URL": "https://api.birdcoder.com",
+  "SDKWORK_APP_API_BASE_URL": "https://api.birdcoder.com",
+  "SDKWORK_APP_ID": "sdkwork-birdcoder2",
+  "SDKWORK_BRAND_NAME": "BordCoder",
+  "SDKWORK_BRAND_NAME_EN_US": "BordCoder",
+  "SDKWORK_BRAND_NAME_ZH_CN": "BordCoder",
+  "SDKWORK_DEPLOYMENT_PROFILE": "standalone",
+  "SDKWORK_ENVIRONMENT": "production",
+  "SDKWORK_IAM_ISSUER": "https://api.birdcoder.com",
+  "SDKWORK_OEM": "birdcoder",
+  "SDKWORK_OEM_BINDING_SHA256": "b8957f149b31ec83e6bbea4421dc65498464c026d89991f6b3d0fd5d906c2e51",
+  "SDKWORK_OEM_DOMAIN": "birdcoder.com",
+  "SDKWORK_OEM_LOCALES": "en-US;zh-CN",
+  "SDKWORK_OPEN_API_BASE_URL": "https://api.birdcoder.com",
+  "SDKWORK_PRIMARY_DOMAIN": "birdcoder.com",
+  "SDKWORK_PROFILE_ID": "standalone.production",
+  "SDKWORK_RUNTIME_TARGET": "flutter-android",
+  "SDKWORK_VENDOR_NAME": "BordCoder",
+  "SDKWORK_VENDOR_NAME_EN_US": "BordCoder",
+  "SDKWORK_VENDOR_NAME_ZH_CN": "BordCoder"
+}

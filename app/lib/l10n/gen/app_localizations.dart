@@ -30920,6 +30920,96 @@ abstract class L10n {
   /// **'退出后需要重新登录才能进入应用。'**
   String get iamSignOutBody;
 
+  /// No description provided for @iamAuthUnavailableTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'登录暂不可用'**
+  String get iamAuthUnavailableTitle;
+
+  /// No description provided for @iamAuthUnavailableBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'暂时无法读取此应用的登录配置，请稍后重试。'**
+  String get iamAuthUnavailableBody;
+
+  /// No description provided for @iamAuthSsoTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'需要使用统一登录'**
+  String get iamAuthSsoTitle;
+
+  /// No description provided for @iamAuthSsoBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'此应用已启用统一登录（SSO），请在统一登录完成后重试。'**
+  String get iamAuthSsoBody;
+
+  /// No description provided for @iamErrorPersonalLoginDisabled.
+  ///
+  /// In zh, this message translates to:
+  /// **'此应用已关闭个人账号登录，请使用企业账号。'**
+  String get iamErrorPersonalLoginDisabled;
+
+  /// No description provided for @iamErrorEnterpriseLoginDisabled.
+  ///
+  /// In zh, this message translates to:
+  /// **'此应用已关闭企业账号登录，请使用个人账号。'**
+  String get iamErrorEnterpriseLoginDisabled;
+
+  /// No description provided for @iamErrorEnterpriseMembershipRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'该账号还没有加入任何可用组织，请联系管理员或先完成企业认证。'**
+  String get iamErrorEnterpriseMembershipRequired;
+
+  /// No description provided for @iamErrorAccountTypeInvalid.
+  ///
+  /// In zh, this message translates to:
+  /// **'账号类型无效，请重新选择。'**
+  String get iamErrorAccountTypeInvalid;
+
+  /// No description provided for @iamErrorPersonalRegistrationDisabled.
+  ///
+  /// In zh, this message translates to:
+  /// **'此应用已关闭个人账号注册。'**
+  String get iamErrorPersonalRegistrationDisabled;
+
+  /// No description provided for @iamErrorEnterpriseRegistrationDisabled.
+  ///
+  /// In zh, this message translates to:
+  /// **'此应用已关闭企业账号注册。'**
+  String get iamErrorEnterpriseRegistrationDisabled;
+
+  /// No description provided for @iamErrorOrganizationNameRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入组织名称。'**
+  String get iamErrorOrganizationNameRequired;
+
+  /// No description provided for @iamErrorPasswordMismatch.
+  ///
+  /// In zh, this message translates to:
+  /// **'两次输入的密码不一致。'**
+  String get iamErrorPasswordMismatch;
+
+  /// No description provided for @iamErrorInvalidCode.
+  ///
+  /// In zh, this message translates to:
+  /// **'验证码不正确或已过期。'**
+  String get iamErrorInvalidCode;
+
+  /// No description provided for @iamErrorTooManyRequests.
+  ///
+  /// In zh, this message translates to:
+  /// **'操作过于频繁，请稍后再试。'**
+  String get iamErrorTooManyRequests;
+
+  /// No description provided for @iamErrorVerificationUnavailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'验证码服务暂时不可用，请稍后重试。'**
+  String get iamErrorVerificationUnavailable;
+
   /// No description provided for @iosSaveToFiles.
   ///
   /// In zh, this message translates to:

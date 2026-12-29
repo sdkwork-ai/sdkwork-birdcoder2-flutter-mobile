@@ -1,4 +1,5 @@
-// Zero-dependency REST + dsh-pairing-v1 client for ds-harness-remote servers (/api/v1/*).
+// Zero-dependency REST + dsh-pairing-v1 client for ds-harness-remote servers (/api/v1/*)
+// and the SDKWork app-api device authority (/app/v3/api/ai/devices/*).
 // Uses Node 22 built-in fetch and node:crypto, matching packages/dsh_remote/lib/src/server/server_api.dart
 // and pairing/device_pairing.dart byte for byte.
 import { createHash, createHmac, hkdfSync } from 'node:crypto';
@@ -10,6 +11,7 @@ import { fromBase64Url, IDENTITY_KEY_RE, uuidV7 } from './protocol.js';
 export const DEFAULT_REMOTE_SERVER = 'https://dsh.r2049.cn';
 export const DEVICE_PAIRING_PROTOCOL = 'dsh-pairing-v1';
 export const DEVICE_PAIRING_QR_FORMAT = 'fragment-ticket-v1';
+export const IAM_DEVICE_AUTHORITY_PATH = '/app/v3/api/ai/devices';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const ULID_RE = /^[0-9A-HJKMNP-TV-Z]{26}$/i;
@@ -158,21 +160,46 @@ export function computePairingProof(privateKey, serverPublicKey, sessionId, path
 // ── Validation helpers ──────────────────────────────────────────────────────
 
 function parseTokenPair(input) {
-  if (!input || typeof input !== 'object' || Array.isArray(input)) {
+  const value = unwrapIamResponse(input);
+  if (!value || typeof value !== 'object' || Array.isArray(value)) {
     throw new RemoteApiError('INVALID_MESSAGE', 'The server returned invalid device credentials.');
   }
   const okToken = v => typeof v === 'string' && Buffer.byteLength(v, 'utf8') >= 16 && Buffer.byteLength(v, 'utf8') <= 8192;
   const okExpiry = v => Number.isSafeInteger(v) && v > 0;
-  if (!okToken(input.accessToken) || !okToken(input.refreshToken)
-    || !okExpiry(input.accessTokenExpiresAt) || !okExpiry(input.refreshTokenExpiresAt)) {
+  if (!okToken(value.accessToken) || !okToken(value.refreshToken)
+    || !okExpiry(value.accessTokenExpiresAt) || !okExpiry(value.refreshTokenExpiresAt)) {
     throw new RemoteApiError('INVALID_MESSAGE', 'The server returned invalid device credentials.');
   }
   return {
-    accessToken: input.accessToken,
-    accessTokenExpiresAt: input.accessTokenExpiresAt,
-    refreshToken: input.refreshToken,
-    refreshTokenExpiresAt: input.refreshTokenExpiresAt,
+    accessToken: value.accessToken,
+    accessTokenExpiresAt: value.accessTokenExpiresAt,
+    refreshToken: value.refreshToken,
+    refreshTokenExpiresAt: value.refreshTokenExpiresAt,
   };
+}
+
+/** Unwraps optional SdkWorkApiResponse `{data: ...}` envelopes, preserving bare responses. */
+function unwrapIamResponse(value) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return value;
+  if (!Object.hasOwn(value, 'data')) return value;
+  const data = value.data;
+  if (data && typeof data === 'object' && !Array.isArray(data) && Object.hasOwn(data, 'item')) return data.item;
+  return data;
+}
+
+export function normalizeIamSession(tokens) {
+  if (!tokens || typeof tokens !== 'object') return null;
+  const authToken = typeof tokens.authToken === 'string' ? tokens.authToken.trim() : '';
+  const accessToken = typeof tokens.accessToken === 'string' ? tokens.accessToken.trim() : '';
+  if (!authToken || !accessToken) return null;
+  const rawScope = typeof tokens.scope === 'string' ? tokens.scope.trim() : '';
+  const scope = rawScope && rawScope.length <= 1024 && !/[\r\n\0]/.test(rawScope) ? rawScope : '';
+  return scope ? { authToken, accessToken, scope } : { authToken, accessToken };
+}
+
+function iamHeaders(session) {
+  if (!session) throw new RemoteApiError('IAM_SESSION_REQUIRED', 'A complete SDKWork IAM session is required.');
+  return { authorization: `Bearer ${session.authToken}`, 'access-token': session.accessToken };
 }
 
 export function validateDescriptor(d) {
@@ -233,11 +260,43 @@ function statusFallbackCode(status) {
 
 export class RemoteServerApi {
   #refreshInFlight = new Map(); // deviceId -> Promise<tokens>
+  #iamSession = null;
+  #iamAuthority = false;
 
   constructor(serverUrl = DEFAULT_REMOTE_SERVER, { timeoutMs = 10_000, fetchImpl = globalThis.fetch } = {}) {
     this.serverUrl = normalizeServerUrl(serverUrl);
     this.timeoutMs = timeoutMs;
     this.fetch = fetchImpl;
+  }
+
+  /** Supplies (or clears) the embedding app's verified SDKWork IAM dual-token session. Memory only. */
+  setIamSession(tokens) {
+    this.#iamSession = normalizeIamSession(tokens);
+  }
+
+  hasIamSession() {
+    return this.#iamSession !== null;
+  }
+
+  /**
+   * Select the device authority that issued the stored device credentials.
+   * Legacy self-hosted credentials must stay on `/api/v1/*` even when the
+   * embedding app also carries an IAM session; IAM-issued devices must keep
+   * using `/app/v3/api/ai/devices/*` after the page session is gone.
+   */
+  setAccountProvider(provider) {
+    this.#iamAuthority = provider === 'sdkwork-iam';
+  }
+
+  usesIamAuthority() {
+    return this.#iamAuthority;
+  }
+
+  #requireIamSession() {
+    if (this.#iamSession === null) {
+      throw new RemoteApiError('ACCOUNT_AUTH_REQUIRED', 'Sign in through SDKWork IAM to use the app-api device authority.');
+    }
+    return this.#iamSession;
   }
 
   async #request(method, path, { body, rawJson, headers = {}, bearer, gateway } = {}) {
@@ -282,18 +341,27 @@ export class RemoteServerApi {
     }
     if (response.status >= 200 && response.status < 300) return decoded;
     const errObj = decoded && typeof decoded.error === 'object' ? decoded.error : null;
-    const serverCode = (typeof errObj?.code === 'string' && errObj.code)
+    let serverCode = (typeof errObj?.code === 'string' && errObj.code)
       || (typeof decoded?.code === 'string' && decoded.code)
+      || (typeof decoded?.code === 'number' && Number.isFinite(decoded.code) ? String(decoded.code) : null)
       || null;
+    // SDKWork app-api refusals use RFC 9457 with numeric result codes (`40101`,
+    // ...); classify them through transport status, never as prose.
+    if ((response.status === 401 || response.status === 403) && serverCode && /^\d+$/.test(serverCode)) {
+      serverCode = 'AUTH_INVALID';
+    }
     let code;
     if (response.status === 429) code = 'RATE_LIMITED';
     else if (response.status === 405) code = 'METHOD_NOT_FOUND';
     else if (response.status === 404
       && (path.startsWith('/api/v1/routing/hosts/') || path.startsWith('/api/v1/device-memberships/'))
-      && !serverCode) code = 'NOT_FOUND';
+      // A route-less SDKWork app-api answers RFC 9457 ProblemDetail with a
+      // numeric code (40401); the route is absent, not the device.
+      && (!serverCode || /^\d+$/.test(serverCode))) code = 'NOT_FOUND';
     else code = serverCode ?? statusFallbackCode(response.status);
     const message = (typeof errObj?.message === 'string' && errObj.message)
       || (typeof decoded?.detail === 'string' && decoded.detail)
+      || (typeof decoded?.title === 'string' && decoded.title)
       || (typeof decoded?.message === 'string' && decoded.message)
       || `The server rejected the request (HTTP ${response.status}).`;
     throw new RemoteApiError(code, message, {
@@ -480,11 +548,22 @@ export class RemoteServerApi {
     return { account: body.account };
   }
 
-  /** `POST /api/v1/devices/register`. */
+  /** `POST /api/v1/devices/register` (legacy account token flow). */
   async registerDevice(accountToken, descriptor) {
     validateDescriptor(descriptor);
     const body = await this.#request('POST', '/api/v1/devices/register', {
       bearer: accountToken,
+      body: { v: 1, device: descriptor },
+    });
+    return parseTokenPair(body);
+  }
+
+  /** `POST /app/v3/api/ai/devices/register` under SDKWork IAM dual tokens. */
+  async registerIamDevice(descriptor, session = this.#iamSession) {
+    validateDescriptor(descriptor);
+    const headers = iamHeaders(session);
+    const body = await this.#request('POST', `${IAM_DEVICE_AUTHORITY_PATH}/register`, {
+      headers,
       body: { v: 1, device: descriptor },
     });
     return parseTokenPair(body);
@@ -500,11 +579,12 @@ export class RemoteServerApi {
     return parseTokenPair(body);
   }
 
-  /** `POST /api/v1/auth/refresh`, single-flight per `deviceId` (refresh tokens rotate!). */
+  /** Device token refresh, single-flight per `deviceId` (refresh tokens rotate!). */
   refreshTokens(deviceId, refreshToken) {
     const existing = this.#refreshInFlight.get(deviceId);
     if (existing) return existing;
-    const pending = this.#request('POST', '/api/v1/auth/refresh', {
+    const path = this.#iamAuthority ? `${IAM_DEVICE_AUTHORITY_PATH}/refresh` : '/api/v1/auth/refresh';
+    const pending = this.#request('POST', path, {
       body: { deviceId, refreshToken },
     }).then(parseTokenPair).finally(() => {
       if (this.#refreshInFlight.get(deviceId) === pending) this.#refreshInFlight.delete(deviceId);
@@ -513,9 +593,12 @@ export class RemoteServerApi {
     return pending;
   }
 
-  /** `GET /api/v1/devices`. */
+  /** `GET /api/v1/devices` or SDKWork app-api `GET /app/v3/api/ai/devices`. */
   async listDevices(clientAccessToken) {
-    const body = await this.#request('GET', '/api/v1/devices', { bearer: clientAccessToken });
+    const iamSession = this.#iamAuthority ? this.#requireIamSession() : null;
+    const body = unwrapIamResponse(iamSession
+      ? await this.#request('GET', IAM_DEVICE_AUTHORITY_PATH, { headers: iamHeaders(iamSession) })
+      : await this.#request('GET', '/api/v1/devices', { bearer: clientAccessToken }));
     if (!body || !Array.isArray(body.items)) {
       throw new RemoteApiError('INVALID_MESSAGE', 'The server returned an invalid device list.');
     }
@@ -535,13 +618,17 @@ export class RemoteServerApi {
       }));
   }
 
-  /** `GET /api/v1/devices/<id>` (with `/presence` fallback when `online` is omitted). */
+  /** `GET /api/v1/devices/<id>` or the SDKWork app-api peer detail. */
   async getDeviceDescriptor(accessToken, deviceId) {
     const encoded = encodeURIComponent(deviceId);
-    const item = await this.#request('GET', `/api/v1/devices/${encoded}`, { bearer: accessToken });
+    const useIam = this.#iamAuthority;
+    const iamSession = useIam ? this.#requireIamSession() : null;
+    const item = unwrapIamResponse(useIam
+      ? await this.#request('GET', `${IAM_DEVICE_AUTHORITY_PATH}/${encoded}`, { headers: iamHeaders(iamSession) })
+      : await this.#request('GET', `/api/v1/devices/${encoded}`, { bearer: accessToken }));
     if (!item || typeof item !== 'object'
       || (item.role !== 'host' && item.role !== 'client')
-      || typeof item.deviceId !== 'string' || !item.deviceId
+      || typeof item.deviceId !== 'string' || !item.deviceId || item.deviceId !== deviceId
       || typeof item.name !== 'string' || !item.name
       || typeof item.platform !== 'string'
       || typeof item.identityKey !== 'string' || !item.identityKey
@@ -550,6 +637,7 @@ export class RemoteServerApi {
     }
     let presence = item;
     if (typeof item.online !== 'boolean') {
+      if (useIam) throw new RemoteApiError('INVALID_MESSAGE', 'The server returned invalid device presence.');
       const p = await this.#request('GET', `/api/v1/devices/${encoded}/presence`, { bearer: accessToken });
       if (!p || typeof p.online !== 'boolean' || (p.deviceId != null && p.deviceId !== deviceId)) {
         throw new RemoteApiError('INVALID_MESSAGE', 'The server returned invalid device presence.');
@@ -599,8 +687,18 @@ export class RemoteServerApi {
     return normalizeIceServers(body?.iceServers);
   }
 
-  /** `DELETE /api/v1/devices/self`. */
-  async revokeSelf(deviceAccessToken) {
+  /** `DELETE /api/v1/devices/self` or SDKWork app-api `DELETE /app/v3/api/ai/devices/{id}`. */
+  async revokeSelf(deviceAccessToken, deviceId) {
+    if (this.#iamAuthority) {
+      if (typeof deviceId !== 'string' || !deviceId) {
+        throw new RemoteApiError('INVALID_ARGUMENT', 'deviceId is required to revoke an IAM device.');
+      }
+      const iamSession = this.#requireIamSession();
+      await this.#request('DELETE', `${IAM_DEVICE_AUTHORITY_PATH}/${encodeURIComponent(deviceId)}`, {
+        headers: iamHeaders(iamSession),
+      });
+      return;
+    }
     await this.#request('DELETE', '/api/v1/devices/self', { bearer: deviceAccessToken });
   }
 
