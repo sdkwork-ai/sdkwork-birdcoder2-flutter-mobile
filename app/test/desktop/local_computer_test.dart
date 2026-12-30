@@ -512,6 +512,77 @@ void main() {
     expect(controller.connection, isNull);
   });
 
+  test('local Host retries a transient IAM session hand-off until accepted', () async {
+    addTearDown(() {
+      if (home.existsSync()) home.deleteSync(recursive: true);
+    });
+    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    addTearDown(() => server.close(force: true));
+    final host = _StoppableHost(home, AgentHostPlace(port: server.port, token: 'test'));
+    final openWatches = <HttpResponse>[];
+    var iamPosts = 0;
+    final seenBodies = <Map<String, Object?>>[];
+    server.listen((request) async {
+      if (request.uri.path == '/dsh-go/v1/remote-account' && request.method == 'POST') {
+        final body = jsonDecode(await utf8.decoder.bind(request).join()) as Map<String, Object?>;
+        if (body['action'] == 'set-iam-session') {
+          iamPosts++;
+          seenBodies.add(body);
+          if (iamPosts == 1) {
+            request.response.statusCode = 503;
+            await request.response.close();
+            return;
+          }
+          request.response
+            ..headers.contentType = ContentType.json
+            ..write(jsonEncode({'signedIn': true, 'status': 'connected', 'account': 'user-1', 'provider': 'sdkwork-iam'}));
+          await request.response.close();
+          return;
+        }
+      }
+      final res = request.response
+        ..bufferOutput = false
+        ..headers.contentType = ContentType('text', 'event-stream', charset: 'utf-8');
+      final isRemote = request.uri.path == '/dsh-go/v1/remote-account';
+      res.write(isRemote ? 'data: {"signedIn":false,"status":"off"}\n\n' : 'data: {"id":"a","name":"desk"}\n\n');
+      await res.flush();
+      openWatches.add(res);
+    });
+
+    final container = ProviderContainer(
+      overrides: [
+        localHostProvider.overrideWithValue(host),
+        localComputerRetryProvider.overrideWithValue(const Duration(milliseconds: 20)),
+      ],
+    );
+    addTearDown(() async {
+      for (final res in openWatches) {
+        await res.close();
+      }
+      container.dispose();
+    });
+    final controller = container.read(localComputerProvider.notifier);
+    await _until(() => container.read(localComputerProvider).phase == ThisComputerPhase.ready);
+
+    await controller.syncIamSession(
+      authToken: 'iam-auth-token',
+      accessToken: 'iam-access-token',
+      account: 'user-1',
+      serverUrl: 'https://api.birdcoder.com',
+      scope: 'tenant-1|0|user-1',
+    );
+    await _until(() => iamPosts >= 2);
+    expect(seenBodies, hasLength(2));
+    for (final body in seenBodies) {
+      expect(body['action'], 'set-iam-session');
+      expect(body['tokens'], {
+        'authToken': 'iam-auth-token',
+        'accessToken': 'iam-access-token',
+        'scope': 'tenant-1|0|user-1',
+      });
+    }
+  });
+
   test('remote-account SSE self-heals after transient drop/503 and stops on 404', () async {
     addTearDown(() {
       if (home.existsSync()) home.deleteSync(recursive: true);

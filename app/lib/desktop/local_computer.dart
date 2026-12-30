@@ -373,6 +373,9 @@ class LocalComputerController extends ThisComputerController {
   void Function()? _cancelWatch;
   StreamSubscription<RemoteAccountState>? _remoteSub;
   Timer? _remoteRetry;
+  Timer? _iamRetry;
+  int _iamAttempts = 0;
+  Object? _iamApplyOwner;
   RemoteAccountState? _remoteAccount;
   ({String authToken, String accessToken, String? account, String? serverUrl, String? scope})? _iamSession;
   AgentHostPlace? _place;
@@ -385,10 +388,18 @@ class LocalComputerController extends ThisComputerController {
       _cancelWatch?.call();
       _cancelWatch = null;
       _stopRemoteWatch();
+      _cancelIamRetry();
       _connection?.close();
     });
     unawaited(_run(++_round));
     return const ThisComputer();
+  }
+
+  void _cancelIamRetry() {
+    _iamRetry?.cancel();
+    _iamRetry = null;
+    _iamApplyOwner = null;
+    _iamAttempts = 0;
   }
 
   /// The connection to the host that is up now, else null.
@@ -418,6 +429,7 @@ class LocalComputerController extends ThisComputerController {
     _cancelWatch?.call();
     _cancelWatch = null;
     _stopRemoteWatch(clearAccount: true);
+    _cancelIamRetry();
     _place = null;
     _connection?.close();
     _connection = null;
@@ -544,6 +556,7 @@ class LocalComputerController extends ThisComputerController {
       // The host went away or the watch ended: look for it again, which starts it when it is gone.
       if (!_current(round)) return;
       _stopRemoteWatch();
+      _cancelIamRetry();
       _place = null;
       _connection?.close();
       _connection = null;
@@ -576,6 +589,18 @@ class LocalComputerController extends ThisComputerController {
   }
 
   Future<void> _applyIamSession(DshConnection connection) async {
+    final owner = Object();
+    _iamApplyOwner = owner;
+    _iamRetry?.cancel();
+    _iamRetry = null;
+    _iamAttempts = 0;
+    await _sendIamSession(connection, owner);
+  }
+
+  Future<void> _sendIamSession(DshConnection connection, Object owner) async {
+    if (!ref.mounted || _stopping != null || !identical(_connection, connection) || !identical(_iamApplyOwner, owner)) {
+      return;
+    }
     final session = _iamSession;
     try {
       await connection.remoteAccountDo(
@@ -592,8 +617,30 @@ class LocalComputerController extends ThisComputerController {
           'serverUrl': ?session?.serverUrl,
         },
       );
-    } on Object {
-      // Older hosts may not know the action yet; the next connection retries.
+      if (identical(_iamApplyOwner, owner)) _iamAttempts = 0;
+    } on Object catch (error) {
+      if (!ref.mounted || _stopping != null || !identical(_connection, connection) || !identical(_iamApplyOwner, owner)) {
+        return;
+      }
+      // Older hosts lack the action and a definitive rejection of the same
+      // session cannot recover by replaying it; only transient failures wait
+      // for the next attempt. A new session or connection retries at once.
+      if (error is DshHttpException && error.statusCode >= 400 && error.statusCode < 500
+          && error.statusCode != 408 && error.statusCode != 429) {
+        return;
+      }
+      final configured = ref.read(localComputerRetryProvider);
+      final base = configured <= Duration.zero ? const Duration(milliseconds: 20) : configured;
+      final factor = 1 << _iamAttempts.clamp(0, 4);
+      final raw = base * factor;
+      const maxDelay = Duration(seconds: 30);
+      final delay = raw > maxDelay ? maxDelay : raw;
+      _iamAttempts++;
+      _iamRetry?.cancel();
+      _iamRetry = Timer(delay, () {
+        _iamRetry = null;
+        unawaited(_sendIamSession(connection, owner));
+      });
     }
   }
 
@@ -687,7 +734,11 @@ class LocalComputerController extends ThisComputerController {
         ? (authToken: authToken, accessToken: accessToken, account: account, serverUrl: serverUrl, scope: scope)
         : null;
     final connection = _connection;
-    if (connection != null) await _applyIamSession(connection);
+    if (connection != null) {
+      await _applyIamSession(connection);
+    } else {
+      _cancelIamRetry();
+    }
   }
 
   @override
