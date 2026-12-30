@@ -47,14 +47,14 @@ export function allowedFeed(name) {
 }
 
 /**
- * Enforce the Hive feed fence on frames sent by a remote peer, whether or not
- * the peer negotiated the `hiveOnly` watch (the fallback path for older Hosts
- * omits it, so the fence must never depend on that flag).
+ * Enforce the Hive guest fence for `hiveOnly` peers. A direct AgentChannel
+ * link (no `hiveOnly`) intentionally follows the Host's private session feed
+ * (`<node>/s/...`), so only guest links are restricted here.
  */
-export function admitRemoteFrames(frames, replyDenied) {
+export function admitRemoteFrames(frames, hiveOnly, replyDenied) {
   const allowed = [];
   for (const frame of frames) {
-    if (Array.isArray(frame) && frame[0] === 'open' && !allowedFeed(frame[2])) {
+    if (hiveOnly && Array.isArray(frame) && frame[0] === 'open' && !allowedFeed(frame[2])) {
       replyDenied?.(['data', frame[1], null]);
       continue;
     }
@@ -1093,8 +1093,9 @@ export class HostTunnel extends EventEmitter {
       const request = args?.request ?? {};
       try {
         if (request?.op === 'frames') {
+          const replyDenied = conn.hiveReplies.get(request.node);
           const frames = Array.isArray(request.frames)
-            ? admitRemoteFrames(request.frames, conn.hiveReplies.get(request.node))
+            ? admitRemoteFrames(request.frames, replyDenied !== undefined, replyDenied)
             : request.frames;
           const res = takeFrames(this.#hub, { node: request.node, frames });
           return { ok: true, value: { ok: true, result: res } };

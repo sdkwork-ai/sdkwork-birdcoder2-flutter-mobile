@@ -1381,6 +1381,78 @@ for (const mode of ['control-relay', 'relay-attach', 'webrtc']) {
   });
 }
 
+test('remote AgentChannel direct link follows the private session feed without hiveOnly', TIMEOUT, async t => {
+  const undo = cleanup(t);
+  const mock = createMockRemoteServer();
+  await mock.start();
+  undo(() => mock.close());
+  const dataRoot = mkdtempSync(join(tmpdir(), 'agent-remote-direct-feed-'));
+  undo(() => rmSync(dataRoot, { recursive: true, force: true }));
+  const mockSession = {
+    ref: { backendId: 'claude', sessionId: 's-direct-1' },
+    cwd: dataRoot,
+    status: 'idle',
+    capabilities: {},
+    history: async () => [{ type: 'user.message', id: 'u1', text: 'private history', source: 'user' }],
+    submit: async () => ({ accepted: true }),
+    subscribe: () => () => {},
+    dispose: async () => {},
+  };
+  const host = await startAgentHost({
+    dataRoot,
+    gateway: { listen: { host: '127.0.0.1', discoveryPort: null } },
+    hub: {
+      load: async () => ({
+        claudeBackend: { id: 'claude', descriptor: { label: 'Claude' }, detect: async () => ({ installed: true }), open: async () => mockSession },
+        codexBackend: { id: 'codex', descriptor: { label: 'Codex' }, detect: async () => ({ installed: false }) },
+        ACP_PRESETS: [],
+        createAcpBackend: spec => ({ id: `acp:${spec.key}`, descriptor: { label: spec.label }, detect: async () => ({ installed: false }) }),
+      }),
+    },
+  });
+  undo(() => host.close());
+  const url = new URL(host.url), token = url.searchParams.get('token');
+  const login = await apiPost(url, token, '/dsh-go/v1/remote-account', {
+    action: 'login-password', email: 'alice@example.test', password: 'secret-password-99', serverUrl: mock.state.url,
+  });
+  assert.equal(login.body.signedIn, true);
+  await until(async () => (await apiGet(url, token, '/dsh-go/v1/remote-account')).body.status === 'connected');
+
+  const client = await connectNoiseTestClient(mock.state, {
+    hostDeviceId: login.body.hostDeviceId,
+    hostIdentityKey: login.body.hostIdentityKey,
+  });
+  undo(() => client.close());
+
+  const opened = await client.rpc('harness.remote.call', {
+    endpoint: 'agentBackends/call',
+    payload: { args: { request: { op: 'open', backend: 'claude', feed: true, target: { kind: 'resume', sessionId: 's-direct-1', cwd: dataRoot } } } },
+  });
+  assert.equal(opened.ok, true);
+  assert.equal(opened.value.ok, true);
+  const feed = opened.value.result.feed;
+  assert.match(feed, /^[^/]+\/s\/claude\//);
+
+  const clientNode = 'direct-agent-node';
+  const watchId = uuidV7();
+  await client.rpc('harness.remote.stream.open', {
+    streamId: watchId, endpoint: 'agentBackends/watch', payload: { args: { request: { node: clientNode } } },
+  });
+  await until(() => client.events.some(e => e.event === 'harness.remote.frame'
+    && e.data.streamId === watchId && typeof e.data.value?.node === 'string'));
+
+  const sent = await client.rpc('harness.remote.call', {
+    endpoint: 'agentBackends/call',
+    payload: { args: { request: { op: 'frames', node: clientNode, frames: [['open', 11, feed, {}]] } } },
+  });
+  assert.equal(sent.ok, true);
+  assert.equal(sent.value.ok, true);
+  await until(() => client.events.some(e => e.event === 'harness.remote.frame'
+    && e.data.streamId === watchId
+    && Array.isArray(e.data.value?.frames)
+    && e.data.value.frames.some(frame => Array.isArray(frame) && frame[0] === 'data' && frame[1] === 11 && Array.isArray(frame[2]))));
+});
+
 test('multi-host concurrent Hive across Remote tunnels (A -> B & C simultaneously) with allowedFeed fence and CLI', TIMEOUT, async t => {
   const undo = cleanup(t);
   const mock = createMockRemoteServer({ relayAttach: true });

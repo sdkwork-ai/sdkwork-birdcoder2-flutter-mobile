@@ -375,6 +375,7 @@ class LocalComputerController extends ThisComputerController {
   Timer? _remoteRetry;
   Timer? _iamRetry;
   int _iamAttempts = 0;
+  bool _iamSessionApplied = false;
   Object? _iamApplyOwner;
   RemoteAccountState? _remoteAccount;
   ({String authToken, String accessToken, String? account, String? serverUrl, String? scope})? _iamSession;
@@ -444,6 +445,7 @@ class LocalComputerController extends ThisComputerController {
     _cancelWatch?.call();
     _cancelWatch = null;
     _stopRemoteWatch(clearAccount: true);
+    _cancelIamRetry();
     state = const ThisComputer();
     return _run(++_round);
   }
@@ -515,6 +517,7 @@ class LocalComputerController extends ThisComputerController {
         _remoteRetry = null;
         await _remoteSub?.cancel();
         _remoteSub = null;
+        _cancelIamRetry();
         _connection?.close();
         final connection = _connection = found.connection(Uri(scheme: 'http', host: '127.0.0.1', port: found.port));
         _place = found;
@@ -602,6 +605,7 @@ class LocalComputerController extends ThisComputerController {
       return;
     }
     final session = _iamSession;
+    if (session == null && !_iamSessionApplied) return;
     try {
       await connection.remoteAccountDo(
         'set-iam-session',
@@ -617,7 +621,10 @@ class LocalComputerController extends ThisComputerController {
           'serverUrl': ?session?.serverUrl,
         },
       );
-      if (identical(_iamApplyOwner, owner)) _iamAttempts = 0;
+      if (identical(_iamApplyOwner, owner)) {
+        _iamAttempts = 0;
+        _iamSessionApplied = session != null;
+      }
     } on Object catch (error) {
       if (!ref.mounted || _stopping != null || !identical(_connection, connection) || !identical(_iamApplyOwner, owner)) {
         return;
@@ -627,6 +634,7 @@ class LocalComputerController extends ThisComputerController {
       // for the next attempt. A new session or connection retries at once.
       if (error is DshHttpException && error.statusCode >= 400 && error.statusCode < 500
           && error.statusCode != 408 && error.statusCode != 429) {
+        if (session == null) _iamSessionApplied = false;
         return;
       }
       final configured = ref.read(localComputerRetryProvider);

@@ -40,7 +40,7 @@ test('HostTunnel allows remote conversation and workspace endpoints only', () =>
   }
 });
 
-test('HostTunnel enforces the Hive feed fence without relying on a hiveOnly watch', () => {
+test('HostTunnel fences Hive guests while keeping direct AgentChannel session feeds', () => {
   assert.equal(allowedFeed('node/hive'), true);
   assert.equal(allowedFeed('node/t/room'), true);
   assert.equal(allowedFeed('node/s/session-1'), false);
@@ -50,14 +50,18 @@ test('HostTunnel enforces the Hive feed fence without relying on a hiveOnly watc
     ['open', 1, 'node/s/session-1'],
     ['open', 2, 'node/t/room'],
     ['data', 3, null, []],
-  ], frame => denied.push(frame));
+  ], true, frame => denied.push(frame));
   assert.deepEqual(admitted, [
     ['open', 2, 'node/t/room'],
     ['data', 3, null, []],
   ]);
   assert.deepEqual(denied, [['data', 1, null]]);
 
-  // Older clients without hiveOnly receive no denied reply, but the private
-  // feed open must still never reach the Host node.
-  assert.deepEqual(admitRemoteFrames([['open', 4, 'node/s/private']]), []);
+  // A guest with no reply callback still must not reach a private feed.
+  assert.deepEqual(admitRemoteFrames([['open', 4, 'node/s/private']], true), []);
+
+  // Direct agent-channel links follow the Host session feed (s/...).
+  assert.deepEqual(admitRemoteFrames([['open', 5, 'node/s/session-1']], false), [
+    ['open', 5, 'node/s/session-1'],
+  ]);
 });

@@ -42,9 +42,10 @@ Future<void> syncIamRemoteSession(
   }
   // A legacy self-hosted sign-in or QR pairing on a custom Server keeps its
   // own device credentials and authority; do not overwrite it from the page's
-  // app-api IAM session.
+  // app-api IAM session. Credentials saved before providers were recorded have
+  // no provider and are legacy too.
   final existing = await backend.account.currentUser();
-  if (existing != null && existing.provider != null && existing.provider != 'sdkwork-iam') {
+  if (existing != null && existing.provider != 'sdkwork-iam') {
     backend.setIamSession(null);
     await syncLocalHost?.call();
     invalidateRemoteAccount();

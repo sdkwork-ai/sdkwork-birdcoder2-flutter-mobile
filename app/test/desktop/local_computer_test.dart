@@ -526,6 +526,13 @@ void main() {
       if (request.uri.path == '/dsh-go/v1/remote-account' && request.method == 'POST') {
         final body = jsonDecode(await utf8.decoder.bind(request).join()) as Map<String, Object?>;
         if (body['action'] == 'set-iam-session') {
+          if (body['tokens'] == null) {
+            request.response
+              ..headers.contentType = ContentType.json
+              ..write(jsonEncode({'signedIn': false, 'status': 'off'}));
+            await request.response.close();
+            return;
+          }
           iamPosts++;
           seenBodies.add(body);
           if (iamPosts == 1) {
