@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { isAllowedRemoteEndpoint } from '../agent-host/lib/remote/remote-allowlist.js';
+import { admitRemoteFrames, allowedFeed } from '../agent-host/lib/remote/host-tunnel.js';
 
 test('HostTunnel allows remote conversation and workspace endpoints only', () => {
   for (const endpoint of [
@@ -37,4 +38,26 @@ test('HostTunnel allows remote conversation and workspace endpoints only', () =>
   ]) {
     assert.equal(isAllowedRemoteEndpoint(endpoint), false, String(endpoint));
   }
+});
+
+test('HostTunnel enforces the Hive feed fence without relying on a hiveOnly watch', () => {
+  assert.equal(allowedFeed('node/hive'), true);
+  assert.equal(allowedFeed('node/t/room'), true);
+  assert.equal(allowedFeed('node/s/session-1'), false);
+
+  const denied = [];
+  const admitted = admitRemoteFrames([
+    ['open', 1, 'node/s/session-1'],
+    ['open', 2, 'node/t/room'],
+    ['data', 3, null, []],
+  ], frame => denied.push(frame));
+  assert.deepEqual(admitted, [
+    ['open', 2, 'node/t/room'],
+    ['data', 3, null, []],
+  ]);
+  assert.deepEqual(denied, [['data', 1, null]]);
+
+  // Older clients without hiveOnly receive no denied reply, but the private
+  // feed open must still never reach the Host node.
+  assert.deepEqual(admitRemoteFrames([['open', 4, 'node/s/private']]), []);
 });

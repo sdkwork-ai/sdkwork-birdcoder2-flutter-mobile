@@ -46,6 +46,23 @@ export function allowedFeed(name) {
   return own === 'hive' || own === 'talk' || own.startsWith('t/') || own.startsWith('to/');
 }
 
+/**
+ * Enforce the Hive feed fence on frames sent by a remote peer, whether or not
+ * the peer negotiated the `hiveOnly` watch (the fallback path for older Hosts
+ * omits it, so the fence must never depend on that flag).
+ */
+export function admitRemoteFrames(frames, replyDenied) {
+  const allowed = [];
+  for (const frame of frames) {
+    if (Array.isArray(frame) && frame[0] === 'open' && !allowedFeed(frame[2])) {
+      replyDenied?.(['data', frame[1], null]);
+      continue;
+    }
+    allowed.push(frame);
+  }
+  return allowed;
+}
+
 function asBuffer(data) {
   if (Buffer.isBuffer(data)) return data;
   if (data instanceof ArrayBuffer) return Buffer.from(data);
@@ -1076,21 +1093,10 @@ export class HostTunnel extends EventEmitter {
       const request = args?.request ?? {};
       try {
         if (request?.op === 'frames') {
-          const node = request.node;
-          const replyDenied = conn.hiveReplies.get(node);
-          if (replyDenied && Array.isArray(request.frames)) {
-            const allowed = [];
-            for (const frame of request.frames) {
-              if (Array.isArray(frame) && frame[0] === 'open' && !allowedFeed(frame[2])) {
-                replyDenied(['data', frame[1], null]);
-              } else {
-                allowed.push(frame);
-              }
-            }
-            const res = takeFrames(this.#hub, { node, frames: allowed });
-            return { ok: true, value: { ok: true, result: res } };
-          }
-          const res = takeFrames(this.#hub, request);
+          const frames = Array.isArray(request.frames)
+            ? admitRemoteFrames(request.frames, conn.hiveReplies.get(request.node))
+            : request.frames;
+          const res = takeFrames(this.#hub, { node: request.node, frames });
           return { ok: true, value: { ok: true, result: res } };
         }
         const reply = await runAgentCommand(createAgentCommands(this.#hub), request);
