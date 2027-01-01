@@ -105,7 +105,10 @@ void main() {
     final json = (jsonDecode(stored.value) as Map).cast<String, Object?>()..remove('provider');
     secrets.values[stored.key] = jsonEncode(json);
 
-    final backend = DshRemoteRelayBackend(secrets: secrets, serverUrl: server.url, direct: false);
+    // Reload from a fresh store snapshot: the shared sign-in state keys off
+    // the same store object and would carry the in-memory provider over.
+    final reopened = MemorySecretStore({...secrets.values});
+    final backend = DshRemoteRelayBackend(secrets: reopened, serverUrl: server.url, direct: false);
     addTearDown(backend.close);
     final runtime = _runtime();
     addTearDown(runtime.clearSession);
