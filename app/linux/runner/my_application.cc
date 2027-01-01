@@ -12,7 +12,7 @@
 
 namespace {
 
-constexpr char kWindowTitle[] = "DSH Go";
+constexpr char kWindowTitle[] = "Birdcoder";
 constexpr gint kDefaultWindowWidth = 1180;
 constexpr gint kDefaultWindowHeight = 760;
 constexpr gint kMinWindowWidth = 880;

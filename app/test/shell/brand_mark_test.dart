@@ -1,7 +1,7 @@
 // The brand mark and its lockup.
 //
-// - The generated glyph data (brand_glyph.g.dart) agrees with its own paths:
-//   the ink box and the visual centre, re-measured on the drawn outlines.
+// - The brand rasters ship: the rounded tile and its silhouette (transparent
+//   corners), and the four opaque launcher previews.
 // - The widget's sizes.
 // - Lockups at the drawer's and the share card's sizes and at a larger text
 //   scale, measured (brand_support.dart); the share card's tagline hangs under
@@ -10,8 +10,10 @@
 //
 //   flutter test test/shell/brand_mark_test.dart
 
+import 'dart:io';
+import 'dart:ui' as ui;
+
 import 'package:dsh_app/ui/share/share_card.dart';
-import 'package:dsh_app/ui/shell/brand_glyph.g.dart';
 import 'package:dsh_app/ui/shell/brand_mark.dart';
 import 'package:dsh_app/ui/theme/theme.dart';
 import 'package:flutter/material.dart';
@@ -23,55 +25,38 @@ import '../share/support.dart';
 import 'brand_support.dart';
 import 'golden_harness.dart';
 
-/// Points every [step] grid units along every contour of [path].
-List<List<Offset>> _outline(Path path, {double step = 0.02}) => [
-  for (final metric in path.computeMetrics())
-    [for (var d = 0.0; d < metric.length; d += step) metric.getTangentForOffset(d)!.position],
-];
-
 void main() {
-  test('generated glyph data matches its paths', () {
-    var area = 0.0;
-    var cx = 0.0;
-    var cy = 0.0;
-    var box = Rect.zero;
-    var first = true;
-    for (final path in [BrandGlyph.body, BrandGlyph.bubble]) {
-      for (final poly in _outline(path)) {
-        for (var i = 0; i < poly.length; i++) {
-          final a = poly[i];
-          final b = poly[(i + 1) % poly.length];
-          final k = a.dx * b.dy - b.dx * a.dy;
-          area += k;
-          cx += (a.dx + b.dx) * k;
-          cy += (a.dy + b.dy) * k;
-          final r = Rect.fromPoints(a, a);
-          box = first ? r : box.expandToInclude(r);
-          first = false;
-        }
-      }
+  testWidgets('the brand rasters ship: tile, silhouette and the four launcher previews', (tester) async {
+    Future<List<int>> corners(String name) async {
+      final file = File('assets/brand/$name.png');
+      expect(file.existsSync(), isTrue, reason: name);
+      final rgba = await tester.runAsync(() async {
+        final frame = await (await ui.instantiateImageCodec(file.readAsBytesSync())).getNextFrame();
+        final image = frame.image;
+        final data = (await image.toByteData(format: ui.ImageByteFormat.rawStraightRgba))!;
+        final result = [
+          image.width,
+          image.height,
+          data.getUint8(3),
+          data.getUint8((image.width * (image.height - 1) + image.width - 1) * 4 + 3),
+        ];
+        image.dispose();
+        return result;
+      });
+      return rgba!;
     }
-    area /= 2;
-    final centroid = Offset(cx / (6 * area), cy / (6 * area));
-    expect((centroid - BrandGlyph.centroid).distance, lessThan(0.02));
-    expect(box.left, closeTo(BrandGlyph.box.left, 0.01));
-    expect(box.top, closeTo(BrandGlyph.box.top, 0.01));
-    expect(box.right, closeTo(BrandGlyph.box.right, 0.01));
-    expect(box.bottom, closeTo(BrandGlyph.box.bottom, 0.01));
-    expect(BrandGlyph.aspect, closeTo(BrandGlyph.box.width / BrandGlyph.box.height, 1e-5));
-    // The fin and the belly lie on the silhouette.
-    final body = BrandGlyph.body.getBounds();
-    for (final layer in [BrandGlyph.fin, BrandGlyph.belly]) {
-      final b = layer.getBounds();
-      expect(b.left >= body.left - 1e-3 && b.right <= body.right + 1e-3, isTrue);
-      expect(b.top >= body.top - 1e-3 && b.bottom <= body.bottom + 1e-3, isTrue);
+
+    for (final name in [BrandMark.tileAsset, BrandMark.monoAsset]) {
+      final file = name.split('/').last.replaceAll('.png', '');
+      expect(await corners(file), [512, 512, 0, 0], reason: '$file: square with transparent corners');
     }
-    // The glyph sits in the tile's visible square like the launcher's glyph.
-    expect(BrandGlyph.tileBox.contains(BrandGlyph.box.topLeft), isTrue);
-    expect(BrandGlyph.tileBox.contains(BrandGlyph.box.bottomRight), isTrue);
-    // Visual centre: a little below the box's middle, near the middle across.
-    expect(BrandMark.visualCentre.dy, inInclusiveRange(0.5, 0.65));
-    expect((BrandMark.visualCentre.dx - 0.5).abs(), lessThan(0.05));
+    for (final name in ['mist', 'night', 'frost', 'ink']) {
+      // The launcher previews are opaque squares the picker masks itself.
+      expect(await corners('app-icon-$name'), [512, 512, 255, 255], reason: 'app-icon-$name');
+    }
+    expect(BrandMark.aspect, 1.0);
+    expect(BrandMark.visualCentre, const Offset(0.5, 0.5));
+    expect(BrandMark.opticalShift(40), Offset.zero);
   });
 
   testWidgets('sizes: the glyph keeps its aspect, the tile is square', (tester) async {
@@ -91,9 +76,7 @@ void main() {
     expect(tester.getSize(find.byKey(const ValueKey('glyph'))), Size(40 * BrandMark.aspect, 40));
     expect(tester.getSize(find.byKey(const ValueKey('mono'))), Size(18 * BrandMark.aspect, 18));
     expect(tester.getSize(find.byKey(const ValueKey('tile'))), const Size(52, 52));
-    final shift = BrandMark.opticalShift(40);
-    expect(shift.dy, lessThan(0));
-    expect(shift.dx.abs(), lessThan(40 * BrandMark.aspect * 0.05));
+    expect(BrandMark.opticalShift(40), Offset.zero);
   });
 
   group('lockup', () {

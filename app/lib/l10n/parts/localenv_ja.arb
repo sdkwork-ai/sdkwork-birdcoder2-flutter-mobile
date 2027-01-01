@@ -37,7 +37,7 @@
   "engineCapYes": "利用可",
   "engineCapNone": "利用不可",
   "marketInstallRefused": "このエンジンではマーケットプラグインをインストールできません",
-  "localEnvChooseUseTitle": "BordCoderをどのように使いますか？",
+  "localEnvChooseUseTitle": "Birdcoderをどのように使いますか？",
   "localEnvTavernTitle": "キャラクターと話す",
   "localEnvTavernDetail": "DeepSeekのチャット引き継ぎもこちら · インストール不要"
 }

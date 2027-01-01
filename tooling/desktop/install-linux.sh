@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Installs or removes the Freedesktop desktop launcher and icon for an unpacked
-# DSH Go Linux bundle.
+# Birdcoder Linux bundle.
 #
 #   ./install-linux.sh
 #   ./install-linux.sh --uninstall

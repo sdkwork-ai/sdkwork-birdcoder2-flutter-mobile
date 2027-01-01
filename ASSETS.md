@@ -1,12 +1,13 @@
 # 品牌与吉祥物素材
 
-DSH Go 的源码以 AGPL-3.0 发布（见 [LICENSE](LICENSE)），但下面这些品牌和美术素材**不在 AGPL-3.0 授权范围内**。它们的版权归 ccch1mneyyy（DSH-TUI）所有，保留所有权利。
+Birdcoder 的源码以 AGPL-3.0 发布（见 [LICENSE](LICENSE)），但下面这些品牌和美术素材**不在 AGPL-3.0 授权范围内**。它们的版权归 ccch1mneyyy（DSH-TUI）所有，保留所有权利。
 
 你可以为了构建、测试和运行本仓库而使用它们。如果你以修改版或衍生作品的身份再发布，请换成自己的名称和素材。
 
 | 素材 | 位置 | 来源 |
 |---|---|---|
-| DSH Go 品牌标识（鱼尾与气泡） | `app/assets/brand/`；由它生成的 `app/lib/ui/shell/brand_glyph.g.dart`、启动图标 `app/android/app/src/main/res/mipmap-*/`、`drawable/ic_launcher_*`，鸿蒙的 `app/ohos/AppScope/resources/base/media/`、`app/ohos/entry/src/main/resources/base/media/`（`tooling/ohos/make-launcher-icons.py`） | DSH Go 自己的品牌图形 |
+| Birdcoder 应用图标（飞鸟与代码窗口） | 母版 `app/assets/brand/app-icon.png`（与 sdkwork-birdcoder2 的 `apps/web/public/favicon.png` 同一张图）；`app/tool/make_app_icons.py` 由它生成 `app/assets/brand/{mark,mark-mono,app-icon-*}.png`、`menu_bar.png`、Android `mipmap-*/ic_launcher*`、`drawable/ic_launcher_*`，iOS/macOS/Windows/Linux 图标，以及鸿蒙的 `app/ohos/AppScope/resources/base/media/`、`app/ohos/entry/src/main/resources/base/media/` | Birdcoder 自己的品牌图形 |
+| 启动动画图形（鱼尾与气泡） | `app/assets/brand/glyph-*.svg`、`tile.svg`；由 `app/tool/make_brand_mark.py` 生成的 `app/lib/ui/shell/brand_glyph.g.dart`（启动动画 `app/lib/launch/` 使用） | Birdcoder 自己的品牌图形 |
 | Deepy 小鲸鱼（像素鲸鱼桌宠） | 源文件 `app/tool/pet_src/deepy-whale/`；宠物包 `app/assets/pets/deepy-whale/` | DSH-TUI 的吉祥物。源文件按 [Clawd on Desk](https://github.com/rullerzhou-afk/clawd-on-desk) 的主题包格式制作，只沿用了它的格式 |
 | 小粉鱼（半身桌宠） | 原图与构建脚本 `app/tool/pet_src/pink-fish/`；宠物包 `app/assets/pets/pink-fish/` | ccch1mneyyy 用 AI 生成的原创形象；动画帧由 GPT 生图在原图上逐帧绘制 |
 | 鲸娘（像素鲸鱼娘表情） | 源文件 `app/tool/pet_src/whale-girl/`（`index.html` 是 https://dshtui.com/pets/whale-girl-emoji/ 原页面，里面有事件对应关系和逐帧时长）；宠物包 `app/assets/pets/whale-girl/`；求 Star 弹窗的贴纸 `app/assets/star/star_whale.webp`、满月纪念贴纸 `app/assets/star/star_month1.webp` | DSH-TUI 的吉祥物，最初发布在 dshtui.com |
@@ -19,7 +20,7 @@ go.chimneys.ai 首页（`site/home/`）由社区开发者 ClayGao233 / 采云师
 
 仓库首页 README 用到的展示素材 `docs/assets/`（首图、社交预览图、桌宠动图、社群二维码）同样适用本页的条件：可以随本仓库一起查看和转载介绍，不要用在你自己发布的产品上。
 
-宠物包由 `app/tool/make_pet_pack.py` 从 `app/tool/pet_src/` 生成，品牌图形的代码由 `app/tool/make_brand_mark.py` 从 `app/assets/brand/` 生成。工具脚本本身和其他源码一样，以 AGPL-3.0 发布。
+宠物包由 `app/tool/make_pet_pack.py` 从 `app/tool/pet_src/` 生成，应用图标由 `app/tool/make_app_icons.py` 从 `app/assets/brand/app-icon.png` 生成，启动动画图形的代码由 `app/tool/make_brand_mark.py` 从 `app/assets/brand/` 生成。工具脚本本身和其他源码一样，以 AGPL-3.0 发布。
 
 伙伴小屋的 Live2D 素材不在这个仓库和 APK 里：Cubism Core（Live2D 专有许可）、Cubism Web Framework（Live2D Open Software License）和角色模型都打成单独的素材包，用时才放进手机，见 [docs/design/companion.md](docs/design/companion.md)。模型的作者和授权写在素材包的 `character.json` 里，App 菜单底部原样显示。
 

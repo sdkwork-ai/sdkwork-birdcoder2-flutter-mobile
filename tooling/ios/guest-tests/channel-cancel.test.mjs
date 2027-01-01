@@ -51,7 +51,7 @@ test('unconfirmed native exit tells active, queued and later jobs to reopen the 
   const f = fixture({ state: 'quarantined' });
   const channel = new SerialGuestChannel(f.channel);
   const run = () => channel.execute(request, { graceMs: 200, output: async () => {} });
-  const fault = { code: 'ERR_IOS_GUEST_FAULTED', message: /ERR_IOS_GUEST_FAULTED.*退出.*重新打开.*DSH Go/ };
+  const fault = { code: 'ERR_IOS_GUEST_FAULTED', message: /ERR_IOS_GUEST_FAULTED.*退出.*重新打开.*Birdcoder/ };
   const first = run(), queued = run();
   await Promise.resolve();
   f.event('exit', { ...exit, abandoned: false });

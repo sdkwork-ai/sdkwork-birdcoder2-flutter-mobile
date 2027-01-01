@@ -3,13 +3,13 @@
 # from the app's own Node, the window's buttons, closing, coming back, full screen, quitting.
 #   tooling/desktop/macos/smoke.sh <dmg> <folder for the pictures> [brief]
 # brief: only that it opens, starts its host and quits (the Intel one, under Rosetta).
-# For a throwaway Mac (CI): it replaces /Applications/DSH Go.app and this account's DSH Go settings,
+# For a throwaway Mac (CI): it replaces /Applications/Birdcoder.app and this account's Birdcoder settings,
 # and moves the pointer. The terminal needs Accessibility and Screen Recording.
 set -euo pipefail
 dmg="$1"
 shots="$2"
 here="$(cd "$(dirname "$0")" && pwd)"
-app="/Applications/DSH Go.app"
+app="/Applications/Birdcoder.app"
 id=io.github.ccch1mneyyy.dshgo.desktop
 host="$HOME/.dsh-go/agents/host.json"
 mkdir -p "$shots"
@@ -28,11 +28,11 @@ until_true() {
   for ((i = 0; i < seconds * 5; i++)); do "$@" >/dev/null 2>&1 && return 0; sleep 0.2; done
   fail "$what"
 }
-running() { pgrep -xq "DSH Go"; }
+running() { pgrep -xq "Birdcoder"; }
 stopped() { ! running; }
-ui() { osascript -e "tell application \"System Events\" to tell process \"DSH Go\" to $1" 2>&1 || true; }
+ui() { osascript -e "tell application \"System Events\" to tell process \"Birdcoder\" to $1" 2>&1 || true; }
 # Flutter puts the quit off until Dart is done with it, which AppleScript reports as "User canceled".
-quit() { osascript -e 'tell application "DSH Go" to quit' >/dev/null 2>&1 || true; }
+quit() { osascript -e 'tell application "Birdcoder" to quit' >/dev/null 2>&1 || true; }
 windows() { [[ "$(ui 'count windows')" == "$1" ]]; }
 frame() { ui 'get {position, size} of window 1' | tr -d ' '; }
 shot() { sleep "${2:-2}"; screencapture -x "$shots/$1.png"; }
@@ -44,7 +44,7 @@ step "install"
 volume=$(hdiutil attach "$dmg" -nobrowse -noautoopen | sed -nE 's#.*(/Volumes/.*)$#\1#p' | tail -1)
 [[ -L "$volume/Applications" ]] || fail "the disk image has no way to Applications"
 rm -rf "$app"
-ditto "$volume/DSH Go.app" "$app"
+ditto "$volume/Birdcoder.app" "$app"
 hdiutil detach "$volume" >/dev/null
 codesign --verify --strict --deep "$app"
 "$app/Contents/Resources/node/bin/node" "$app/Contents/Resources/node/lib/node_modules/npm/bin/npm-cli.js" --version

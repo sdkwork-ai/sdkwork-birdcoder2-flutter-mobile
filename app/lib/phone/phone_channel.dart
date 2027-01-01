@@ -1107,7 +1107,7 @@ enum PhoneUnlock {
   /// Password, verification-code and payment-code inputs.
   secretFields,
 
-  /// BordCoder's own screens.
+  /// Birdcoder's own screens.
   ownApp,
 }
 

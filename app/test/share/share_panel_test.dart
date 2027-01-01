@@ -597,7 +597,7 @@ void main() {
       find.descendant(of: poster, matching: find.text('${date.year} 年 ${date.month} 月 ${date.day} 日到期')),
       findsOneWidget,
     );
-    expect(find.descendant(of: poster, matching: find.text('DSH Go · 扫码打开')), findsOneWidget);
+    expect(find.descendant(of: poster, matching: find.text('Birdcoder · 扫码打开')), findsOneWidget);
     expect(find.descendant(of: poster, matching: find.byType(ShareActionBar)), findsNothing);
     await _key(tester, 'share-qr-save');
     expect(saves.single['mime'], 'image/png');
@@ -974,11 +974,11 @@ void main() {
     }
   });
 
-  testWidgets('文件: a BordCoder file, a web page, Markdown; 预览 opens the replay', (tester) async {
+  testWidgets('文件: a Birdcoder file, a web page, Markdown; 预览 opens the replay', (tester) async {
     final panel = await _open(tester, state: _fixture(), reply: 'a6', scope: ShareScope.whole);
     await _key(tester, 'share-to-file');
     expect(find.text('修复登录重复提交.dshgo'), findsOneWidget);
-    expect(find.text('在 BordCoder 里回放、接着聊'), findsOneWidget);
+    expect(find.text('在 Birdcoder 里回放、接着聊'), findsOneWidget);
     await _key(tester, 'share-file-save');
     final (saved, format) = panel.out.saved.single;
     expect(format, ConversationFormat.file);
@@ -993,7 +993,7 @@ void main() {
     expect(pageFormat, ConversationFormat.page);
     expect(page.uri.pathSegments.last, '修复登录重复提交.html');
     final html = page.readAsStringSync();
-    expect(html, contains('<title>修复登录重复提交 · BordCoder</title>'));
+    expect(html, contains('<title>修复登录重复提交 · Birdcoder</title>'));
     expect(html, contains("connect-src 'none'"));
 
     await _tap(tester, find.text('Markdown'));
@@ -1201,7 +1201,7 @@ void main() {
 
       await _key(tester, 'share-to-file');
       expect(tester.takeException(), isNull);
-      for (final label in ['对话文件', '网页', 'Markdown', '保存', '分享', '在 BordCoder 里回放、接着聊']) {
+      for (final label in ['对话文件', '网页', 'Markdown', '保存', '分享', '在 Birdcoder 里回放、接着聊']) {
         _expectWhole(tester, label);
       }
       await _back(tester);

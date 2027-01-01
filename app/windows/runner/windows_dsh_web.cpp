@@ -46,7 +46,7 @@ class Window : public std::enable_shared_from_this<Window> {
     if (FAILED(SHGetKnownFolderPath(FOLDERID_LocalAppData, 0, nullptr, &path))) return false;
     // WebView2 environments sharing a data directory must agree on network
     // options. Keep this isolated from Edge and from other engine ports.
-    const auto folder = std::wstring(path) + L"\\DSH Go\\WebView2\\" +
+    const auto folder = std::wstring(path) + L"\\Birdcoder\\WebView2\\" +
                         origin_.port_number;
     CoTaskMemFree(path);
     auto options = Make<CoreWebView2EnvironmentOptions>();

@@ -60,7 +60,7 @@ enum SetupStep {
   /// 选择外观.
   appearance,
 
-  /// 想让 BordCoder 帮你做哪些事, and the permissions that takes.
+  /// 想让 Birdcoder 帮你做哪些事, and the permissions that takes.
   access,
 
   /// 连接 DeepSeek.

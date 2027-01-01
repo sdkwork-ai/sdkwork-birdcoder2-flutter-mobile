@@ -29,7 +29,7 @@
   "plugslotsPanelOffline": "Не удаётся связаться с плагином",
   "plugslotsIssueTooMany": "Максимум {max}; остальные скрыты",
   "plugslotsIssueTrimmed": "Больше {max} симв.; обрезано",
-  "plugslotsIssueNeedsApp": "Требуется BordCoder {version} или новее",
+  "plugslotsIssueNeedsApp": "Требуется Birdcoder {version} или новее",
   "plugslotsIssueNewerProtocol": "Нужна более новая версия приложения",
   "plugslotsIssueUnknownIcon": "Неизвестная иконка; используется стандартная",
   "plugslotsIssueUnknownEffect": "Неподдерживаемый эффект «{name}»",

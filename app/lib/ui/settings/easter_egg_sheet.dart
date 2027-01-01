@@ -1,5 +1,5 @@
 // Deep-sea boarding pass dialog and keepsake badge cabinet unlocked by ten
-// rapid knocks on the author row in About BordCoder.
+// rapid knocks on the author row in About Birdcoder.
 
 import 'dart:async';
 import 'dart:math' as math;

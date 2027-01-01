@@ -7,8 +7,8 @@ import org.junit.Test
 
 class PictureShortcutsTest {
     @Test fun anEmptyNameIsTheApps() {
-        assertEquals("BordCoder", PictureShortcuts.label(null))
-        assertEquals("BordCoder", PictureShortcuts.label("   "))
+        assertEquals("Birdcoder", PictureShortcuts.label(null))
+        assertEquals("Birdcoder", PictureShortcuts.label("   "))
     }
 
     @Test fun namesAreOneLineAndCutByCharacter() {

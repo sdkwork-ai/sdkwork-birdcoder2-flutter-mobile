@@ -736,7 +736,7 @@ void main() {
   group('first run', () {
     final harmony = [operatingSystemProvider.overrideWithValue('ohos')];
 
-    testWidgets('on Android: 精简 → 外观 → what BordCoder should do → 连接, five steps', (tester) async {
+    testWidgets('on Android: 精简 → 外观 → what Birdcoder should do → 连接, five steps', (tester) async {
       final rig = await pumpGate(tester);
       await chooseThisPhone(tester);
       expect(find.bySemanticsLabel('第 3 步，共 5 步'), findsOneWidget);

@@ -205,7 +205,7 @@ final class IOSPhoneCoreActions {
       else if let failure = error as? IOSPhoneClipboardError { message = failure.rawValue }
       else { message = (error as? IOSPhoneOperationError)?.message ?? "手机动作未完成。" }
       return .failure(Self.failureText(message, method: plan.method, mayHaveActed: execution.mayHaveActed)
-        + (IOSPhoneClipboard.shared.hasPendingRestore ? "\n请回到 BordCoder 恢复保存的原剪贴板；内容没有发送给模型。" : ""))
+        + (IOSPhoneClipboard.shared.hasPendingRestore ? "\n请回到 Birdcoder 恢复保存的原剪贴板；内容没有发送给模型。" : ""))
     }
   }
 
@@ -246,7 +246,7 @@ final class IOSPhoneCoreActions {
       execution.clipboardLease = prepared.id
       execution.mayHaveActed = true
       guard await consent.waitForTarget(request, current: current) else {
-        throw IOSPhoneOperationError(message: "临时剪贴板已准备，但用户未返回目标；没有派发粘贴，请回到 BordCoder 恢复原剪贴板。")
+        throw IOSPhoneOperationError(message: "临时剪贴板已准备，但用户未返回目标；没有派发粘贴，请回到 Birdcoder 恢复原剪贴板。")
       }
       try requireBackground(current)
       let returned = try await capture(execution, current: current)
@@ -307,7 +307,7 @@ final class IOSPhoneCoreActions {
   /// before returning, so a later action needs a separately approved new screen.
   static func clipboardPasteOutcome(submitRequested: Bool, discardObservation: () -> Void) -> IOSPhoneOutcome {
     discardObservation()
-    var message = "粘贴请求已派发，但后台不能确认粘贴来源；可能粘贴了其他内容，请用户核对。\n本次不回传粘贴后的读屏文字或图片，也不保留它们作为操作依据。请回到 BordCoder 恢复原剪贴板；不要自动重试。"
+    var message = "粘贴请求已派发，但后台不能确认粘贴来源；可能粘贴了其他内容，请用户核对。\n本次不回传粘贴后的读屏文字或图片，也不保留它们作为操作依据。请回到 Birdcoder 恢复原剪贴板；不要自动重试。"
     if submitRequested {
       message += "\n本次未派发回车／发送按键，请用 handoff 交给用户核对；目标应用也可能自行处理粘贴，不能保证内容尚未提交。"
     }
@@ -426,7 +426,7 @@ final class IOSPhoneCoreActions {
   private func requireBackground(_ current: () -> Bool) throws {
     try require(current)
     guard UIApplication.shared.applicationState == .background else {
-      throw IOSPhoneOperationError(message: "BordCoder 尚未离开前台，没有取得目标界面。")
+      throw IOSPhoneOperationError(message: "Birdcoder 尚未离开前台，没有取得目标界面。")
     }
   }
   private func swipe(_ direction: String, anchor: CGPoint?, frame: String) -> [String: Any] {

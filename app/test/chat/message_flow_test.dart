@@ -458,7 +458,7 @@ void main() {
     final saved = <MethodCall>[];
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(const MethodChannel('dsh/media'), (call) async {
       saved.add(call);
-      return 'Pictures/BordCoder/截图.png';
+      return 'Pictures/Birdcoder/截图.png';
     });
     addTearDown(
       () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(const MethodChannel('dsh/media'), null),

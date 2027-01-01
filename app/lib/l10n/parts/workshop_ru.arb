@@ -41,7 +41,7 @@
   "workshopAbout": "Описание",
   "workshopNoDescription": "Автор не добавил описание.",
   "workshopSource": "Источник",
-  "workshopMinApp": "Требуется BordCoder {version} или новее.",
+  "workshopMinApp": "Требуется Birdcoder {version} или новее.",
   "workshopInstalledVersion": "Установлена {version}",
   "workshopUpdateTo": "Обновить до {version}",
   "workshopInstalledWithdrawn": "Установленная версия отозвана. Она продолжает работать; если доступна более новая, обновитесь, иначе рекомендуем удалить её.",

@@ -36,7 +36,7 @@
   "desktopRenameComputer": "给这台电脑改名",
   "desktopComputerName": "电脑名",
   "desktopPairTitle": "连接手机",
-  "desktopPairHint": "用手机版 BordCoder 扫一扫",
+  "desktopPairHint": "用手机版 Birdcoder 扫一扫",
   "desktopPairExpires": "{time} 后失效",
   "@desktopPairExpires": {
     "placeholders": {
@@ -86,11 +86,11 @@
   "desktopDshNotFound": "目标电脑上找不到 dsh 命令。请在那台电脑的终端运行 dsh --version，确认已安装并加入 PATH 后重试。",
   "desktopDshStartCancelled": "DSH 启动已取消，可以重新启动。",
   "desktopDshNotResponding": "DSH 正在运行，但没有响应。请稍后重试，或查看目标电脑上的 DSH 日志。",
-  "desktopDshNpmMissing": "这台电脑上找不到 npm。请安装含 npm 的 Node.js，重启这台电脑上的 BordCoder 后重试。",
+  "desktopDshNpmMissing": "这台电脑上找不到 npm。请安装含 npm 的 Node.js，重启这台电脑上的 Birdcoder 后重试。",
   "desktopDshRunning": "在运行",
   "desktopDshFound": "已找到",
   "desktopNeedsPart": "还差一个运行组件",
-  "desktopWelcome": "欢迎使用 BordCoder",
+  "desktopWelcome": "欢迎使用 Birdcoder",
   "desktopWelcomeText": "先看看这台电脑上有什么，再连上手机",
   "desktopStepComputer": "这台电脑",
   "desktopStepPhone": "手机",
@@ -165,7 +165,7 @@
     }
   },
   "desktopFirewallMissingTitle": "允许局域网访问",
-  "desktopFirewallMissingBody": "要让同一个 Wi-Fi 里的手机找到这台电脑，Windows 需要允许 BordCoder 主机接入专用网络，要你确认一次。",
+  "desktopFirewallMissingBody": "要让同一个 Wi-Fi 里的手机找到这台电脑，Windows 需要允许 Birdcoder 主机接入专用网络，要你确认一次。",
   "desktopFirewallMissingAction": "允许通过防火墙",
   "desktopFirewallBlockedTitle": "Windows 防火墙正在阻止连接",
   "desktopFirewallBlockedBody": "Windows 里有一条阻止规则，同一个 Wi-Fi 里的手机暂时找不到这台电脑。确认后会自动换成专用网络放行规则。",
@@ -227,7 +227,7 @@
     }
   },
   "desktopPhoneStepsTitle": "三步完成配对",
-  "desktopPhoneStep1": "打开手机端 BordCoder，进入「设备」页",
+  "desktopPhoneStep1": "打开手机端 Birdcoder，进入「设备」页",
   "desktopPhoneStep2": "点右上角扫码，对准左侧二维码",
   "desktopPhoneStep3": "同一局域网即扫即连；如需外出跨网，可在「设备」开启自建中继或 DSH Remote",
   "desktopFirewallAllowed": "已放行局域网入站连接",
@@ -286,7 +286,7 @@
   "desktopRemoteInvalidServer": "请输入有效的 https:// 服务器地址（仅本机或局域网允许 http://）",
   "desktopRemoteOAuthWaiting": "请在浏览器中完成授权登录…",
   "desktopRemotePairStart": "手机扫码配对",
-  "desktopRemotePairQrHint": "用手机版 BordCoder 扫一扫，输入手机上显示的 8 位验证码完成绑定",
+  "desktopRemotePairQrHint": "用手机版 Birdcoder 扫一扫，输入手机上显示的 8 位验证码完成绑定",
   "desktopRemotePairClaimedBy": "已由「{name}」扫码",
   "@desktopRemotePairClaimedBy": {
     "placeholders": {

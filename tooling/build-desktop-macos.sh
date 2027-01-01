@@ -20,7 +20,7 @@ readonly NODE_SHA256_x64="c31d8e8e0312aa534472f9bbc08745cc00df11ec32038a29a52c34
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 APP="$ROOT/app"
-BUILT="$APP/build/macos/Build/Products/Release/DSH Go.app"
+BUILT="$APP/build/macos/Build/Products/Release/Birdcoder.app"
 
 usage() { sed -n '2,15p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; }
 die() { printf 'build-desktop-macos: %s\n' "$*" >&2; exit 1; }
@@ -91,7 +91,7 @@ rm -rf "$BUILT"
   "$flutter_bin" pub get --enforce-lockfile
   "$flutter_bin" "${build_args[@]}"
 )
-[[ -x "$BUILT/Contents/MacOS/DSH Go" ]] || die "Flutter built no app at $BUILT"
+[[ -x "$BUILT/Contents/MacOS/Birdcoder" ]] || die "Flutter built no app at $BUILT"
 
 cache_dir="$ROOT/tooling/.node-cache"
 mkdir -p "$cache_dir" "$out_dir"
@@ -148,7 +148,7 @@ on run argv
       set theOptions to the icon view options of container window
       set arrangement of theOptions to not arranged
       set icon size of theOptions to 112
-      set position of item "DSH Go.app" of container window to {150, 150}
+      set position of item "Birdcoder.app" of container window to {150, 150}
       set position of item "Applications" of container window to {390, 150}
       update without registering applications
       delay 1
@@ -168,20 +168,20 @@ for chip in "${chips[@]}"; do
   fetch_node "$node.tar.gz" "$pinned"
 
   stage="$work_dir/$chip"
-  app="$stage/DSH Go.app"
+  app="$stage/Birdcoder.app"
   mkdir -p "$stage"
   ditto --arch "$slice" "$BUILT" "$app"
   mkdir -p "$app/Contents/Resources/node"
   tar -xzf "$cache_dir/$node.tar.gz" -C "$app/Contents/Resources/node" --strip-components 1 \
     "$node/LICENSE" "$node/bin/node" "$node/lib/node_modules/npm"
   sign_app "$app"
-  for binary in "$app/Contents/MacOS/DSH Go" "$app/Contents/Frameworks/App.framework/App" "$app/Contents/Resources/node/bin/node"; do
+  for binary in "$app/Contents/MacOS/Birdcoder" "$app/Contents/Frameworks/App.framework/App" "$app/Contents/Resources/node/bin/node"; do
     [[ "$(lipo -archs "$binary")" == "$slice" ]] || die "$binary is not $slice only"
   done
 
   dmg="$out_dir/dsh-go-macos-$chip-$version$suffix.dmg"
   ln -s /Applications "$stage/Applications"
-  hdiutil create -quiet -volname "DSH Go" -srcfolder "$stage" -fs HFS+ -format UDRW -ov "$work_dir/$chip.dmg"
+  hdiutil create -quiet -volname "Birdcoder" -srcfolder "$stage" -fs HFS+ -format UDRW -ov "$work_dir/$chip.dmg"
   mounted=$(hdiutil attach "$work_dir/$chip.dmg" -readwrite -noverify -noautoopen | sed -nE 's#.*(/Volumes/.*)$#\1#p' | tail -1)
   [[ -n "$mounted" ]] || die "the disk image did not mount"
   arrange "$(basename "$mounted")"

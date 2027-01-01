@@ -131,7 +131,7 @@ class TavernBookWords {
   /// 第 n 章.
   final String Function(int n) chapter;
 
-  /// 用 BordCoder 酒馆写成.
+  /// 用 Birdcoder 酒馆写成.
   final String madeWith;
 }
 

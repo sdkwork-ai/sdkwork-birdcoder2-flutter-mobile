@@ -4,7 +4,7 @@
   "oem": {
     "key": "birdcoder",
     "domain": "birdcoder.com",
-    "bindingSha256": "b8957f149b31ec83e6bbea4421dc65498464c026d89991f6b3d0fd5d906c2e51",
+    "bindingSha256": "223ca6013c2bf7f4bc7a1db168e199ed59779ff060b49f8582ceefed7837af8a",
     "bindingPath": "etc/oem/birdcoder/oem.json"
   },
   "files": [
@@ -13,7 +13,7 @@
       "format": "flutter",
       "profileId": "cloud.demo",
       "runtimeTarget": "flutter-android",
-      "sha256": "367d8cee5a89e74eee721df9687203c4ae3eaa56f2dacb4d25815f5565decfbe",
+      "sha256": "28d18539b406c0d58fe572e6833fe7ccfcfc6ab6ff4d1e4d511faca262bc22b4",
       "surfaceId": "sdkwork-birdcoder2-flutter-mobile"
     },
     {
@@ -21,7 +21,7 @@
       "format": "flutter",
       "profileId": "cloud.development",
       "runtimeTarget": "flutter-android",
-      "sha256": "4889902c0aef758421364feca1408035570984cc94562fc3b9dbb3326ef74b74",
+      "sha256": "e9f0fd4b52825a4037299c62203ad0e889e8d3c2ec330d7bcf52c624735e1e18",
       "surfaceId": "sdkwork-birdcoder2-flutter-mobile"
     },
     {
@@ -29,7 +29,7 @@
       "format": "flutter",
       "profileId": "cloud.production",
       "runtimeTarget": "flutter-android",
-      "sha256": "e1f42d9e3af21258edf296fd57698ff74a8d085b09c74698266e01888f94c724",
+      "sha256": "95e43343e72f1288c56ed6f550e31f77dd8e753701134c6ba3e770b08dd1fb76",
       "surfaceId": "sdkwork-birdcoder2-flutter-mobile"
     },
     {
@@ -37,7 +37,7 @@
       "format": "flutter",
       "profileId": "cloud.staging",
       "runtimeTarget": "flutter-android",
-      "sha256": "3ad484e4179283c0fc34e23765d84ffdbddc2c68216dc99635832e62d4dad644",
+      "sha256": "3921d5535a35a8808fa2e1fe68d09ea1974b09539248704114fc19874a7f0b8c",
       "surfaceId": "sdkwork-birdcoder2-flutter-mobile"
     },
     {
@@ -45,7 +45,7 @@
       "format": "flutter",
       "profileId": "cloud.test",
       "runtimeTarget": "flutter-android",
-      "sha256": "10d16f67e46ee409b053e326504ae7eee658a3c89d22ad929aae69ce9675aca1",
+      "sha256": "449b4338c6bbd1e97804d524e65e311e77289f2313d64fe6d723435e316ce444",
       "surfaceId": "sdkwork-birdcoder2-flutter-mobile"
     },
     {
@@ -53,7 +53,7 @@
       "format": "flutter",
       "profileId": "standalone.demo",
       "runtimeTarget": "flutter-android",
-      "sha256": "e307810f11d539e262c6277dae1cb6ede0651716934f8a11f8dc51f718f0e345",
+      "sha256": "660d5a61aeae894c145796bd3b9412cb0c7be1cc3b59d79359fafd2c076f628f",
       "surfaceId": "sdkwork-birdcoder2-flutter-mobile"
     },
     {
@@ -61,7 +61,7 @@
       "format": "flutter",
       "profileId": "standalone.development",
       "runtimeTarget": "flutter-android",
-      "sha256": "78c2806633e2a345629c086298f29b0e534dbde5d9f27c7639a535ba5c1334ad",
+      "sha256": "67251a8c3cfcb5cc6f291e4567e3a4aa48218d3267d7022eaf2a451c0f47891d",
       "surfaceId": "sdkwork-birdcoder2-flutter-mobile"
     },
     {
@@ -69,7 +69,7 @@
       "format": "flutter",
       "profileId": "standalone.production",
       "runtimeTarget": "flutter-android",
-      "sha256": "21f2285075bc3f15415973c893aa48e8487b9bf08740b7a8e07d25cb31c75511",
+      "sha256": "fe20c3575bf0a1d8a3ca17b1a608262db8a8338a3e38e7957351a73bc8e66891",
       "surfaceId": "sdkwork-birdcoder2-flutter-mobile"
     },
     {
@@ -77,7 +77,7 @@
       "format": "flutter",
       "profileId": "standalone.staging",
       "runtimeTarget": "flutter-android",
-      "sha256": "b035b7de94deffdfd6847aac0a816c63e898683606bcad5faae0a8de0297ff06",
+      "sha256": "49f29e34592423ea1aae78c4f5d69db132117fe006797436e6249a717d467954",
       "surfaceId": "sdkwork-birdcoder2-flutter-mobile"
     },
     {
@@ -85,7 +85,7 @@
       "format": "flutter",
       "profileId": "standalone.test",
       "runtimeTarget": "flutter-android",
-      "sha256": "28403c878825b2e484704d0296a879b42bdca4568dfe001a45cbbc3ee7b9197e",
+      "sha256": "f0e0df54edaf0d897345fec53dd9d6528330f4e0d19216930bf2bb2c2475d640",
       "surfaceId": "sdkwork-birdcoder2-flutter-mobile"
     }
   ]

@@ -122,7 +122,7 @@
   "porchFailVisit": "途中で引き返してきました。少し時間を置いてもう一度お試しください",
   "porchFailDraft": "今回はうまく書けませんでした。もう一度試すか、別のモデルを選んでください",
   "porchPairWaiting": "{fish}に送信しました",
-  "porchPairWaitingBody": "相手がBordCoderを開くと応答され、成立するとご近所さん一覧に表示されます",
+  "porchPairWaitingBody": "相手がBirdcoderを開くと応答され、成立するとご近所さん一覧に表示されます",
   "porchPairRefused": "ペアリングできませんでした",
   "porchPairRefusedInvalid": "相手がこのコードを認識できませんでした。友達に新しいコードをもらってください",
   "porchPairScanAgain": "もう一度スキャン",

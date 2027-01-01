@@ -29,7 +29,7 @@ python3 -m pip --version
 
 Installing packages changes the Linux system and needs approval for that system write. Workspace-write permission does not replace it. Inspect the actual download, installation or execution error; do not reset, uninstall or change pairing settings to address a missing package. The Linux environment does not grant arbitrary access to other iOS apps.
 
-If `ERR_IOS_GUEST_FAULTED` appears after you cancel a command, the app could not confirm that the previous Linux task stopped safely. It has disabled the current environment. Save your work, fully quit BordCoder and reopen it. Restarting the local engine alone may leave Linux unavailable. Check the previous task’s result before deciding whether to run it again.
+If `ERR_IOS_GUEST_FAULTED` appears after you cancel a command, the app could not confirm that the previous Linux task stopped safely. It has disabled the current environment. Save your work, fully quit Birdcoder and reopen it. Restarting the local engine alone may leave Linux unavailable. Check the previous task’s result before deciding whether to run it again.
 
 ## This phone or remote
 
@@ -54,8 +54,8 @@ The Android engine listens on `127.0.0.1` on the phone. It normally uses port 30
 - If memory is tight on Android, lower **Local engine heap cap (MiB)** in **Performance**. On the next start, the engine uses the smaller of your cap and the automatic device budget. The cap applies only to the Node old-space heap. Other processes still use memory. A low cap can interrupt long chats. Switch back to **Auto** if needed. An explicit `NODE_OPTIONS` setting takes priority.
 - On Android, **Network proxy** accepts an HTTP or HTTPS proxy address without credentials. It takes effect on the next normal local engine start. Clear the field to restore your previous configuration. See [Terminal](16-terminal.md).
 - If the engine fails to start, the page shows the cause and ways to fix it, such as retrying, **Start in Safe mode** or viewing logs.
-- **Start when BordCoder opens**: when restoring your last remote host, BordCoder skips the local engine by default. Turn this on to start both. Your explicit choice takes priority. Switching hosts leaves an existing local engine running.
-- **Stop the local engine when swiped away** (Android) is off by default. When enabled, removing BordCoder from Recents stops the local engine and interrupts local tasks. Switching apps and locking the screen do not trigger this setting. Some phones close the process on their own. Use Home to leave a task running.
+- **Start when Birdcoder opens**: when restoring your last remote host, Birdcoder skips the local engine by default. Turn this on to start both. Your explicit choice takes priority. Switching hosts leaves an existing local engine running.
+- **Stop the local engine when swiped away** (Android) is off by default. When enabled, removing Birdcoder from Recents stops the local engine and interrupts local tasks. Switching apps and locking the screen do not trigger this setting. Some phones close the process on their own. Use Home to leave a task running.
 - **Automatic Safe mode**: on by default. After two failed starts in a row, starts without plugins.
 - **Start in Safe mode**: enter Safe mode by hand. Once fixed, tap **Return to normal mode**. Entering and leaving both restart the engine.
 - **Logs**: recent output from the engine. On Android, a line larger than the live queue appears as a masked preview. Tool results in the conversation stay intact. A notice about a missing PRoot temporary directory means that cache folder is gone. Press and hold the notice to see the original line. Copying or sharing the logs retains it too.
@@ -154,7 +154,7 @@ With the defaults, chats, workspaces, plugins and settings are deleted, includin
 <!-- nav: commonSettings,hubSettingsEngine,localEnvUninstall -->
 `Settings › Local engine › Uninstall runtime`
 
-Frees up storage. Chats, workspaces, plugins, settings, interface settings and skills on this phone are all deleted, and nothing is reinstalled. To use this phone's engine again, tap **Install runtime** on the same page. If you only need a break, stop the engine and turn off **Start when BordCoder opens**.
+Frees up storage. Chats, workspaces, plugins, settings, interface settings and skills on this phone are all deleted, and nothing is reinstalled. To use this phone's engine again, tap **Install runtime** on the same page. If you only need a break, stop the engine and turn off **Start when Birdcoder opens**.
 
 ## Switch hosts
 

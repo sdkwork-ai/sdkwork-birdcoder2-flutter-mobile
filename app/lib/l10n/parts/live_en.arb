@@ -39,15 +39,15 @@
   "liveSettingsFooter": "Requires Android 16 Live Updates or HyperOS Focus notifications. Support can vary by firmware even on the same model. The system decides where and how live activities appear.",
   "liveUnsupported": "Not supported on this system",
   "liveBlockedTitle": "Live Activities are off",
-  "liveBlockedText": "Enable Live Activities for BordCoder in system settings (called “Live Alerts” on some phones).",
-  "liveBlockedTextXiaomi": "Enable Live Activities or Focus Notifications (Super Island) for BordCoder in system settings.",
-  "liveBlockedTextOppo": "Enable Live Alerts (Fluid Cloud) for BordCoder in system settings.",
-  "liveBlockedTextHonor": "Enable Magic Capsule (Live Activities) for BordCoder in system settings.",
-  "liveBlockedTextSamsung": "Enable Live notifications (Now Bar) for BordCoder in system settings.",
+  "liveBlockedText": "Enable Live Activities for Birdcoder in system settings (called “Live Alerts” on some phones).",
+  "liveBlockedTextXiaomi": "Enable Live Activities or Focus Notifications (Super Island) for Birdcoder in system settings.",
+  "liveBlockedTextOppo": "Enable Live Alerts (Fluid Cloud) for Birdcoder in system settings.",
+  "liveBlockedTextHonor": "Enable Magic Capsule (Live Activities) for Birdcoder in system settings.",
+  "liveBlockedTextSamsung": "Enable Live notifications (Now Bar) for Birdcoder in system settings.",
   "liveChannelBlockedTitle": "Live activity channel is off or muted",
   "liveChannelBlockedText": "Enable the “Live activity” channel in system notification settings and set importance to Default or higher.",
   "liveFocusBlockedTitle": "HyperOS Focus Notifications are off",
-  "liveFocusBlockedText": "Enable Focus Notifications or Super Island for BordCoder in system notification settings.",
+  "liveFocusBlockedText": "Enable Focus Notifications or Super Island for Birdcoder in system notification settings.",
   "liveDiagBackendAndroid16": "Android 16 Live Updates",
   "liveDiagBackendFocus": "HyperOS Focus",
   "liveDiagBackendBoth": "Android 16 Live Updates + HyperOS Focus",
@@ -62,5 +62,5 @@
   "liveIosSubtitle": "Show your pet, progress, and timer on the Dynamic Island and lock screen",
   "liveIosFooter": "Requires iOS 16.2+ (Dynamic Island or lock screen; titles stay hidden on lock screen). iOS 17+ lets you stop a turn from the card; suspended apps show “Not updating”.",
   "liveIosUnsupported": "Needs iOS 16.2 or later",
-  "liveIosBlockedText": "Turn on Live Activities in Settings → BordCoder"
+  "liveIosBlockedText": "Turn on Live Activities in Settings → Birdcoder"
 }

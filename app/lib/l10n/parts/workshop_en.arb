@@ -55,7 +55,7 @@
   "workshopAbout": "About",
   "workshopNoDescription": "The author didn't write a description.",
   "workshopSource": "Source",
-  "workshopMinApp": "Needs BordCoder {version} or later.",
+  "workshopMinApp": "Needs Birdcoder {version} or later.",
   "@workshopMinApp": {
     "placeholders": {
       "version": {

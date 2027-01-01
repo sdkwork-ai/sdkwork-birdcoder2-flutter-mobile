@@ -1,7 +1,7 @@
 {
   "agentBackendGroup": "エージェントエンジン",
   "agentBackendDsh": "DSH",
-  "agentBackendDshSubtitle": "BordCoder 内蔵",
+  "agentBackendDshSubtitle": "Birdcoder 内蔵",
   "agentBackendDetecting": "このホスト上のエージェントを検出中…",
   "agentBackendReady": "利用可能",
   "agentBackendNeedsLogin": "ログインが必要",
@@ -135,8 +135,8 @@
   "agentScanSourceEnv": "環境変数",
   "agentScanSourceNative": "公式インストール",
   "agentScanOffPathTag": "PATH 外",
-  "agentScanOffPathHint": "通常のツールフォルダから見つかりましたが、端末の PATH には入っていません。BordCoder からは直接実行できます。",
-  "agentScanNeedsComponentHint": "{name} CLI は検出されました。ランタイムコンポーネントを入れると BordCoder で使えます。",
+  "agentScanOffPathHint": "通常のツールフォルダから見つかりましたが、端末の PATH には入っていません。Birdcoder からは直接実行できます。",
+  "agentScanNeedsComponentHint": "{name} CLI は検出されました。ランタイムコンポーネントを入れると Birdcoder で使えます。",
   "agentScanInstallComponent": "コンポーネントをインストール",
   "agentScanBrokenFallback": "実行ファイルは見つかりましたが確認に失敗しました。再スキャンするか、下でパスを指定してください。",
   "agentScanCustomPath": "カスタム CLI パス",
@@ -166,5 +166,5 @@
   "agentStartupUnavailable": "現在は未検出です",
   "agentOpenCwdMissing": "ホストの作業ディレクトリが見つからないか、アクセスできません。ディレクトリを復元して再試行してください。",
   "agentRemoveNpm": "{name} の npm コンポーネントをアンインストール",
-  "agentRemoveNpmConfirm": "このホストに BordCoder がインストールしたグローバル npm パッケージだけを削除します。他のアプリやデバイスからもこれらのコマンドを使えなくなります。別途インストールしたコンポーネント、ログイン情報、会話履歴は残ります。"
+  "agentRemoveNpmConfirm": "このホストに Birdcoder がインストールしたグローバル npm パッケージだけを削除します。他のアプリやデバイスからもこれらのコマンドを使えなくなります。別途インストールしたコンポーネント、ログイン情報、会話履歴は残ります。"
 }

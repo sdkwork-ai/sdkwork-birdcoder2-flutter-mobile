@@ -45,7 +45,7 @@ Pet choice, size and Quiet mode apply both inside and outside the app. On Androi
 
 With **Stay with me** on, tap once to talk to her. Double-tap the pixel pet to open the work chat or double-tap the room companion to enter her room.
 
-If your phone blocks opening the app after a double-tap or screenshot, tap the **Open from pet** notification to continue. If no notification appears, allow background pop-ups for BordCoder or enable this notification channel in system settings.
+If your phone blocks opening the app after a double-tap or screenshot, tap the **Open from pet** notification to continue. If no notification appears, allow background pop-ups for Birdcoder or enable this notification channel in system settings.
 
 ## Progress notifications on Android and HarmonyOS
 

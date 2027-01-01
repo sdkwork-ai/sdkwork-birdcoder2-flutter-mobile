@@ -39,15 +39,15 @@
   "liveSettingsFooter": "Android 16 のライブ アップデート（Live Updates）または HyperOS のフォーカス通知が必要です。同じ機種でもファームウェアによって対応状況が異なる場合があります。表示位置やスタイルはシステムが決めます。",
   "liveUnsupported": "このシステムではライブアクティビティに対応していません",
   "liveBlockedTitle": "ライブアクティビティの権限がオフです",
-  "liveBlockedText": "システム設定でBordCoderの「ライブアクティビティ」をオンにしてください（機種によっては「ライブアラート」などの名称です）。",
-  "liveBlockedTextXiaomi": "システム設定でBordCoderの「ライブアクティビティ」または「フォーカス通知」（Super Island）をオンにしてください。",
-  "liveBlockedTextOppo": "システム設定でBordCoderの「Fluid Cloud」（ライブアラート）をオンにしてください。",
-  "liveBlockedTextHonor": "システム設定でBordCoderの「Magic Capsule」（ライブアクティビティ）をオンにしてください。",
-  "liveBlockedTextSamsung": "システム設定でBordCoderの「ライブ通知」（Now Bar）をオンにしてください。",
+  "liveBlockedText": "システム設定でBirdcoderの「ライブアクティビティ」をオンにしてください（機種によっては「ライブアラート」などの名称です）。",
+  "liveBlockedTextXiaomi": "システム設定でBirdcoderの「ライブアクティビティ」または「フォーカス通知」（Super Island）をオンにしてください。",
+  "liveBlockedTextOppo": "システム設定でBirdcoderの「Fluid Cloud」（ライブアラート）をオンにしてください。",
+  "liveBlockedTextHonor": "システム設定でBirdcoderの「Magic Capsule」（ライブアクティビティ）をオンにしてください。",
+  "liveBlockedTextSamsung": "システム設定でBirdcoderの「ライブ通知」（Now Bar）をオンにしてください。",
   "liveChannelBlockedTitle": "ライブアクティビティ通知チャンネルがオフまたはミュートです",
   "liveChannelBlockedText": "システムの通知設定で「ライブアクティビティ」チャンネルをオンにし、重要度をデフォルト以上に設定してください。",
   "liveFocusBlockedTitle": "HyperOSフォーカス通知がオフです",
-  "liveFocusBlockedText": "システムの通知設定でBordCoderの「フォーカス通知」または「Super Island」の権限をオンにしてください。",
+  "liveFocusBlockedText": "システムの通知設定でBirdcoderの「フォーカス通知」または「Super Island」の権限をオンにしてください。",
   "liveDiagBackendAndroid16": "Android 16 Live Updates",
   "liveDiagBackendFocus": "HyperOSフォーカス通知",
   "liveDiagBackendBoth": "Android 16 Live Updates + HyperOSフォーカス通知",
@@ -62,5 +62,5 @@
   "liveIosSubtitle": "作業中や確認待ちの間、Dynamic Islandとロック画面にペット・進捗・経過時間を表示します",
   "liveIosFooter": "iOS 16.2以降が必要です（Dynamic Islandまたはロック画面対応、ロック画面ではタイトル非表示）。iOS 17以降ではカード上からこのターンを直接停止できます。アプリがシステムにより一時停止されると「更新一時停止」と表示されます。",
   "liveIosUnsupported": "iOS 16.2以降が必要です",
-  "liveIosBlockedText": "「設定」→「BordCoder」で「ライブアクティビティ」をオンにしてください"
+  "liveIosBlockedText": "「設定」→「Birdcoder」で「ライブアクティビティ」をオンにしてください"
 }

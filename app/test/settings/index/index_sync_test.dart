@@ -258,7 +258,7 @@ void main() {
     );
   });
 
-  testWidgets('关于 BordCoder', (tester) async {
+  testWidgets('关于 Birdcoder', (tester) async {
     await _check(
       tester,
       SettingsPageId.about,

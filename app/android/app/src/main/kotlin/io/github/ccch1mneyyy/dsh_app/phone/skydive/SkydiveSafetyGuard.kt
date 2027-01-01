@@ -60,7 +60,7 @@ class SkydiveSafetyGuard(
         if (isOwnPackage(pkg) && !allowOwnApp && !policies.unlocks.ownApp) {
             return Verdict.Block(
                 rule = RULE_OWN_APP,
-                reason = "BordCoder 自身受保护。停止后可在「操控权限」中允许操作 BordCoder，再重新开始。",
+                reason = "Birdcoder 自身受保护。停止后可在「操控权限」中允许操作 Birdcoder，再重新开始。",
                 packageName = pkg,
             )
         }

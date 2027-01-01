@@ -1,5 +1,5 @@
 {
-  "agentInventoryAcpNote": "Only MCP servers supplied by BordCoder are listed. Their connection status is unknown. The CLI’s own MCP servers, skills, subagents and instructions are not read.",
+  "agentInventoryAcpNote": "Only MCP servers supplied by Birdcoder are listed. Their connection status is unknown. The CLI’s own MCP servers, skills, subagents and instructions are not read.",
   "agentInventoryUnread": "Not read",
   "agentMcpSupplied": "Supplied",
   "agentInventoryGroup": "Extensions & instructions",
@@ -9,7 +9,7 @@
   "agentInventoryAll": "MCP servers, skills and instruction files",
   "agentInventoryLater": "Shown after a conversation",
   "agentInventoryUpdateHost": "Update the host",
-  "agentInventoryUpdateHostHint": "Shown once BordCoder on the host is updated",
+  "agentInventoryUpdateHostHint": "Shown once Birdcoder on the host is updated",
   "agentInventoryFailed": "Couldn't read",
   "agentInventoryCount": "{count, plural, other{{count}}}",
   "agentInventoryNone": "None",

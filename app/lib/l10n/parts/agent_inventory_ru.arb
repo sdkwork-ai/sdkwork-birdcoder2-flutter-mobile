@@ -1,5 +1,5 @@
 {
-  "agentInventoryAcpNote": "Показаны только серверы MCP, предоставленные BordCoder. Статус подключения неизвестен. Собственные серверы MCP, навыки, субагенты и инструкции CLI не считываются.",
+  "agentInventoryAcpNote": "Показаны только серверы MCP, предоставленные Birdcoder. Статус подключения неизвестен. Собственные серверы MCP, навыки, субагенты и инструкции CLI не считываются.",
   "agentInventoryUnread": "Не считано",
   "agentMcpSupplied": "Предоставлен",
   "agentInventoryGroup": "Расширения и инструкции",
@@ -9,7 +9,7 @@
   "agentInventoryAll": "Серверы MCP, навыки и файлы инструкций",
   "agentInventoryLater": "Появится после первого чата",
   "agentInventoryUpdateHost": "Обновите хост",
-  "agentInventoryUpdateHostHint": "Станет доступно после обновления BordCoder на хосте",
+  "agentInventoryUpdateHostHint": "Станет доступно после обновления Birdcoder на хосте",
   "agentInventoryFailed": "Не удалось прочитать",
   "agentInventoryCount": "{count, plural, one{{count}} few{{count}} many{{count}} other{{count}}}",
   "agentInventoryNone": "Нет",

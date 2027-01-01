@@ -47,7 +47,7 @@ test('a faulted native guest reports recovery on stderr before resolving paths o
   }));
   const { result, stderr } = await execute({ mode: 'workspace-write', workspaceRoot: workspace });
   assert.equal(result.exitCode, 126);
-  assert.match(stderr, /ERR_IOS_GUEST_FAULTED.*退出.*重新打开.*DSH Go/);
+  assert.match(stderr, /ERR_IOS_GUEST_FAULTED.*退出.*重新打开.*Birdcoder/);
   assert.deepEqual(requests, []);
 });
 

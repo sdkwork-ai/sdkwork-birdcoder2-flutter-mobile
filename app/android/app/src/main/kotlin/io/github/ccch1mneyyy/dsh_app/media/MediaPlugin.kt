@@ -38,13 +38,13 @@ import kotlin.concurrent.thread
  * Images from chats into the phone's gallery (「保存到相册」): MethodChannel `dsh/media`.
  *
  * - `saveImage {bytes, name, mime}` → where it landed, as the gallery shows it
- *   (`Pictures/BordCoder/x.png`). Android 10+: MediaStore Images under `Pictures/BordCoder`,
+ *   (`Pictures/Birdcoder/x.png`). Android 10+: MediaStore Images under `Pictures/Birdcoder`,
  *   which needs no permission for the app's own pictures. Android 8–9: the public
  *   Pictures directory plus a media scan, after asking for the storage permission
  *   (this app targets SDK 28, so it is a runtime grant). On 10+ the permission is
  *   asked for only if MediaStore turns the app away; asked once per save.
  * - `saveVideoFile {path, name}` streams a local file into MediaStore Video
- *   under Movies/BordCoder, sharing the image permission queue and retry flow.
+ *   under Movies/Birdcoder, sharing the image permission queue and retry flow.
  * - `openSettings` → the app's system settings page (to grant storage after a
  *   "don't ask again").
  * - `recentPhotos {limit}` → the newest gallery pictures (id, name, taken_at_ms, album,
@@ -407,9 +407,9 @@ class MediaPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandle
     companion object {
         const val CHANNEL = "dsh/media"
 
-        /** The gallery album: `Pictures/BordCoder`, the app's name as galleries show it (downloads go to
+        /** The gallery album: `Pictures/Birdcoder`, the app's name as galleries show it (downloads go to
          *  `Download/DSH-Go`, a path the agent types). */
-        private const val ALBUM = "BordCoder"
+        private const val ALBUM = "Birdcoder"
         private const val STORAGE_REQUEST = 0x5d7
         private const val READ_REQUEST = 0x5d8
 

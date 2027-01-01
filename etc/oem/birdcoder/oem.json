@@ -6,15 +6,15 @@
     "enabled": true
   },
   "brand": {
-    "displayName": "BordCoder",
-    "vendorName": "BordCoder",
+    "displayName": "Birdcoder",
+    "vendorName": "Birdcoder",
     "displayNames": {
-      "en-US": "BordCoder",
-      "zh-CN": "BordCoder"
+      "en-US": "Birdcoder",
+      "zh-CN": "Birdcoder"
     },
     "vendorNames": {
-      "en-US": "BordCoder",
-      "zh-CN": "BordCoder"
+      "en-US": "Birdcoder",
+      "zh-CN": "Birdcoder"
     },
     "primaryDomain": "birdcoder.com",
     "domainSuffix": "birdcoder.com",

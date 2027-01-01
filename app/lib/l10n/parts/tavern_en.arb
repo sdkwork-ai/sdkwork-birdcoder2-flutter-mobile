@@ -675,7 +675,7 @@
       }
     }
   },
-  "tavernStorybookMadeWith": "Written in the BordCoder tavern",
+  "tavernStorybookMadeWith": "Written in the Birdcoder tavern",
   "tavernStorybookContents": "Contents",
   "tavernStorybookChapter": "Chapter {n}",
   "@tavernStorybookChapter": {

@@ -455,10 +455,10 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.widget<EditableText>(field).controller.text, 'novel-writer@1.0.2');
       expect(find.widgetWithText(MarketCard, 'novel-writer'), findsOneWidget);
-      expect(find.text('在 DSH Go 市场搜索'), findsNothing);
+      expect(find.text('在 Birdcoder 市场搜索'), findsNothing);
 
       await search('unlisted-package');
-      final toOfficial = find.text('在 DSH Go 市场搜索');
+      final toOfficial = find.text('在 Birdcoder 市场搜索');
       await tester.ensureVisible(toOfficial);
       await tester.tap(toOfficial);
       await tester.pumpAndSettle();
@@ -467,7 +467,7 @@ void main() {
       expect(carrier.argsOf('pluginManager/installBundle'), isEmpty);
     });
 
-    testWidgets('community source failure never blocks DSH Go Market; views keep independent filters', (tester) async {
+    testWidgets('community source failure never blocks Birdcoder Market; views keep independent filters', (tester) async {
       usePhoneView(tester);
       await tester.pumpWidget(
         testApp(
@@ -484,7 +484,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // Default view is DSH Go 市场 and works despite Pro failing.
+      // Default view is Birdcoder 市场 and works despite Pro failing.
       expect(find.widgetWithText(MarketCard, '生图生视频'), findsOneWidget);
       expect(find.text('插件目录没打开'), findsNothing);
 
@@ -511,8 +511,8 @@ void main() {
       expect(find.widgetWithText(MarketCard, '同声翻译'), findsOneWidget);
       expect(find.widgetWithText(MarketCard, 'novel-writer'), findsNothing);
 
-      // Switch back to DSH Go 市场: previous category+tag filter stayed intact; 重置筛选 restores all 5.
-      await tester.tap(find.text('DSH Go 市场'));
+      // Switch back to Birdcoder 市场: previous category+tag filter stayed intact; 重置筛选 restores all 5.
+      await tester.tap(find.text('Birdcoder 市场'));
       await tester.pumpAndSettle();
       expect(find.widgetWithText(MarketCard, '生图生视频'), findsOneWidget);
       expect(find.widgetWithText(MarketCard, '天气'), findsNothing);
@@ -637,7 +637,7 @@ void main() {
       expect(officialCalls, 1);
       expect(communityCalls, 0);
 
-      // Refresh on DSH Go Market: refreshes official only, never fetches or blocks on community.
+      // Refresh on Birdcoder Market: refreshes official only, never fetches or blocks on community.
       await tester.tap(find.byIcon(AppIcons.refresh));
       await tester.pumpAndSettle();
       expect(officialCalls, 2);

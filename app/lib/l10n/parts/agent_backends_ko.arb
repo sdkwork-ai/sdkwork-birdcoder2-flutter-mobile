@@ -1,7 +1,7 @@
 {
   "agentBackendGroup": "에이전트 엔진",
   "agentBackendDsh": "DSH",
-  "agentBackendDshSubtitle": "BordCoder 기본 내장",
+  "agentBackendDshSubtitle": "Birdcoder 기본 내장",
   "agentBackendDetecting": "이 호스트에서 에이전트를 찾는 중…",
   "agentBackendReady": "사용 가능",
   "agentBackendNeedsLogin": "로그인 필요",
@@ -135,8 +135,8 @@
   "agentScanSourceEnv": "환경 변수",
   "agentScanSourceNative": "공식 설치",
   "agentScanOffPathTag": "PATH 외부",
-  "agentScanOffPathHint": "터미널 PATH 밖의 일반 도구 폴더에서 찾았습니다. BordCoder에서는 바로 실행할 수 있습니다.",
-  "agentScanNeedsComponentHint": "{name} CLI가 감지되었습니다. 실행 구성 요소를 설치하면 BordCoder에서 바로 사용할 수 있습니다.",
+  "agentScanOffPathHint": "터미널 PATH 밖의 일반 도구 폴더에서 찾았습니다. Birdcoder에서는 바로 실행할 수 있습니다.",
+  "agentScanNeedsComponentHint": "{name} CLI가 감지되었습니다. 실행 구성 요소를 설치하면 Birdcoder에서 바로 사용할 수 있습니다.",
   "agentScanInstallComponent": "구성 요소 설치",
   "agentScanBrokenFallback": "실행 파일은 찾았지만 확인에 실패했습니다. 다시 스캔하거나 아래에서 경로를 직접 지정해 보세요.",
   "agentScanCustomPath": "사용자 지정 CLI 경로",
@@ -166,5 +166,5 @@
   "agentStartupUnavailable": "현재 감지되지 않음",
   "agentOpenCwdMissing": "호스트의 작업 디렉터리가 없거나 접근할 수 없습니다. 접근 권한을 복구한 후 다시 시도하세요.",
   "agentRemoveNpm": "{name} npm 구성 요소 제거",
-  "agentRemoveNpmConfirm": "BordCoder가 이 호스트에 설치한 전역 npm 패키지만 제거합니다. 다른 앱과 기기에서도 해당 명령을 사용할 수 없게 됩니다. 별도로 설치한 구성 요소, 로그인 정보, 대화 기록은 유지됩니다."
+  "agentRemoveNpmConfirm": "Birdcoder가 이 호스트에 설치한 전역 npm 패키지만 제거합니다. 다른 앱과 기기에서도 해당 명령을 사용할 수 없게 됩니다. 별도로 설치한 구성 요소, 로그인 정보, 대화 기록은 유지됩니다."
 }

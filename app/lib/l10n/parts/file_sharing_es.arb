@@ -18,8 +18,8 @@
   "fileSharingBannerOpen": "Guía de montaje",
   "fileSharingBannerExitAndStart": "Salir e iniciar motor",
   "fileSharingBannerExitOnly": "Solo salir de mantenimiento",
-  "fileSharingMountGuideTitle": "Cómo montar carpetas de BordCoder",
-  "fileSharingMountGuideBody": "Tu sistema no incluye un selector DocumentsUI nativo (común en algunas capas Android). Móntalo manualmente con un gestor de archivos SAF:\n\n1. Abre MT Manager o Material Files\n2. En el menú lateral elige «Añadir almacenamiento local» / «Storage Access Framework»\n3. Selecciona el espacio de trabajo o rootfs de «BordCoder» para conceder acceso\n\nNota: esta carpeta no aparece por USB (MTP). Al desactivar el interruptor se revocan de inmediato los accesos guardados.",
+  "fileSharingMountGuideTitle": "Cómo montar carpetas de Birdcoder",
+  "fileSharingMountGuideBody": "Tu sistema no incluye un selector DocumentsUI nativo (común en algunas capas Android). Móntalo manualmente con un gestor de archivos SAF:\n\n1. Abre MT Manager o Material Files\n2. En el menú lateral elige «Añadir almacenamiento local» / «Storage Access Framework»\n3. Selecciona el espacio de trabajo o rootfs de «Birdcoder» para conceder acceso\n\nNota: esta carpeta no aparece por USB (MTP). Al desactivar el interruptor se revocan de inmediato los accesos guardados.",
   "fileSharingMountGuideEnableFirst": "Activa primero «Compartir carpeta del espacio de trabajo» o «Raíz de Ubuntu (modo mantenimiento)» antes de montar desde tu gestor de archivos.",
   "fileSharingFailureAction": "Mantenimiento de rootfs",
   "fileSharingEngineLocked": "Modo mantenimiento de rootfs (inicio bloqueado)",
@@ -32,7 +32,7 @@
   "fileSharingBackupBody": "El ZIP no está cifrado y puede incluir chats, claves y datos de acceso. Elige una ubicación de confianza y no compartas el archivo.\n\nSe omiten los enlaces simbólicos y los archivos especiales. Mantén el modo de mantenimiento y evita editar los archivos hasta que termine la copia.",
   "fileSharingBackupSaved": "Archivos guardados: {files}. Elementos omitidos: {skipped}.",
   "fileSharingBackupFailed": "No se completó la copia. Comprueba el modo de mantenimiento y el espacio libre. Elimina el ZIP incompleto antes de volver a intentarlo.",
-  "fileSharingBackupDestination": "Elige una ubicación fuera de las carpetas compartidas de BordCoder.",
+  "fileSharingBackupDestination": "Elige una ubicación fuera de las carpetas compartidas de Birdcoder.",
   "fileSharingBackupUnavailable": "No se puede elegir una ubicación. Comprueba el modo de mantenimiento o copia los archivos con el gestor de archivos.",
   "@fileSharingBackupSaved": {
     "placeholders": {

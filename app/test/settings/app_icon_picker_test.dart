@@ -296,20 +296,34 @@ void main() {
       }
     });
 
-    testWidgets("墨's glyph colour", (tester) async {
-      final bytes = File('$res/mipmap-xxxhdpi/ic_launcher_ink_foreground.png').readAsBytesSync();
-      final rgba = await tester.runAsync(() async {
-        final frame = await (await ui.instantiateImageCodec(bytes)).getNextFrame();
-        return (await frame.image.toByteData())!;
-      });
-      // Inside the body (108 grid (53.5, 70)), at 4 px per unit.
-      final at = (280 * 432 + 214) * 4;
-      final pixel = [for (var i = 0; i < 4; i++) rgba!.getUint8(at + i)];
-      final mono = AppIconArt.of(AppIcon.ink).mono!;
-      expect(pixel[3], 255);
-      expect(pixel[0], closeTo((mono.r * 255).round(), 2));
-      expect(pixel[1], closeTo((mono.g * 255).round(), 2));
-      expect(pixel[2], closeTo((mono.b * 255).round(), 2));
+    testWidgets('the layers are the art the previews draw', (tester) async {
+      Future<List<int>> rgba(String path) async {
+        final bytes = File(path).readAsBytesSync();
+        final data = await tester.runAsync(() async {
+          final frame = await (await ui.instantiateImageCodec(bytes)).getNextFrame();
+          return (await frame.image.toByteData(format: ui.ImageByteFormat.rawStraightRgba))!;
+        });
+        return [for (var i = 0; i < data!.lengthInBytes; i++) data.getUint8(i)];
+      }
+
+      for (final icon in AppIcon.values) {
+        final suffix = icon == AppIcon.mist ? '' : '_${icon.name}';
+        final foreground = await rgba('$res/mipmap-xxxhdpi/ic_launcher${suffix}_foreground.png');
+        int alphaAt(int x, int y) => foreground[(y * 432 + x) * 4 + 3];
+        expect(alphaAt(0, 0), 0, reason: '${icon.name}: transparent corner');
+        // The art covers the visible 72 square: its middle is painted.
+        expect(alphaAt(216, 216), greaterThan(200), reason: '${icon.name}: art in the middle');
+        // The preview is the opaque square the picker masks.
+        final preview = await rgba(AppIconArt.of(icon).asset);
+        expect(preview[(255 * 512 + 255) * 4 + 3], 255, reason: '${icon.name}: preview opaque');
+        expect(preview[(0 * 512 + 0) * 4 + 3], 255, reason: '${icon.name}: preview opaque corner');
+      }
+      // The themed-icon layer is a white silhouette of the art.
+      final mono = await rgba('$res/mipmap-xxxhdpi/ic_launcher_monochrome_art.png');
+      expect(mono[3], 0);
+      final centre = (216 * 432 + 216) * 4;
+      expect(mono[centre + 3], greaterThan(200));
+      expect([mono[centre], mono[centre + 1], mono[centre + 2]], [255, 255, 255]);
     });
   });
 

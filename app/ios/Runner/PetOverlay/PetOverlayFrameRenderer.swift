@@ -157,6 +157,6 @@ final class PetOverlayFrameRenderer {
   }
 
   private static var pausedLine: String {
-    AppLocalizer.string("Paused · Return to BordCoder to continue or stop")
+    AppLocalizer.string("Paused · Return to Birdcoder to continue or stop")
   }
 }

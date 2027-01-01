@@ -5,7 +5,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-en-dark.webp">
-    <img src="docs/assets/hero-en-light.webp" alt="DSH Go: ваши ИИ-агенты всегда под рукой" width="100%">
+    <img src="docs/assets/hero-en-light.webp" alt="Birdcoder: ваши ИИ-агенты всегда под рукой" width="100%">
   </picture>
 </p>
 
@@ -26,7 +26,7 @@
 </p>
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/319451"><img src="https://trendshift.io/api/badge/trendshift/repositories/319451/daily" alt="DSH Go: #1 в суточном рейтинге Trendshift по всем языкам (2026-10-30)" width="240" height="53"></a>
+  <a href="https://trendshift.io/repositories/319451"><img src="https://trendshift.io/api/badge/trendshift/repositories/319451/daily" alt="Birdcoder: #1 в суточном рейтинге Trendshift по всем языкам (2026-10-30)" width="240" height="53"></a>
 </p>
 
 <a id="download"></a>
@@ -122,7 +122,7 @@
 - **iOS (15.0+):** скачайте `*-ios-unsigned.ipa` и подпишите самостоятельно, либо соберите по [app/ios/README.md](app/ios/README.md).
 - **HarmonyOS (7.0 / API 26+):** скачайте `*-ohos-unsigned.hap` и установите вручную ([первый запуск](docs/design/harmonyos/first-device.md) · [app/ohos/README.md](app/ohos/README.md)).
 - **Windows (x64):** распакуйте `dsh-go-windows-x64-*.zip` и запустите (Node 22 и VC++ runtime уже внутри; телефон подключается по LAN через QR-код).
-- **macOS (13+):** скачайте `dsh-go-macos-arm64-*.dmg` (Apple silicon) или `dsh-go-macos-x64-*.dmg` (Intel) и перетащите DSH Go в «Программы». Сборка не нотаризована Apple: когда первый запуск будет заблокирован, выберите **Всё равно открыть** в «Системные настройки › Конфиденциальность и безопасность». Внутри уже есть Node 22 и npm; обновляется из приложения.
+- **macOS (13+):** скачайте `dsh-go-macos-arm64-*.dmg` (Apple silicon) или `dsh-go-macos-x64-*.dmg` (Intel) и перетащите Birdcoder в «Программы». Сборка не нотаризована Apple: когда первый запуск будет заблокирован, выберите **Всё равно открыть** в «Системные настройки › Конфиденциальность и безопасность». Внутри уже есть Node 22 и npm; обновляется из приложения.
 - **Linux (x64):** скачайте единый исполняемый файл `dsh-go-linux-x64-*.AppImage` (выдайте права на запуск и откройте напрямую — внутри уже есть Node 22 и библиотеки трея/хранилища ключей, `libfuse2` не нужен) или распакуйте `dsh-go-linux-x64-*.tar.gz` и запустите `./dsh_go` (опционально `./install-linux.sh` для ярлыка и значка).
 
 При первом запуске можно выбрать **Этот телефон**, **Удалённый хост** или **Только Таверна** — два последних варианта не ставят локальную среду.
@@ -179,8 +179,8 @@ bash tooling/build-apk.sh -f arm64 --no-companion
 ## Лицензия и благодарности
 
 - **Код:** основа под [AGPL-3.0](LICENSE); `sdk/` и `examples/` под **MIT**. Сторонние компоненты перечислены в [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-- **Бренд и графика:** название DSH Go, логотип и маскоты (Дипи и Девочка-кит) не входят в AGPL-3.0; публикуйте изменённые сборки под своим именем и со своей графикой ([ASSETS.md](ASSETS.md)).
+- **Бренд и графика:** название Birdcoder, логотип и маскоты (Дипи и Девочка-кит) не входят в AGPL-3.0; публикуйте изменённые сборки под своим именем и со своей графикой ([ASSETS.md](ASSETS.md)).
 - **Производные проекты:** форки для обучения и личного использования приветствуются. Перед выпуском производного продукта свяжитесь с [ccch1mneyyy](https://github.com/ccch1mneyyy) через [Issues](https://github.com/ccch1mneyyy/dsh-go/issues) или [сообщество](#community) и укажите исходный репозиторий.
 - **Благодарности:** [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness), [DSH-TUI](https://github.com/ccch1mneyyy/dsh-TUI) и [ds-harness-remote](https://github.com/liguobao/ds-harness-remote).
 
-<p align="center"><sub>DSH Go — неофициальный клиент сообщества, не связанный с DeepSeek и не одобренный им.</sub></p>
+<p align="center"><sub>Birdcoder — неофициальный клиент сообщества, не связанный с DeepSeek и не одобренный им.</sub></p>

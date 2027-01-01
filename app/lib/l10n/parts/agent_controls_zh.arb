@@ -154,7 +154,7 @@
       "name": { "type": "String" }
     }
   },
-  "agentPiChannelModels": "Pi 目前只列出了 BordCoder 渠道模型。若要使用 Pi 原生模型，请检查主机上 Pi 的登录状态和 API 密钥配置。",
+  "agentPiChannelModels": "Pi 目前只列出了 Birdcoder 渠道模型。若要使用 Pi 原生模型，请检查主机上 Pi 的登录状态和 API 密钥配置。",
   "agentDshAcpModels": "此会话使用主机上的 DSH acp 配置方案。网页模型设置通常只修改 web 配置方案，两边可用的模型可能不同。",
   "agentAgyGatewayModels": "可选模型和思考档位由 Antigravity 的 ACP 服务提供。切换网关不会自动添加渠道模型。若缺少模型，请检查主机上的 ACP 网关配置，再重新打开会话。",
   "agentImagesUnsupported": "{name} 这个对话收不了图片",

@@ -63,7 +63,7 @@ Android-only capabilities:
   - Choose **Silent** to keep recognizing scenes at the Quiet pace. She won’t comment, add chat messages or create long-term memories from these observations. Screen watching doesn’t save screenshots or raw screen text. The daily summary on this device includes only activity categories and estimated costs. It resets on first access the next day.
   - Other modes ask the model to keep comments brief, use its own words and avoid guessing. The wording depends on the model. Turn on **Remember what you watch together** to keep screen remarks in long-term memory.
 - App notices: after granting Android notification access, choose per-app alerts or recent-memory summaries (off with an empty list by default). Selected excerpts go to her configured model and count toward usage; raw text is never persisted, watching pauses on the lock screen, and recent memories fade after 7 days (deletable under **Memories**). Reply drafts always require your full review and phone-control confirmation before sending.
-- **System digital assistant**: under **Her**, open **System digital assistant** → **Choose the default assistant** and pick "BordCoder Companion" so your system assistant gesture opens the room listening. Optionally enable **Include page text on wake** and **Allow calendar access** (results go to her active model; revocable anytime in Android permissions).
+- **System digital assistant**: under **Her**, open **System digital assistant** → **Choose the default assistant** and pick "Birdcoder Companion" so your system assistant gesture opens the room listening. Optionally enable **Include page text on wake** and **Allow calendar access** (results go to her active model; revocable anytime in Android permissions).
   - If the system blocks the assistant picker, the app tries the default apps settings. Turning off page sharing clears any page text still waiting for delivery to the room. If calendar access is missing, tap **Open Android app permissions** to review it.
 
 ## Porch: pairing, visits and postcards
@@ -80,9 +80,9 @@ Switch to the **Porch** tab so your companion can visit friends across devices.
 ## Whale Island · 3D Cabin
 
 <!-- nav: commonSettings,hubAbout -->
-`Settings › About BordCoder` · [Open](dshgo://open/about)
+`Settings › About Birdcoder` · [Open](dshgo://open/about)
 
-Open **Whale Island · 3D Cabin** from the Settings Hub banner or the top card in **About BordCoder** (offline procedural 3D diorama; releases rendering resources immediately on exit):
+Open **Whale Island · 3D Cabin** from the Settings Hub banner or the top card in **About Birdcoder** (offline procedural 3D diorama; releases rendering resources immediately on exit):
 
 - Claim your serial number: after starring the GitHub repo, verify your public star with zero repo write scope to claim a unique global serial and light up the 3D voxel Stargazer plaque in About (if the claiming service is temporarily unreachable, tap **Sync island number** later).
 - 360° view: drag to orbit, switch between **Night**, **Sunset** and **Morning** moods, and jump between **Overview**, **Whale** and **Plaque** cameras. Desktop builds without an embedded browser show a still preview. You can still view the number, claim the island and share its poster.

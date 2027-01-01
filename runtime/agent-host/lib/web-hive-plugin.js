@@ -27,7 +27,7 @@ export function apply(ctx, config) {
   const joined = new Map();
   let socket, link, timer, disposed = false;
   const snapshot = () => link?.notify('sessions', driver.sessions());
-  const offline = () => { throw new Error('DSH Go hive is offline'); };
+  const offline = () => { throw new Error('Birdcoder hive is offline'); };
   const reports = {
     knows: key => joined.has(key),
     asking: snapshot,

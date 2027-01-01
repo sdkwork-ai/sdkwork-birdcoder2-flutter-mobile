@@ -158,7 +158,7 @@ class AppUpdateState {
     final publicUrl = githubReleaseAsset('v${release.version.name}', name);
     if (apk.name != name || apk.url != publicUrl) return null;
     final reference = [
-      'DSH Go ${release.version}',
+      'Birdcoder ${release.version}',
       name,
       if (apk.size case final bytes?) '$bytes B',
       'SHA-256 $digest',

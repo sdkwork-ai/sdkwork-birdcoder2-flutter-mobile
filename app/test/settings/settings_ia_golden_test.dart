@@ -1,6 +1,6 @@
 // Goldens of the regrouped settings:
 // the whole hub on a tall phone, with values in its rows, and the pages it
-// gained — 个性化, 界面, 隐私与分享, 关于 BordCoder — light and dark.
+// gained — 个性化, 界面, 隐私与分享, 关于 Birdcoder — light and dark.
 //
 //   flutter test --update-goldens test/settings/settings_ia_golden_test.dart
 
@@ -80,7 +80,7 @@ void main() {
       );
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 600));
-      expect(tester.getBottomLeft(find.text('关于 DSH Go')).dy, lessThan(2480 - 24));
+      expect(tester.getBottomLeft(find.text('关于 Birdcoder')).dy, lessThan(2480 - 24));
       await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/settings_hub_full_$mode.png'));
     });
   }

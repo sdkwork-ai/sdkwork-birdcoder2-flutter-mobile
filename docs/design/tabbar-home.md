@@ -1,7 +1,7 @@
 # 底部 Tab：任务 / 定时任务 / 发现 / 我的
 
 手机上的主界面从「聊天 + 抽屉」改为底部四个 Tab。参考同类应用的 Tab 结构，但
-文案、图标与页面全部用本应用已有的功能和品牌（BordCoder）。
+文案、图标与页面全部用本应用已有的功能和品牌（Birdcoder）。
 
 这四个 Tab 属于登录后的产品路由：启动先经过 SDKWork IAM 登录/注册
 （[iam-login.md](iam-login.md)），拿到完整双 token 会话后才挂载本页。
@@ -27,7 +27,7 @@
 - **发现**：资料库（全部功能）、专家（Agent 预设）、技能、连接器（插件市场）、
   项目（工作区）。每行都是现有页面，没有为 Tab 新造能力。
 - **我的**：账号卡、我的余额、主题色、偏好设置、存储空间、智能设备、关于
-  BordCoder、当前版本、全部设置。
+  Birdcoder、当前版本、全部设置。
 
 ## 显示规则
 
@@ -49,7 +49,7 @@ Android 返回键：先关快捷面板 / 结束多选 / 关抽屉；在其它 Ta
 
 ## 品牌
 
-应用名、应用图标名称、通知标题、关于页、分享卡、用户指南统一为 **BordCoder**；
+应用名、应用图标名称、通知标题、关于页、分享卡、用户指南统一为 **Birdcoder**；
 `DSH` 只在指引擎本身时保留（DSH Web、DSH 版本、DSH Remote 等）。
 
 ## 文件
@@ -71,5 +71,5 @@ python3 app/tool/guide_sync.py --check
 ```
 
 Golden 测试（`test/shell/goldens`、`test/community/goldens` 等）在 Linux CI 上
-重画：品牌文字从 DSH Go 改为 BordCoder，底部栏只在 `HomeShell(tabs:)` 时出现，
+重画：品牌文字从 Birdcoder 改为 Birdcoder，底部栏只在 `HomeShell(tabs:)` 时出现，
 使用默认 `HomeShell()` 的既有 golden 不受布局影响。

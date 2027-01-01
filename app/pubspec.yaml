@@ -196,7 +196,15 @@ flutter:
     # Generated OEM build evidence (assets/sdkwork/oem-build-record.json and
     # oem-runtime-env.json) staged by tooling/flutter OEM build wrappers.
     - assets/sdkwork/
-    # The Mac's menu bar icon (tooling/desktop/make-macos-icons.py).
+    # The brand mark, its silhouette and the four launcher-icon previews
+    # (app/tool/make_app_icons.py from assets/brand/app-icon.png).
+    - assets/brand/mark.png
+    - assets/brand/mark-mono.png
+    - assets/brand/app-icon-mist.png
+    - assets/brand/app-icon-night.png
+    - assets/brand/app-icon-frost.png
+    - assets/brand/app-icon-ink.png
+    # The Mac's menu bar icon (app/tool/make_app_icons.py).
     - path: assets/brand/menu_bar.png
       platforms: [macos]
     - assets/licenses/streaming-asr-model-APACHE-2.0.txt

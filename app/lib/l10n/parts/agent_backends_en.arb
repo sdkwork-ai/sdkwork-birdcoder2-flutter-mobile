@@ -1,7 +1,7 @@
 {
   "agentBackendGroup": "Agent engine",
   "agentBackendDsh": "DSH",
-  "agentBackendDshSubtitle": "Built into BordCoder",
+  "agentBackendDshSubtitle": "Built into Birdcoder",
   "agentBackendDetecting": "Looking for agents on this host…",
   "agentBackendReady": "Ready",
   "agentBackendNeedsLogin": "Sign-in needed",
@@ -242,8 +242,8 @@
   "agentScanSourceEnv": "Environment",
   "agentScanSourceNative": "Native install",
   "agentScanOffPathTag": "Off-PATH",
-  "agentScanOffPathHint": "Found in a standard tool folder outside your terminal PATH. BordCoder can still run it directly.",
-  "agentScanNeedsComponentHint": "{name} CLI is installed; install the runtime component to use it in BordCoder.",
+  "agentScanOffPathHint": "Found in a standard tool folder outside your terminal PATH. Birdcoder can still run it directly.",
+  "agentScanNeedsComponentHint": "{name} CLI is installed; install the runtime component to use it in Birdcoder.",
   "@agentScanNeedsComponentHint": {
     "placeholders": {
       "name": {
@@ -294,5 +294,5 @@
       }
     }
   },
-  "agentRemoveNpmConfirm": "Uninstall only global npm packages that BordCoder installed on this host. Other apps and devices will also lose access to those commands. Independently installed components, sign-ins and chat history will stay."
+  "agentRemoveNpmConfirm": "Uninstall only global npm packages that Birdcoder installed on this host. Other apps and devices will also lose access to those commands. Independently installed components, sign-ins and chat history will stay."
 }

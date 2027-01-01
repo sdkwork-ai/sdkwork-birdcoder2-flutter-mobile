@@ -11,7 +11,7 @@
   "agentSettingsDefaultsHint": "Действует только для новых чатов; «По умолчанию» оставляет выбор за {name}.",
   "agentSettingsDefaultChoice": "Настройки самого {name}",
   "agentSettingsUpdate": "Обновить",
-  "agentSettingsUpdateHint": "Эта версия устарела; обновите до версии, поддерживаемой BordCoder",
+  "agentSettingsUpdateHint": "Эта версия устарела; обновите до версии, поддерживаемой Birdcoder",
   "agentSettingsUpdating": "Обновление…",
   "agentSettingsInstall": "Установить",
   "agentCodexPackageMissing": "Нет пакета Codex для этой платформы. Проверьте его наличие в реестре npm и повторите поиск в настройках агента или укажите путь к работающему CLI Codex.",
@@ -50,7 +50,7 @@
   "agentApiKeysEdit": "Изменить API-ключ",
   "agentApiKeysUses": "Новые чаты используют {name}",
   "agentApiKeysLoadFailed": "Не удалось прочитать сохранённые ключи",
-  "agentApiKeysUnsupported": "Этот хост ещё не поддерживает API-ключи. Обновите BordCoder на хосте и попробуйте снова.",
+  "agentApiKeysUnsupported": "Этот хост ещё не поддерживает API-ключи. Обновите Birdcoder на хосте и попробуйте снова.",
   "agentsTitle": "Агенты",
   "agentsReady": "{count, plural, one{{count} готов} few{{count} готовы} many{{count} готово} other{{count} готово}}",
   "agentsInUse": "Используется",
@@ -98,8 +98,8 @@
   "agentCodexServerCrash": "Сервер Codex аварийно завершился (SIGSEGV / 139). Проверьте версию CLI и среду запуска на хосте. В отчёте укажите время сбоя.",
   "agentRemoveComponent": "Удалить компонент",
   "agentRemoveSdk": "Удалить Claude SDK",
-  "agentRemoveSdkConfirm": "Будут удалены только Claude SDK и среда выполнения, установленные BordCoder на этом хосте. Отдельный CLI, данные входа, каналы и история сохранятся. SDK можно будет установить заново.",
+  "agentRemoveSdkConfirm": "Будут удалены только Claude SDK и среда выполнения, установленные Birdcoder на этом хосте. Отдельный CLI, данные входа, каналы и история сохранятся. SDK можно будет установить заново.",
   "agentComponentBusy": "Компонент используется. Закройте связанные сеансы и дождитесь окончания входа или установки.",
   "agentRemoveAgy": "Удалить Antigravity CLI",
-  "agentRemoveAgyConfirm": "Будет удалена только программа agy, загруженная BordCoder на этот хост. Данные входа и история чатов сохранятся. До переустановки программа будет недоступна и на других устройствах."
+  "agentRemoveAgyConfirm": "Будет удалена только программа agy, загруженная Birdcoder на этот хост. Данные входа и история чатов сохранятся. До переустановки программа будет недоступна и на других устройствах."
 }

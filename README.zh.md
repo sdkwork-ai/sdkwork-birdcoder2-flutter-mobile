@@ -5,7 +5,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-zh-dark.webp">
-    <img src="docs/assets/hero-zh-light.webp" alt="DSH Go：你的 AI Agent，手机和电脑一起用" width="100%">
+    <img src="docs/assets/hero-zh-light.webp" alt="Birdcoder：你的 AI Agent，手机和电脑一起用" width="100%">
   </picture>
 </p>
 
@@ -26,7 +26,7 @@
 </p>
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/319451"><img src="https://trendshift.io/api/badge/trendshift/repositories/319451/daily" alt="DSH Go：Trendshift 全语言日榜第一（2026-10-30）" width="240" height="53"></a>
+  <a href="https://trendshift.io/repositories/319451"><img src="https://trendshift.io/api/badge/trendshift/repositories/319451/daily" alt="Birdcoder：Trendshift 全语言日榜第一（2026-10-30）" width="240" height="53"></a>
 </p>
 
 <a id="download"></a>
@@ -123,7 +123,7 @@
 - **iOS（15.0+）**：在 Releases 下 `*-ios-unsigned.ipa` 自签安装，或按 [app/ios/README.md](app/ios/README.md) 自己编。
 - **鸿蒙（7.0 / API 26+）**：在 Releases 下 `*-ohos-unsigned.hap` 签名旁加载（[首次上机指南](docs/design/harmonyos/first-device.md) · [app/ohos/README.md](app/ohos/README.md)）。
 - **Windows（x64）**：在 Releases 下 `dsh-go-windows-x64-*.zip`，解压就能跑（自带 Node 22 和 VC++ 运行库，手机扫码即可局域网配对）。
-- **macOS（13 及以上）**：下载 `dsh-go-macos-arm64-*.dmg`（Apple 芯片）或 `dsh-go-macos-x64-*.dmg`（Intel），把 DSH Go 拖进「应用程序」。安装包没有经过 Apple 公证：第一次打开被拦后，到「系统设置 › 隐私与安全性」点**仍要打开**。自带 Node 22 与 npm，支持应用内更新。
+- **macOS（13 及以上）**：下载 `dsh-go-macos-arm64-*.dmg`（Apple 芯片）或 `dsh-go-macos-x64-*.dmg`（Intel），把 Birdcoder 拖进「应用程序」。安装包没有经过 Apple 公证：第一次打开被拦后，到「系统设置 › 隐私与安全性」点**仍要打开**。自带 Node 22 与 npm，支持应用内更新。
 - **Linux（x64）**：下载单文件一键运行包 `dsh-go-linux-x64-*.AppImage`（赋予可执行权限后双击或直接运行，自带 Node 22 与托盘/密钥运行库，无需 `libfuse2`）；或解压 `dsh-go-linux-x64-*.tar.gz` 运行 `./dsh_go`（可选 `./install-linux.sh` 安装应用菜单启动器与图标）。
 - **NixOS / Nix（x86_64 Linux）** 启用 flakes 后，在仓库根目录执行 `nix run .#dsh-go` 即可运行，也可用 `nix profile add .#dsh-go` 安装启动器和桌面菜单入口。Flake 封装的是固定的 [Linux 2.3.0 发行包](https://github.com/ccch1mneyyy/dsh-Go/releases/tag/v2.3.0)，不会编译当前工作区的改动。
 
@@ -158,7 +158,7 @@ bash tooling/build-apk.sh --debug -f x64 --remote-only --no-companion -- \
 
 `DSH_WIDE_LANDSCAPE` 让高度不足 480 逻辑像素的短宽屏也按宽度分栏。遇到 Vulkan 花屏时，`DSH_X64_SKIA` 可让 x64 构建切换到 Skia。当前 Flutter 引擎已将关闭 Impeller 的方式标为弃用，升级 Flutter 后请在目标设备上复测。需要本机引擎时，先运行 `bash runtime/build-runtime.sh x86_64`，再去掉 `--remote-only`。
 
-只用远程聊天时，可运行 `bash tooling/build-apk.sh --debug --remote-chat --no-companion` 构建独立安装的 **DSH Go Chat**。它省去本机引擎、手机操控、悬浮窗、通知读取和应用内安装，保留远程连接、通知、相机和语音。升级和权限范围见[构建说明](docs/release.md)。
+只用远程聊天时，可运行 `bash tooling/build-apk.sh --debug --remote-chat --no-companion` 构建独立安装的 **Birdcoder Chat**。它省去本机引擎、手机操控、悬浮窗、通知读取和应用内安装，保留远程连接、通知、相机和语音。升级和权限范围见[构建说明](docs/release.md)。
 
 - **iOS**（macOS + Xcode）：先跑 `tooling/ios/prepare-engine.sh`，再到 `app/` 下构建（[app/ios/README.md](app/ios/README.md)）。
 - **鸿蒙**：见 [app/ohos/README.md](app/ohos/README.md) 和[首次上机指南](docs/design/harmonyos/first-device.md)。
@@ -172,7 +172,7 @@ bash tooling/build-apk.sh --debug -f x64 --remote-only --no-companion -- \
 <summary><b>常见问题</b></summary>
 <br>
 
-- **是 DeepSeek 官方出的吗？收费吗？** 不是。DSH Go 是免费开源的社区客户端，基于 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 开发；模型请求直连你自己配的提供方，按提供方计费。
+- **是 DeepSeek 官方出的吗？收费吗？** 不是。Birdcoder 是免费开源的社区客户端，基于 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 开发；模型请求直连你自己配的提供方，按提供方计费。
 - **一定要装本机引擎吗？** 不用。可以直接通过 SSH、DSH Remote 或 Windows / macOS / Linux 桌面端局域网网关连电脑；电脑没装 DSH 也能经 SSH 直接部署独立 Agent 主机。
 - **用不上伙伴小屋、酒馆或桌宠怎么办？** 去 **设置 › 界面 › 精简模式** 按项关掉就行，本地数据和记忆不会丢，想用再开。
 - **隐私和统计怎么处理？** 模型请求只发给你自己配的提供方。匿名聚合统计可以在 **设置 › 隐私与分享** 随时关掉（鸿蒙默认关闭不上报），绝不含对话、提示词、密钥或文件。更多看[常见问题](docs/guide/zh/11-faq.md)。
@@ -199,8 +199,8 @@ AI 回答和工具执行可能会出错，也可能被外部网页或文件里�
 ## 授权与致谢
 
 - **代码许可**：主体采用 [AGPL-3.0](LICENSE)，`sdk/` 和 `examples/` 采用 **MIT**，第三方声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
-- **品牌与素材**：DSH Go 名称、标识及 Deepy / 鲸娘形象不在 AGPL 授权范围内，发修改版请换用自己的名称和素材（[ASSETS.md](ASSETS.md)）。
+- **品牌与素材**：Birdcoder 名称、标识及 Deepy / 鲸娘形象不在 AGPL 授权范围内，发修改版请换用自己的名称和素材（[ASSETS.md](ASSETS.md)）。
 - **衍生发布**：欢迎 fork 学习或自用；若要发布衍生产品，请提前通过 [Issues](https://github.com/ccch1mneyyy/dsh-go/issues) 或[社区](#community)联系原作者 [ccch1mneyyy](https://github.com/ccch1mneyyy) 并标注本仓库。
 - **致谢**：[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)、[DSH-TUI](https://github.com/ccch1mneyyy/dsh-TUI)、[ds-harness-remote](https://github.com/liguobao/ds-harness-remote)。
 
-<p align="center"><sub>DSH Go 是社区开发的非官方客户端，与 DeepSeek 没有关联，也不代表 DeepSeek。</sub></p>
+<p align="center"><sub>Birdcoder 是社区开发的非官方客户端，与 DeepSeek 没有关联，也不代表 DeepSeek。</sub></p>

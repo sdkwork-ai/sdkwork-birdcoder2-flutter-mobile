@@ -203,7 +203,7 @@ void main() {
       final update = await pump(tester, state);
       expect(state.downloadSize, 125);
       expect(find.text('复制安装包核对信息'), findsOneWidget);
-      expect(state.apkReference, 'DSH Go 1.2.0+2\n$file\n12345678 B\nSHA-256 ${'a' * 64}\n$official');
+      expect(state.apkReference, 'Birdcoder 1.2.0+2\n$file\n12345678 B\nSHA-256 ${'a' * 64}\n$official');
       expect(update.calls, isEmpty);
     });
   }
@@ -222,7 +222,7 @@ void main() {
     await tester.ensureVisible(button);
     await tester.tap(button);
     await tester.pump();
-    expect(copied, ['DSH Go 1.2.0+2\n$file\nSHA-256 ${'a' * 64}\n$official']);
+    expect(copied, ['Birdcoder 1.2.0+2\n$file\nSHA-256 ${'a' * 64}\n$official']);
     expect(update.calls, isEmpty);
   });
 

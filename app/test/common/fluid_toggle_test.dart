@@ -245,7 +245,7 @@ void main() {
     ) async {
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
         const MethodChannel('dsh/media'),
-        (call) async => 'Pictures/BordCoder/sample.png',
+        (call) async => 'Pictures/Birdcoder/sample.png',
       );
 
       for (final fluid in [true, false]) {

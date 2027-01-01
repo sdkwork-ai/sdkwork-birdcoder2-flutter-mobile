@@ -555,8 +555,8 @@ void main() {
 
     await open(tester, 'Sui');
     expect(find.text('Sui 接口可用'), findsNothing);
-    expect(find.text('授权给 BordCoder'), findsOneWidget);
-    await tester.tap(find.text('授权给 BordCoder'));
+    expect(find.text('授权给 Birdcoder'), findsOneWidget);
+    await tester.tap(find.text('授权给 Birdcoder'));
     await tester.pumpAndSettle();
     expect(h.native!.callsOf('requestShizukuPermission').single.arguments, {'provider': 'sui'});
     expect(h.native!.callsOf('setBackgroundMode'), isEmpty);
@@ -568,7 +568,7 @@ void main() {
     expect(find.text('Sui'), findsNothing);
     await open(tester, 'Sui');
     expect(find.textContaining('未检测到 Sui'), findsOneWidget);
-    expect(find.text('授权给 BordCoder'), findsNothing);
+    expect(find.text('授权给 Birdcoder'), findsNothing);
     await open(tester, 'Shizuku');
     expect(find.text('打开 Shizuku 官网'), findsOneWidget);
   });

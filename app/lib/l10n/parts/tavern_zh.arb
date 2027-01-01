@@ -675,7 +675,7 @@
       }
     }
   },
-  "tavernStorybookMadeWith": "用 BordCoder 酒馆写成",
+  "tavernStorybookMadeWith": "用 Birdcoder 酒馆写成",
   "tavernStorybookContents": "目录",
   "tavernStorybookChapter": "第 {n} 章",
   "@tavernStorybookChapter": {

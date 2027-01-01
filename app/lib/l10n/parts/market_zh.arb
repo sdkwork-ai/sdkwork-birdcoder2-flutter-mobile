@@ -1,6 +1,6 @@
 {
   "marketDisclaimerTitle": "插件市场风险提示与免责声明",
-  "marketDisclaimerBody": "第三方插件由各自的开发者提交和维护。收录、上架或通过自动检查不代表 BordCoder 官方推荐，也不保证插件的安全性、隐私保护或兼容性。插件内的外部链接、推广及付费服务不是 BordCoder 官方服务。\n\n插件可能联网、加载远程内容，或在其运行权限范围内读取、修改或传输数据。安装或更新前，请核对开发者、插件来源、所需权限和隐私说明。不要向不可信的插件提供密码、API 密钥或其他敏感信息，也不要通过不明链接登录或付款。\n\n第三方开发者依法对其插件及服务承担相应责任。本声明不限制用户依法享有的权利，也不免除 BordCoder 依法应承担的责任。发现异常时，请停用插件并通过项目反馈渠道提交插件名称、版本和问题描述。请勿附带密钥或未脱敏的日志。",
+  "marketDisclaimerBody": "第三方插件由各自的开发者提交和维护。收录、上架或通过自动检查不代表 Birdcoder 官方推荐，也不保证插件的安全性、隐私保护或兼容性。插件内的外部链接、推广及付费服务不是 Birdcoder 官方服务。\n\n插件可能联网、加载远程内容，或在其运行权限范围内读取、修改或传输数据。安装或更新前，请核对开发者、插件来源、所需权限和隐私说明。不要向不可信的插件提供密码、API 密钥或其他敏感信息，也不要通过不明链接登录或付款。\n\n第三方开发者依法对其插件及服务承担相应责任。本声明不限制用户依法享有的权利，也不免除 Birdcoder 依法应承担的责任。发现异常时，请停用插件并通过项目反馈渠道提交插件名称、版本和问题描述。请勿附带密钥或未脱敏的日志。",
   "marketDisclaimerLeave": "暂不进入",
   "marketDisclaimerAccept": "我已阅读，进入市场",
   "marketBookmarks": "我的收藏",
@@ -8,13 +8,13 @@
   "marketBookmarkNew": "新建收藏夹",
   "marketBookmarkRemove": "取消收藏",
   "marketSectionOfficial": "官方",
-  "marketSectionAdapted": "适配 BordCoder",
+  "marketSectionAdapted": "适配 Birdcoder",
   "marketSectionAll": "全部",
   "marketSectionLoading": "正在载入…",
   "marketSectionFailed": "官方目录没打开",
   "marketSectionEmpty": "暂无",
   "marketTierOfficial": "官方",
-  "marketTierAdapted": "适配 BordCoder",
+  "marketTierAdapted": "适配 Birdcoder",
   "marketRiskMedium": "中风险",
   "marketRiskHigh": "高风险",
   "marketFlagInstallScripts": "安装时运行脚本",
@@ -61,8 +61,8 @@
   },
   "marketRiskConfirmAction": "仍然安装",
   "marketPinnedVersion": "锁定版本",
-  "marketRequiresApp": "需要 BordCoder",
-  "marketNeedsApp": "需要 BordCoder {version} 或更高版本",
+  "marketRequiresApp": "需要 Birdcoder",
+  "marketNeedsApp": "需要 Birdcoder {version} 或更高版本",
   "@marketNeedsApp": {
     "placeholders": {
       "version": {
@@ -112,7 +112,7 @@
       }
     }
   },
-  "marketViewOfficial": "BordCoder 市场",
+  "marketViewOfficial": "Birdcoder 市场",
   "marketViewCommunity": "社区目录",
   "marketAllCategories": "全部分类",
   "marketResetFilters": "重置筛选",
@@ -120,8 +120,8 @@
   "marketSourcePro": "DSH Market Pro",
   "marketSourceDshfind": "dshfind",
   "marketSwitchSource": "切换数据源",
-  "marketSourceNotePro": "第三方社区目录由 Bruce Van 以 MIT 协议维护，非 BordCoder 官方服务，收录不代表安全审查。",
-  "marketSourceNoteDshfind": "第三方社区目录来自 dshfind，非 BordCoder 官方服务，收录不代表安全审查。",
+  "marketSourceNotePro": "第三方社区目录由 Bruce Van 以 MIT 协议维护，非 Birdcoder 官方服务，收录不代表安全审查。",
+  "marketSourceNoteDshfind": "第三方社区目录来自 dshfind，非 Birdcoder 官方服务，收录不代表安全审查。",
   "marketOfficialEmpty": "官方目录暂时没有插件",
   "marketTagsTitle": "标签",
   "marketFeaturesTitle": "适配能力",
@@ -153,5 +153,5 @@
   "marketReactionPolished": "细节精致",
   "marketReactionFun": "好玩有趣",
   "marketSearchCommunity": "在社区目录搜索",
-  "marketSearchOfficial": "在 BordCoder 市场搜索"
+  "marketSearchOfficial": "在 Birdcoder 市场搜索"
 }

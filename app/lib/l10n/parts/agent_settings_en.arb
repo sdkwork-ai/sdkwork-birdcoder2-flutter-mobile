@@ -32,7 +32,7 @@
     }
   },
   "agentSettingsUpdate": "Update",
-  "agentSettingsUpdateHint": "This version is too old; update to the one BordCoder supports",
+  "agentSettingsUpdateHint": "This version is too old; update to the one Birdcoder supports",
   "agentSettingsUpdating": "Updating…",
   "agentSettingsInstall": "Install",
   "agentCodexPackageMissing": "Codex is missing the package for this platform. Check that your npm registry has the package, then rescan in Agent settings or set a custom CLI path to a working copy of Codex.",
@@ -120,7 +120,7 @@
     }
   },
   "agentApiKeysLoadFailed": "Couldn't read the saved keys",
-  "agentApiKeysUnsupported": "This host doesn't take API keys yet. Update BordCoder there and try again.",
+  "agentApiKeysUnsupported": "This host doesn't take API keys yet. Update Birdcoder there and try again.",
   "agentsTitle": "Agents",
   "agentsReady": "{count, plural, one{1 ready} other{{count} ready}}",
   "agentsInUse": "In use",
@@ -168,8 +168,8 @@
   "agentCodexServerCrash": "The Codex server crashed (SIGSEGV / 139). Check the CLI version and launch environment on the host. Include the crash time when reporting it.",
   "agentRemoveComponent": "Uninstall component",
   "agentRemoveSdk": "Uninstall Claude SDK",
-  "agentRemoveSdkConfirm": "Remove only the Claude SDK and bundled runtime installed by BordCoder on this host. A separate CLI, sign-ins, channels and conversation history will stay. You can reinstall the SDK later.",
+  "agentRemoveSdkConfirm": "Remove only the Claude SDK and bundled runtime installed by Birdcoder on this host. A separate CLI, sign-ins, channels and conversation history will stay. You can reinstall the SDK later.",
   "agentComponentBusy": "The component is in use. Close its active sessions and wait for sign-in or installation to finish.",
   "agentRemoveAgy": "Uninstall Antigravity CLI",
-  "agentRemoveAgyConfirm": "Remove only the agy program downloaded to this host by BordCoder. Sign-in data and chat history stay on the host. Other devices will also need to wait until it is reinstalled."
+  "agentRemoveAgyConfirm": "Remove only the agy program downloaded to this host by Birdcoder. Sign-in data and chat history stay on the host. Other devices will also need to wait until it is reinstalled."
 }

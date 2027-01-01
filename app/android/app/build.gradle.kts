@@ -21,7 +21,7 @@ val hasWholeReleaseKey = listOf("storeFile", "keyAlias").all { !keyProps.getProp
     file(keyProps.getProperty("storeFile")).exists()
 
 // Side-by-side builds:
-// - `--side` (DSH_SIDE_BUILD=1): local dev/test build (.test, "BordCoder 测试").
+// - `--side` (DSH_SIDE_BUILD=1): local dev/test build (.test, "Birdcoder 测试").
 // - `--run`  (DSH_RUN_BUILD=1): public preview track (.run, "DSH Run", own icon tint & update feed).
 // Both install next to the released app with the same signing key.
 val sideBuild = providers.environmentVariable("DSH_SIDE_BUILD").orNull == "1"
@@ -63,7 +63,7 @@ abstract class VariantResources : DefaultTask() {
             drawableDir.resolve("ic_launcher_background.xml").writeText(
                 """
                 <?xml version="1.0" encoding="utf-8"?>
-                <!-- DSH Run adaptive launcher background: warm amber-coral gradient to distinguish from BordCoder's blue. -->
+                <!-- DSH Run adaptive launcher background: warm amber-coral gradient to distinguish from Birdcoder's blue. -->
                 <vector xmlns:android="http://schemas.android.com/apk/res/android"
                     xmlns:aapt="http://schemas.android.com/aapt"
                     android:width="108dp"
@@ -133,10 +133,10 @@ android {
         applicationId = "io.github.ccch1mneyyy.dsh_app"
         if (variantSuffix.isNotEmpty()) applicationIdSuffix = variantSuffix
         manifestPlaceholders["appLabel"] = when {
-            remoteChat -> "DSH Go Chat"
+            remoteChat -> "Birdcoder Chat"
             runBuild -> "DSH Run"
-            sideBuild -> "BordCoder 测试"
-            else -> "BordCoder"
+            sideBuild -> "Birdcoder 测试"
+            else -> "Birdcoder"
         }
         // java.nio.file (symlinks while unpacking the rootfs) needs API 26.
         minSdk = 26

@@ -5,7 +5,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-en-dark.webp">
-    <img src="docs/assets/hero-en-light.webp" alt="DSH Go: 주머니 속의 AI 에이전트" width="100%">
+    <img src="docs/assets/hero-en-light.webp" alt="Birdcoder: 주머니 속의 AI 에이전트" width="100%">
   </picture>
 </p>
 
@@ -26,7 +26,7 @@
 </p>
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/319451"><img src="https://trendshift.io/api/badge/trendshift/repositories/319451/daily" alt="DSH Go: Trendshift 전체 언어 일간 1위 (2026-10-30)" width="240" height="53"></a>
+  <a href="https://trendshift.io/repositories/319451"><img src="https://trendshift.io/api/badge/trendshift/repositories/319451/daily" alt="Birdcoder: Trendshift 전체 언어 일간 1위 (2026-10-30)" width="240" height="53"></a>
 </p>
 
 <a id="download"></a>
@@ -122,7 +122,7 @@
 - **iOS (15.0+):** Releases의 `*-ios-unsigned.ipa`를 직접 서명하거나 [app/ios/README.md](app/ios/README.md)에 따라 빌드합니다.
 - **HarmonyOS (7.0 / API 26+):** Releases의 `*-ohos-unsigned.hap`을 사이드로드합니다([첫 기기 가이드](docs/design/harmonyos/first-device.md) · [app/ohos/README.md](app/ohos/README.md)).
 - **Windows (x64):** `dsh-go-windows-x64-*.zip` 압축을 풀고 바로 실행합니다(Node 22·VC++ 런타임 내장, 휴대폰 QR 스캔으로 LAN 페어링).
-- **macOS (13 이상):** `dsh-go-macos-arm64-*.dmg`(Apple 실리콘) 또는 `dsh-go-macos-x64-*.dmg`(Intel)를 받아 DSH Go를 응용 프로그램으로 끌어다 놓습니다. Apple 공증을 받지 않은 빌드라 첫 실행이 차단되면 시스템 설정 › 개인정보 보호 및 보안에서 **그래도 열기**를 선택하세요. Node 22와 npm을 내장하고 앱 안에서 업데이트됩니다.
+- **macOS (13 이상):** `dsh-go-macos-arm64-*.dmg`(Apple 실리콘) 또는 `dsh-go-macos-x64-*.dmg`(Intel)를 받아 Birdcoder를 응용 프로그램으로 끌어다 놓습니다. Apple 공증을 받지 않은 빌드라 첫 실행이 차단되면 시스템 설정 › 개인정보 보호 및 보안에서 **그래도 열기**를 선택하세요. Node 22와 npm을 내장하고 앱 안에서 업데이트됩니다.
 - **Linux (x64):** 단일 실행 파일 `dsh-go-linux-x64-*.AppImage`를 받아 실행 권한을 준 뒤 바로 실행하거나(Node 22 및 트레이·시크릿 런타임 라이브러리 내장, `libfuse2` 불필요), `dsh-go-linux-x64-*.tar.gz` 압축을 풀고 `./dsh_go`를 실행합니다(런처·아이콘 등록은 `./install-linux.sh`).
 
 첫 실행에서 **이 휴대폰**, **원격 호스트**, **선술집만 사용** 중 고를 수 있으며 뒤의 둘은 로컬 런타임이 필요 없습니다.
@@ -179,8 +179,8 @@ AI 응답과 도구 호출은 틀리거나 신뢰할 수 없는 페이지·파�
 ## 라이선스 및 감사
 
 - **코드:** 핵심 코드는 [AGPL-3.0](LICENSE), `sdk/`와 `examples/`는 **MIT**입니다. 서드파티 고지는 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)에 있습니다.
-- **브랜드 및 에셋:** DSH Go 이름, 로고, 마스코트(디피·고래소녀)는 AGPL-3.0 범위에 포함되지 않으며, 수정 배포 시 자체 이름과 에셋을 써야 합니다([ASSETS.md](ASSETS.md)).
+- **브랜드 및 에셋:** Birdcoder 이름, 로고, 마스코트(디피·고래소녀)는 AGPL-3.0 범위에 포함되지 않으며, 수정 배포 시 자체 이름과 에셋을 써야 합니다([ASSETS.md](ASSETS.md)).
 - **파생 프로젝트:** 학습이나 개인 호스팅용 포크는 환영합니다. 파생 제품을 배포하기 전에 [Issues](https://github.com/ccch1mneyyy/dsh-go/issues)나 [커뮤니티](#community)를 통해 [ccch1mneyyy](https://github.com/ccch1mneyyy)에게 알려 주시고 원본 저장소를 표시해 주세요.
 - **감사:** [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness), [DSH-TUI](https://github.com/ccch1mneyyy/dsh-TUI), [ds-harness-remote](https://github.com/liguobao/ds-harness-remote).
 
-<p align="center"><sub>DSH Go는 비공식 커뮤니티 클라이언트이며 DeepSeek과 제휴하거나 승인받은 프로젝트가 아닙니다.</sub></p>
+<p align="center"><sub>Birdcoder는 비공식 커뮤니티 클라이언트이며 DeepSeek과 제휴하거나 승인받은 프로젝트가 아닙니다.</sub></p>

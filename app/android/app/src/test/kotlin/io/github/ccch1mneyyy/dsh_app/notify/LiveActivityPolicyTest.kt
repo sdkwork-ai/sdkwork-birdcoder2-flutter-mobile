@@ -268,7 +268,7 @@ class LiveActivityPolicyTest {
             "干活中" to "周末讨论",
             liveUpdateLines(run.copy(sinceMs = null), "干活中", VendorSettings.XIAOMI, 36),
         )
-        val hidden = run.copy(title = "DSH Go", text = run.publicText)
+        val hidden = run.copy(title = "Birdcoder", text = run.publicText)
         val safe = liveUpdateLines(hidden, hidden.text, VendorSettings.XIAOMI, 36)
         assertEquals("干活中", safe.first)
         assertFalse(safe.second.contains(run.title))

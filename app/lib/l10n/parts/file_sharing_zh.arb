@@ -18,8 +18,8 @@
   "fileSharingBannerOpen": "挂载说明",
   "fileSharingBannerExitAndStart": "关闭并恢复启动",
   "fileSharingBannerExitOnly": "仅关闭维护模式",
-  "fileSharingMountGuideTitle": "如何挂载 BordCoder 目录",
-  "fileSharingMountGuideBody": "当前系统未提供原生文件选择器入口（常见于部分国产定制系统），请使用支持 SAF 的外部文件管理器手动挂载：\n\n1. 打开 MT 管理器或 Material Files\n2. 在侧边栏选择「添加本地存储」/「存储访问框架」\n3. 在列表中选择「BordCoder」对应的工作区或根目录完成授权\n\n提示：电脑通过 USB（MTP）连接手机时不会显示此目录；关闭上方开关后会立即断开旧书签权限。",
+  "fileSharingMountGuideTitle": "如何挂载 Birdcoder 目录",
+  "fileSharingMountGuideBody": "当前系统未提供原生文件选择器入口（常见于部分国产定制系统），请使用支持 SAF 的外部文件管理器手动挂载：\n\n1. 打开 MT 管理器或 Material Files\n2. 在侧边栏选择「添加本地存储」/「存储访问框架」\n3. 在列表中选择「Birdcoder」对应的工作区或根目录完成授权\n\n提示：电脑通过 USB（MTP）连接手机时不会显示此目录；关闭上方开关后会立即断开旧书签权限。",
   "fileSharingMountGuideEnableFirst": "请先开启「开放工作区共享」或「Ubuntu 根目录（维护模式）」，再前往外部文件管理器挂载。",
   "fileSharingFailureAction": "根目录维护模式",
   "fileSharingEngineLocked": "根目录维护模式已开启（已锁定启动）",
@@ -32,7 +32,7 @@
   "fileSharingBackupBody": "ZIP 未加密，可能包含聊天记录、密钥和登录信息。请选择你信任的位置，不要把备份发给别人。\n\n会跳过符号链接和特殊文件。保存完成前请保持维护模式，避免编辑文件。",
   "fileSharingBackupSaved": "已备份 {files} 个文件，跳过 {skipped} 项。",
   "fileSharingBackupFailed": "未完成备份。请检查维护模式和可用空间，删除不完整的 ZIP 后重试。",
-  "fileSharingBackupDestination": "请选择 BordCoder 共享目录以外的位置。",
+  "fileSharingBackupDestination": "请选择 Birdcoder 共享目录以外的位置。",
   "fileSharingBackupUnavailable": "无法选择保存位置。请确认维护模式已开启，或用文件管理器手动复制。",
   "@fileSharingBackupSaved": {
     "placeholders": {

@@ -66,7 +66,7 @@ index 917d340..dfe929f 100644
        for (const [connection, { init, host: owner, env: started }] of discovery.connections ?? []) {
 -        if (owner !== host || !connection.alive || Object.keys(env).length !== Object.keys(started).length
 -          || Object.entries(env).some(([name, value]) => started[name] !== value)) continue
-+        // DSH Go recreates BackendHost on detect; its backend directory is stable.
++        // Birdcoder recreates BackendHost on detect; its backend directory is stable.
 +        if (owner !== host && (owner.dataDir === undefined || owner.dataDir !== host.dataDir)) continue
 +        if (!connection.alive || Object.keys(expected).length !== Object.keys(started).length
 +          || Object.entries(expected).some(([name, value]) => started[name] !== value)) continue

@@ -41,7 +41,7 @@ On Windows, copy an image file in File Explorer or a screenshot from a capture t
 
 For a local conversation on this PC, click a file link in a reply and open its file menu. Choose **Open** to view a document in its default app or **Open in file manager** to locate the original in File Explorer. Remote files and image snapshots from earlier turns have no local original to locate.
 
-On Android, choose BordCoder in “Open with” for a PDF, Word, Excel or PowerPoint file from another app. The app adds it to a new chat draft for you to review before sending.
+On Android, choose Birdcoder in “Open with” for a PDF, Word, Excel or PowerPoint file from another app. The app adds it to a new chat draft for you to review before sending.
 
 On Android and iOS, web links in native replies and web search sources open in a browser tab inside the app when available. Go back to return to the chat. If the tab cannot open, the app tries the external browser. Opening a link does not send the page to the model.
 
@@ -74,7 +74,7 @@ On iPhone and iPad, dictation uses the system recognizer by default. You can sel
 
 For Android offline dictation, first download the Chinese and English **Streaming recognizer** under **Live captions** in [Voice settings](dshgo://open/voice). Then turn on **Offline dictation in the message box**. The phone transcribes your audio locally, even when the host is disconnected. Review the draft and send it manually. If you remove the model or it becomes unavailable, the app prompts you to check the settings. It never switches to cloud dictation automatically. Calls still use your selected recognition service.
 
-On Android, **System** dictation follows the app language. If the app follows the system, dictation uses the language and region configured for BordCoder in Android. If the recognizer reports that a language is unavailable, check its language pack. If the recognition service stops responding, tap **Change**. You can dismiss the brief message above the composer with a tap or tap the microphone to retry immediately.
+On Android, **System** dictation follows the app language. If the app follows the system, dictation uses the language and region configured for Birdcoder in Android. If the recognizer reports that a language is unavailable, check its language pack. If the recognition service stops responding, tap **Change**. You can dismiss the brief message above the composer with a tap or tap the microphone to retry immediately.
 
 ## Read aloud and voice calls
 

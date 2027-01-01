@@ -188,7 +188,7 @@ void main() {
       tester.view.viewInsets = const FakeViewPadding(bottom: 300);
       await tester.pumpAndSettle();
 
-      const longDraft = '《BordCoder 的 SSH 手册》放进猫窝自己的知识库，归在 05-渠道与运维。总索引和现况总览都已指向新手册。手册写了连接命令、手机换网后怎么更新 IPv6，以及';
+      const longDraft = '《Birdcoder 的 SSH 手册》放进猫窝自己的知识库，归在 05-渠道与运维。总索引和现况总览都已指向新手册。手册写了连接命令、手机换网后怎么更新 IPv6，以及';
       final controller = tester.widget<TextField>(find.byType(TextField)).controller!;
       controller.text = longDraft;
       await tester.pumpAndSettle();
@@ -301,7 +301,7 @@ void main() {
       await tester.pumpAndSettle();
       tester.view.viewInsets = const FakeViewPadding(bottom: 300);
       await tester.pumpAndSettle();
-      controller.text = '《BordCoder 的 SSH 手册》放进猫窝自己的知识库，归在 05-渠道与运维。总索引和现况总览都已指向新手册。手册写了连接命令、手机换网后怎么更新 IPv6，以及';
+      controller.text = '《Birdcoder 的 SSH 手册》放进猫窝自己的知识库，归在 05-渠道与运维。总索引和现况总览都已指向新手册。手册写了连接命令、手机换网后怎么更新 IPv6，以及';
       await tester.pumpAndSettle();
 
       await tester.tap(find.byKey(const ValueKey('composer-model')));

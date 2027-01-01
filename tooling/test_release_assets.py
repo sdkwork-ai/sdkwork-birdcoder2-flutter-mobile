@@ -295,7 +295,7 @@ class DesktopTest(unittest.TestCase):
                 ("run", [arm]),
                 ("release", [arm, arm]),
                 ("release", [root / "dsh-go-macos-arm64-9.9.9.dmg"]),
-                ("release", [root / "DSH Go.dmg"]),
+                ("release", [root / "Birdcoder.dmg"]),
             ):
                 with self.assertRaises(ReleaseError):
                     macos_images(channel, paths)

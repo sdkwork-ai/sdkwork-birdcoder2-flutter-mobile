@@ -5,7 +5,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-en-dark.webp">
-    <img src="docs/assets/hero-en-light.webp" alt="DSH Go: Your AI agents, in your pocket" width="100%">
+    <img src="docs/assets/hero-en-light.webp" alt="Birdcoder: Your AI agents, in your pocket" width="100%">
   </picture>
 </p>
 
@@ -26,7 +26,7 @@
 </p>
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/319451"><img src="https://trendshift.io/api/badge/trendshift/repositories/319451/daily" alt="DSH Go: #1 on Trendshift's all-language daily ranking (2026-10-30)" width="240" height="53"></a>
+  <a href="https://trendshift.io/repositories/319451"><img src="https://trendshift.io/api/badge/trendshift/repositories/319451/daily" alt="Birdcoder: #1 on Trendshift's all-language daily ranking (2026-10-30)" width="240" height="53"></a>
 </p>
 
 <a id="download"></a>
@@ -123,7 +123,7 @@
 - **iOS (15.0+):** Download `*-ios-unsigned.ipa` from Releases and self-sign, or build from source via [app/ios/README.md](app/ios/README.md).
 - **HarmonyOS (7.0 / API 26+):** Download `*-ohos-unsigned.hap` from Releases and sideload ([first-device guide](docs/design/harmonyos/first-device.md) · [app/ohos/README.md](app/ohos/README.md)).
 - **Windows (x64):** Download `dsh-go-windows-x64-*.zip`, unzip, and run (includes Node 22 and the VC++ runtime; scan the QR code from your phone to pair over LAN).
-- **macOS (13+):** Download `dsh-go-macos-arm64-*.dmg` (Apple silicon) or `dsh-go-macos-x64-*.dmg` (Intel) and drag DSH Go into Applications. The build is not notarized by Apple: after the first launch is blocked, choose **Open Anyway** in System Settings › Privacy & Security. Bundles Node 22 and npm; updates itself in the app.
+- **macOS (13+):** Download `dsh-go-macos-arm64-*.dmg` (Apple silicon) or `dsh-go-macos-x64-*.dmg` (Intel) and drag Birdcoder into Applications. The build is not notarized by Apple: after the first launch is blocked, choose **Open Anyway** in System Settings › Privacy & Security. Bundles Node 22 and npm; updates itself in the app.
 - **Linux (x64):** Download `dsh-go-linux-x64-*.AppImage` (single-file runnable package; `chmod +x` or allow execution and launch directly — bundles Node 22 and tray/secret runtime libs, no `libfuse2` required) or unpack `dsh-go-linux-x64-*.tar.gz` and run `./dsh_go` (optional `./install-linux.sh` for app-menu launcher/icon).
 - **NixOS / Nix (x86_64 Linux)** — With flakes enabled, run `nix run .#dsh-go` from the repository root, or install the launcher and desktop entry with `nix profile add .#dsh-go`. The flake wraps the pinned [Linux 2.3.0 release](https://github.com/ccch1mneyyy/dsh-Go/releases/tag/v2.3.0). Local edits are not part of that binary.
 
@@ -158,7 +158,7 @@ bash tooling/build-apk.sh --debug -f x64 --remote-only --no-companion -- \
 
 `DSH_WIDE_LANDSCAPE` uses the usual width breakpoints even below 480 logical pixels in height. `DSH_X64_SKIA` uses Skia on x64 for devices with Vulkan rendering artifacts. The current Flutter engine warns that opting out of Impeller is deprecated. Retest on the target device after a Flutter upgrade. For an APK with a local engine, first run `bash runtime/build-runtime.sh x86_64` and omit `--remote-only`.
 
-For remote chat, run `bash tooling/build-apk.sh --debug --remote-chat --no-companion` to build **DSH Go Chat**. It installs separately and leaves out the local engine, device control, overlays, notification access and in-app APK installation. Remote connections, chat notifications, the camera and voice input remain available. See [build notes](docs/release.md) for updates and permissions.
+For remote chat, run `bash tooling/build-apk.sh --debug --remote-chat --no-companion` to build **Birdcoder Chat**. It installs separately and leaves out the local engine, device control, overlays, notification access and in-app APK installation. Remote connections, chat notifications, the camera and voice input remain available. See [build notes](docs/release.md) for updates and permissions.
 
 - **iOS** (macOS + Xcode): run `tooling/ios/prepare-engine.sh`, then build under `app/` ([app/ios/README.md](app/ios/README.md)).
 - **HarmonyOS**: see [app/ohos/README.md](app/ohos/README.md) and the [first-device guide](docs/design/harmonyos/first-device.md).
@@ -172,7 +172,7 @@ For remote chat, run `bash tooling/build-apk.sh --debug --remote-chat --no-compa
 <summary><b>FAQ</b></summary>
 <br>
 
-- **Is this official? Does it cost money?** No. DSH Go is a free, open-source community client built on [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness). Model requests go straight to whatever provider you configure and follow that provider's pricing.
+- **Is this official? Does it cost money?** No. Birdcoder is a free, open-source community client built on [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness). Model requests go straight to whatever provider you configure and follow that provider's pricing.
 - **Do I have to install the local engine?** No. You can connect to a computer over SSH, DSH Remote, or the Windows / macOS / Linux Desktop LAN gateway — even if DSH is not installed on that machine.
 - **Can I hide modules I do not use?** Yes. Go to **Settings › Interface › Simple mode** to hide Companion Room, Tavern, Pets, Whale Island, or Community without deleting any data.
 - **What about privacy and stats?** Model traffic only goes to your configured provider. Anonymous aggregate stats can be turned off anytime under **Settings › Privacy and sharing** (always off on HarmonyOS) and never include prompts, chats, keys, or files. More in [Troubleshooting & FAQ](docs/guide/en/11-faq.md).
@@ -199,8 +199,8 @@ External pull requests are currently closed; bug reports and suggestions are wel
 ## License and credits
 
 - **Code:** Core is licensed under [AGPL-3.0](LICENSE); `sdk/` and `examples/` are **MIT**. Third-party notices live in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-- **Brand and assets:** The DSH Go name, logo, and mascots (Deepy and Whale girl) are not covered by AGPL-3.0; please use your own name and assets when shipping modified builds ([ASSETS.md](ASSETS.md)).
+- **Brand and assets:** The Birdcoder name, logo, and mascots (Deepy and Whale girl) are not covered by AGPL-3.0; please use your own name and assets when shipping modified builds ([ASSETS.md](ASSETS.md)).
 - **Derivatives:** Forking to learn or self-host is welcome. Before publishing a derivative product, please message [ccch1mneyyy](https://github.com/ccch1mneyyy) via [Issues](https://github.com/ccch1mneyyy/dsh-go/issues) or the [community](#community) and link back to this repo.
 - **Credits:** [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness), [DSH-TUI](https://github.com/ccch1mneyyy/dsh-TUI), and [ds-harness-remote](https://github.com/liguobao/ds-harness-remote).
 
-<p align="center"><sub>DSH Go is an unofficial community client and is not affiliated with or endorsed by DeepSeek.</sub></p>
+<p align="center"><sub>Birdcoder is an unofficial community client and is not affiliated with or endorsed by DeepSeek.</sub></p>

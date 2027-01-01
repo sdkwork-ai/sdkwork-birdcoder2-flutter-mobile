@@ -53,7 +53,7 @@ void main() {
     expect(find.text('偏好设置'), findsOneWidget);
     expect(find.text('存储空间'), findsOneWidget);
     expect(find.text('智能设备'), findsOneWidget);
-    expect(find.text('关于 BordCoder'), findsOneWidget);
+    expect(find.text('关于 Birdcoder'), findsOneWidget);
     expect(find.text('当前版本'), findsOneWidget);
     expect(find.text('全部设置'), findsOneWidget);
   });

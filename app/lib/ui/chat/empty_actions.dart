@@ -720,7 +720,7 @@ int Function(int count) tipStart = (count) => math.Random().nextInt(count);
 const tipDwell = Duration(seconds: 7);
 
 /// One quiet line under the suggestions: a small bulb and one tip about using
-/// BordCoder. On mobile the tips turn every [tipDwell] and a tap restarts the
+/// Birdcoder. On mobile the tips turn every [tipDwell] and a tap restarts the
 /// wait. On desktop and with reduced motion they stay put until tapped, so
 /// an idle window can rest. Screen readers get the current tip. Every
 /// tip is shown whole: the line is as tall as the longest tip at this width

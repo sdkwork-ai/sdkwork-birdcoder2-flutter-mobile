@@ -218,7 +218,7 @@ void main() {
       await pumpFrames(tester);
       expect(find.text('未读取'), acp ? findsNWidgets(2) : findsNothing);
       expect(find.text('没有'), acp ? findsNothing : findsNWidgets(2));
-      expect(find.textContaining('仅列出 DSH Go'), acp ? findsOneWidget : findsNothing);
+      expect(find.textContaining('仅列出 Birdcoder'), acp ? findsOneWidget : findsNothing);
       await tester.tap(find.text('MCP 服务器'));
       await pumpFrames(tester);
       expect(find.text('peers'), findsOneWidget);
@@ -229,7 +229,7 @@ void main() {
       await tester.tap(find.text('指令文件'));
       await pumpFrames(tester);
       expect(find.text('没有指令文件'), acp ? findsNothing : findsOneWidget);
-      expect(find.textContaining('仅列出 DSH Go'), acp ? findsOneWidget : findsNothing);
+      expect(find.textContaining('仅列出 Birdcoder'), acp ? findsOneWidget : findsNothing);
     });
   }
 

@@ -159,7 +159,7 @@ void main() {
       settingsProvider.overrideWith(() => FakeSettings(const AppSettings(loaded: true))),
     ],
     before: (tester) async {
-      final about = find.text('关于 DSH Go');
+      final about = find.text('关于 Birdcoder');
       await tester.scrollUntilVisible(about, 300, scrollable: find.byType(Scrollable).first);
       await tester.pumpAndSettle();
       expect(about.hitTestable(), findsOneWidget);

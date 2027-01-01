@@ -1,4 +1,4 @@
-// Remote RPC endpoints a paired client may call through the DSH Go Host
+// Remote RPC endpoints a paired client may call through the Birdcoder Host
 // tunnel. Mirrors the Dart client allowlist plus the canonical plugin
 // allowlist so a remote peer can never reach local-only host APIs.
 // Keep synchronized with packages/dsh_remote/lib/src/carrier/remote_endpoints.dart

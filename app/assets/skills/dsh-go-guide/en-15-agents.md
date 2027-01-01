@@ -87,11 +87,11 @@ In the custom agents list, open the menu beside the agent and select “Choose a
 
 ## Uninstalling Antigravity CLI
 
-Open Antigravity in the host’s agent list, close its active chats and wait for any installation or sign-in to finish. Select “Uninstall Antigravity CLI” and confirm. This removes only the agy executable matching BordCoder’s download record. Other devices also lose access until it is reinstalled. Sign-in data and chat history stay on the host. Older installations without a record and replaced executables have no uninstall option.
+Open Antigravity in the host’s agent list, close its active chats and wait for any installation or sign-in to finish. Select “Uninstall Antigravity CLI” and confirm. This removes only the agy executable matching Birdcoder’s download record. Other devices also lose access until it is reinstalled. Sign-in data and chat history stay on the host. Older installations without a record and replaced executables have no uninstall option.
 
 ## Uninstalling or reinstalling the Claude SDK
 
-Open Claude Code in the selected host’s agent list. For an SDK installed by BordCoder, choose Uninstall Claude SDK at the bottom of the page. Close its active sessions and let any install or sign-in finish first. The host keeps an independently installed CLI, sign-ins, channels and saved conversations.
+Open Claude Code in the selected host’s agent list. For an SDK installed by Birdcoder, choose Uninstall Claude SDK at the bottom of the page. Close its active sessions and let any install or sign-in finish first. The host keeps an independently installed CLI, sign-ins, channels and saved conversations.
 
 If the bundled runtime is missing, you can reinstall the component on the same page after uninstalling. All devices using this host share the component and need it installed to start sessions with it.
 

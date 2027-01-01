@@ -14,7 +14,7 @@ The package is the base. Build and publish steps are in [From zero to market](fr
 
 ## 2. Enter third-party community catalogs (DSH Market Pro & dshfind)
 
-The app's plugin market has two independent views that never block each other: **DSH Go Market** (the curated pinned-version official index) and **Community** (third-party discovery indexes). By default, **Community** reads **DSH Market Pro** and keeps **dshfind** available for one-tap switching. Both are independently maintained third-party format-1 indexes — **not affiliated with DeepSeek or DSH Go, and listing does not imply a security audit**.
+The app's plugin market has two independent views that never block each other: **Birdcoder Market** (the curated pinned-version official index) and **Community** (third-party discovery indexes). By default, **Community** reads **DSH Market Pro** and keeps **dshfind** available for one-tap switching. Both are independently maintained third-party format-1 indexes — **not affiliated with DeepSeek or Birdcoder, and listing does not imply a security audit**.
 
 - **DSH Market Pro (default community source)**:
   - Format-1 index: `https://dsh-market-pro.com/index.json` (the app adds Fastly/jsDelivr mirror fallbacks and local ETag file caching).
@@ -27,7 +27,7 @@ The app's plugin market has two independent views that never block each other: *
 
 ## 3. List in the official market (dsh-go-market)
 
-The **DSH Go Market** view displays every package listed in the official index, with scope filters (**All** / **Official** / **Made for DSH Go**) plus category and tag filtering. For packages with the same name in **Community**, the official index's reviewed, pinned version takes precedence. Details display tags, native adaptation capabilities (`dshGo.features`), risk flags, the minimum app version, screenshots, and bilingual descriptions.
+The **Birdcoder Market** view displays every package listed in the official index, with scope filters (**All** / **Official** / **Made for Birdcoder**) plus category and tag filtering. For packages with the same name in **Community**, the official index's reviewed, pinned version takes precedence. Details display tags, native adaptation capabilities (`dshGo.features`), risk flags, the minimum app version, screenshots, and bilingual descriptions.
 
 For a host-only plugin or one with a `dsh.client.platform: web` panel, describe in the bilingual `summary` which features run on the host and which require DSH Web. Leave `tier` to the index builder. If you depend on internal DSH APIs, declare the tested version range in `package.json` under `engines.dsh`. Check for the required APIs when the plugin starts and report any missing ones. A matching version alone cannot guarantee that internal APIs are available.
 
@@ -79,8 +79,8 @@ A web page, an npm release, a market index entry and an installable app are four
 |---|---|
 | Published on npm | `npm view … --json` |
 | In a community catalog index | query DSH Market Pro's format-1 index `https://dsh-market-pro.com/index.json` (default) or dshfind's `https://api.dshfind.com/market/dsh-index.json` by exact name (see the from-zero example); it feeds the **Community** view |
-| In the official market index | query the official market's format-1 index `https://dl.chimneys.ai/market/index.json` (or Worker fallback `https://go.chimneys.ai/market/index.json`) by exact name; it feeds the **DSH Go Market** view and pinned overrides |
-| Visible in the app | search the app, check the active view (**DSH Go Market** vs. **Community**), community source, category/tag filters, and version; pull to refresh if newly merged |
+| In the official market index | query the official market's format-1 index `https://dl.chimneys.ai/market/index.json` (or Worker fallback `https://go.chimneys.ai/market/index.json`) by exact name; it feeds the **Birdcoder Market** view and pinned overrides |
+| Visible in the app | search the app, check the active view (**Birdcoder Market** vs. **Community**), community source, category/tag filters, and version; pull to refresh if newly merged |
 | Installs and runs | install on the target host and make one real tool call |
 
 ## Troubleshooting

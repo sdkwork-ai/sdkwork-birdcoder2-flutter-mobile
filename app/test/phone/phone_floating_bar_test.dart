@@ -2,7 +2,7 @@
 // (30–100 %, 70 % by default, sent to the native side on every step so a showing
 // pill follows), 闲置时自动收起 (off by default), 屏幕边缘光效 (on by default),
 // 用系统灵动岛显示 (on by default, usable only where the phone has an island)
-// and 完成后返回 BordCoder, shown once phone control is on.
+// and 完成后返回 Birdcoder, shown once phone control is on.
 
 import 'dart:ui' show Tristate;
 
@@ -28,7 +28,7 @@ const _auto = '闲置时自动收起';
 const _glow = '屏幕边缘光效';
 const _duringAction = '仅在执行手机操作时亮起';
 const _island = '用系统灵动岛显示';
-const _return = '完成后返回 BordCoder';
+const _return = '完成后返回 Birdcoder';
 
 Finder _row(String title) => find.ancestor(of: find.text(title), matching: find.byType(ListPageRow)).first;
 
@@ -243,7 +243,7 @@ void main() {
       expect(PhoneOverlayPrefs.fromMap(h.native!.overlay), _container(tester).read(phoneOverlayPrefsProvider));
     });
 
-    testWidgets('完成后返回 BordCoder: toggled and kept in the app', (tester) async {
+    testWidgets('完成后返回 Birdcoder: toggled and kept in the app', (tester) async {
       await pumpPhone(tester, const PhoneControlScreen(), native: FakePhoneNative(status: phoneStatus()));
       await openPhoneFold(tester, 'phone-more-options');
       await _reveal(tester);

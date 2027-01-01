@@ -1,6 +1,6 @@
 {
   "marketDisclaimerTitle": "Plugin marketplace risks and disclaimer",
-  "marketDisclaimerBody": "Third-party plugins are submitted and maintained by their developers. Being listed or passing automated checks is not an official BordCoder endorsement or a guarantee of security, privacy, or compatibility. External links, promotions, and paid services within plugins are not official BordCoder services.\n\nPlugins may connect to the internet, load remote content, or read, change, and transmit data within the permissions they run with. Before installing or updating, check the developer, source, permissions, and privacy information. Do not share passwords, API keys, or other sensitive information with untrusted plugins, or sign in or pay through unfamiliar links.\n\nThird-party developers are responsible for their plugins and services as required by law. This disclaimer does not limit your legal rights or exclude any liability BordCoder has under applicable law. If something looks wrong, disable the plugin and report its name, version, and what happened through the project’s feedback channels. Do not include keys or unredacted logs.",
+  "marketDisclaimerBody": "Third-party plugins are submitted and maintained by their developers. Being listed or passing automated checks is not an official Birdcoder endorsement or a guarantee of security, privacy, or compatibility. External links, promotions, and paid services within plugins are not official Birdcoder services.\n\nPlugins may connect to the internet, load remote content, or read, change, and transmit data within the permissions they run with. Before installing or updating, check the developer, source, permissions, and privacy information. Do not share passwords, API keys, or other sensitive information with untrusted plugins, or sign in or pay through unfamiliar links.\n\nThird-party developers are responsible for their plugins and services as required by law. This disclaimer does not limit your legal rights or exclude any liability Birdcoder has under applicable law. If something looks wrong, disable the plugin and report its name, version, and what happened through the project’s feedback channels. Do not include keys or unredacted logs.",
   "marketDisclaimerLeave": "Not now",
   "marketDisclaimerAccept": "I’ve read this. Continue",
   "marketBookmarks": "Saved plugins",
@@ -8,13 +8,13 @@
   "marketBookmarkNew": "New folder",
   "marketBookmarkRemove": "Remove from saved",
   "marketSectionOfficial": "Official",
-  "marketSectionAdapted": "Made for BordCoder",
+  "marketSectionAdapted": "Made for Birdcoder",
   "marketSectionAll": "All",
   "marketSectionLoading": "Loading…",
   "marketSectionFailed": "The official catalogue didn't load",
   "marketSectionEmpty": "None yet",
   "marketTierOfficial": "Official",
-  "marketTierAdapted": "Made for BordCoder",
+  "marketTierAdapted": "Made for Birdcoder",
   "marketRiskMedium": "Medium risk",
   "marketRiskHigh": "High risk",
   "marketFlagInstallScripts": "Runs install scripts",
@@ -61,8 +61,8 @@
   },
   "marketRiskConfirmAction": "Install anyway",
   "marketPinnedVersion": "Pinned version",
-  "marketRequiresApp": "Requires BordCoder",
-  "marketNeedsApp": "Needs BordCoder {version} or later",
+  "marketRequiresApp": "Requires Birdcoder",
+  "marketNeedsApp": "Needs Birdcoder {version} or later",
   "@marketNeedsApp": {
     "placeholders": {
       "version": {
@@ -112,7 +112,7 @@
       }
     }
   },
-  "marketViewOfficial": "BordCoder Market",
+  "marketViewOfficial": "Birdcoder Market",
   "marketViewCommunity": "Community",
   "marketAllCategories": "All categories",
   "marketResetFilters": "Reset filters",
@@ -120,11 +120,11 @@
   "marketSourcePro": "DSH Market Pro",
   "marketSourceDshfind": "dshfind",
   "marketSwitchSource": "Switch source",
-  "marketSourceNotePro": "Third-party community directory maintained by Bruce Van (MIT). Not an official BordCoder service; listing is not a security review.",
-  "marketSourceNoteDshfind": "Third-party community directory from dshfind. Not an official BordCoder service; listing is not a security review.",
+  "marketSourceNotePro": "Third-party community directory maintained by Bruce Van (MIT). Not an official Birdcoder service; listing is not a security review.",
+  "marketSourceNoteDshfind": "Third-party community directory from dshfind. Not an official Birdcoder service; listing is not a security review.",
   "marketOfficialEmpty": "No plugins in the official market yet",
   "marketTagsTitle": "Tags",
-  "marketFeaturesTitle": "BordCoder features",
+  "marketFeaturesTitle": "Birdcoder features",
   "marketFeatureNativeSlots": "Native slots",
   "marketFeatureNativeCards": "Native cards",
   "marketFeatureMedia": "Media generation",
@@ -153,5 +153,5 @@
   "marketReactionPolished": "Polished",
   "marketReactionFun": "Fun",
   "marketSearchCommunity": "Search Community",
-  "marketSearchOfficial": "Search BordCoder Market"
+  "marketSearchOfficial": "Search Birdcoder Market"
 }

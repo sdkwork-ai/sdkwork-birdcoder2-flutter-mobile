@@ -332,7 +332,7 @@ export default class NotifyPlugin implements FlutterPlugin, AbilityAware, NewWan
       entry.request.actionButtons = [entry.openButton];
       entry.request.content = {
         notificationContentType: notificationManager.ContentType.NOTIFICATION_CONTENT_BASIC_TEXT,
-        normal: { title: 'BordCoder', text: '未能完成审批，请打开应用处理。' }
+        normal: { title: 'Birdcoder', text: '未能完成审批，请打开应用处理。' }
       };
       await notificationManager.publish(entry.request);
     } else {
@@ -430,7 +430,7 @@ export default class NotifyPlugin implements FlutterPlugin, AbilityAware, NewWan
       id: 0, label: LIVE_LABEL, notificationSlotType: SLOT,
       tapDismissed: false, isAlertOnce: true, wantAgent: agent,
       content: { notificationContentType: notificationManager.ContentType.NOTIFICATION_CONTENT_BASIC_TEXT,
-        normal: { title: 'BordCoder', text: text } }
+        normal: { title: 'Birdcoder', text: text } }
     };
     const icon = await this.liveIcon(call.argument('petPng'));
     try {
@@ -456,7 +456,7 @@ export default class NotifyPlugin implements FlutterPlugin, AbilityAware, NewWan
     if (!group || !key || !route.sessionId || route.sessionId.length > 200) throw new NotifyError('bad_args', '通知缺少有效的会话标识。');
     const label = await this.label(group, key);
     this.approvals.delete(label);
-    const title = (call.argument('title') ?? 'BordCoder') as string;
+    const title = (call.argument('title') ?? 'Birdcoder') as string;
     const text = (call.argument('text') ?? '') as string;
     const publicText = (call.argument('publicText') ?? '有新的会话提醒') as string;
     const fullText = (call.argument('fullText') ?? '') as string;
@@ -464,7 +464,7 @@ export default class NotifyPlugin implements FlutterPlugin, AbilityAware, NewWan
       throw new NotifyError('bad_args', '通知标题和正文必须是文字。');
     }
     // Public SDK content fields cannot be empty. Keep real nonempty content verbatim.
-    const shownTitle = title || 'BordCoder';
+    const shownTitle = title || 'Birdcoder';
     const shownText = text || publicText || '有新的会话提醒';
     let content: notificationManager.NotificationContent = {
       notificationContentType: notificationManager.ContentType.NOTIFICATION_CONTENT_BASIC_TEXT,
@@ -576,7 +576,7 @@ export default class NotifyPlugin implements FlutterPlugin, AbilityAware, NewWan
           throw new NotifyError('bad_args', '计时提醒缺少有效的时间或文字。');
         }
         // Public SDK content fields cannot be empty.
-        await TimerReminders.schedule(id, at as number, title || 'DSH Go', text || title || 'DSH Go',
+        await TimerReminders.schedule(id, at as number, title || 'Birdcoder', text || title || 'Birdcoder',
           this.bundleName, this.abilityName);
         return null;
       }

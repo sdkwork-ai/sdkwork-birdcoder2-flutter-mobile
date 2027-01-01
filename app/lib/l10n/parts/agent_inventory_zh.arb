@@ -1,5 +1,5 @@
 {
-  "agentInventoryAcpNote": "仅列出 BordCoder 提供的 MCP 服务，连接状态未知。尚未读取命令行工具自身的 MCP、技能、子代理和指令配置。",
+  "agentInventoryAcpNote": "仅列出 Birdcoder 提供的 MCP 服务，连接状态未知。尚未读取命令行工具自身的 MCP、技能、子代理和指令配置。",
   "agentInventoryUnread": "未读取",
   "agentMcpSupplied": "已提供",
   "agentInventoryGroup": "扩展与指令",
@@ -9,7 +9,7 @@
   "agentInventoryAll": "MCP 服务器、技能和指令文件",
   "agentInventoryLater": "开一次对话后可看",
   "agentInventoryUpdateHost": "需要更新主机",
-  "agentInventoryUpdateHostHint": "更新主机上的 BordCoder 后就能看到",
+  "agentInventoryUpdateHostHint": "更新主机上的 Birdcoder 后就能看到",
   "agentInventoryFailed": "没读到",
   "agentInventoryCount": "{count, plural, other{{count} 个}}",
   "@agentInventoryCount": {

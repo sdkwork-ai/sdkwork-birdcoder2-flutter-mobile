@@ -1,7 +1,7 @@
 {
   "agentBackendGroup": "Движок агента",
   "agentBackendDsh": "DSH",
-  "agentBackendDshSubtitle": "Встроен в BordCoder",
+  "agentBackendDshSubtitle": "Встроен в Birdcoder",
   "agentBackendDetecting": "Поиск агентов на этом хосте…",
   "agentBackendReady": "Готов",
   "agentBackendNeedsLogin": "Нужен вход",
@@ -135,8 +135,8 @@
   "agentScanSourceEnv": "Переменная среды",
   "agentScanSourceNative": "Официальная установка",
   "agentScanOffPathTag": "Вне PATH",
-  "agentScanOffPathHint": "CLI найден в стандартной папке инструментов вне PATH терминала. BordCoder всё равно может запускать его напрямую.",
-  "agentScanNeedsComponentHint": "{name} CLI найден; установите компонент запуска, чтобы работать с ним в BordCoder.",
+  "agentScanOffPathHint": "CLI найден в стандартной папке инструментов вне PATH терминала. Birdcoder всё равно может запускать его напрямую.",
+  "agentScanNeedsComponentHint": "{name} CLI найден; установите компонент запуска, чтобы работать с ним в Birdcoder.",
   "agentScanInstallComponent": "Установить компонент",
   "agentScanBrokenFallback": "Файл найден, но проверка завершилась ошибкой. Повторите сканирование или укажите путь ниже.",
   "agentScanCustomPath": "Свой путь к CLI",
@@ -166,5 +166,5 @@
   "agentStartupUnavailable": "Сейчас не обнаружен",
   "agentOpenCwdMissing": "Рабочий каталог на хосте отсутствует или недоступен. Восстановите доступ и повторите попытку.",
   "agentRemoveNpm": "Удалить компоненты npm для {name}",
-  "agentRemoveNpmConfirm": "Будут удалены только глобальные пакеты npm, установленные BordCoder на этом хосте. Другие приложения и устройства также потеряют доступ к этим командам. Установленные отдельно компоненты, данные входа и история чатов сохранятся."
+  "agentRemoveNpmConfirm": "Будут удалены только глобальные пакеты npm, установленные Birdcoder на этом хосте. Другие приложения и устройства также потеряют доступ к этим командам. Установленные отдельно компоненты, данные входа и история чатов сохранятся."
 }

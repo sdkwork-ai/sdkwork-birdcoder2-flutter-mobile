@@ -4,7 +4,7 @@
   "default": "birdcoder",
   "oems": {
     "birdcoder": {
-      "label": "BordCoder",
+      "label": "Birdcoder",
       "binding": "birdcoder/oem.json"
     }
   }

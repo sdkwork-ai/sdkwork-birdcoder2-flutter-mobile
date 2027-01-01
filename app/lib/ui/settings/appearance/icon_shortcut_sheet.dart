@@ -8,7 +8,7 @@
 // │              │  ▒▒▒▒  │                   │  drag / pinch inside it
 // │              ╰────────╯                   │
 // │           拖动或双指缩放 · 换一张           │
-// │  名称  [ BordCoder                       ]   │
+// │  名称  [ Birdcoder                       ]   │
 // │  系统不允许…部分桌面会在它的角上加一个小标  │
 // │  [            添加到桌面               ]  │
 // ╰──────────────────────────────────────────╯
@@ -463,10 +463,18 @@ Future<Uint8List> shortcutBitmap(ui.Image picture, Rect crop, Color fill) async 
   return _shortcutPng(recorder.endRecording());
 }
 
-Future<Uint8List> _launcherBitmap(AppIcon icon) {
+Future<Uint8List> _launcherBitmap(AppIcon icon) async {
+  final art = AppIconArt.of(icon);
+  final data = await rootBundle.load(art.asset);
+  final codec = await ui.instantiateImageCodec(data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes));
+  final image = (await codec.getNextFrame()).image;
   final recorder = ui.PictureRecorder();
   final canvas = Canvas(recorder)..scale(IconShortcutSheet.output / 108);
-  AppIconArt.of(icon).paint(canvas);
+  try {
+    art.paint(canvas, image);
+  } finally {
+    image.dispose();
+  }
   return _shortcutPng(recorder.endRecording());
 }
 

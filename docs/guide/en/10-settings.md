@@ -19,7 +19,7 @@ The top card shows your DeepSeek account or API key and balance; tap it to open 
 
 After signing in, tap the pencil on the account card to change your **Local profile picture and nickname**. Tap **Save** to see them in Settings and on the account page. Changes stay on this device, separately for each account. To undo them, clear the nickname, reset the picture and save.
 
-Below the top card, **Whale Island · 3D Diorama** opens the offline 360° 3D cabin; see About BordCoder below. Desktop builds without an embedded browser show a still preview. You can still view the number, claim the island and share its poster.
+Below the top card, **Whale Island · 3D Diorama** opens the offline 360° 3D cabin; see About Birdcoder below. Desktop builds without an embedded browser show a still preview. You can still view the number, claim the island and share its poster.
 
 ## AI
 
@@ -52,8 +52,8 @@ Below the top card, **Whale Island · 3D Diorama** opens the offline 360° 3D ca
   - **Chat details on the right** remembers whether you last left the panel open on a wide screen. Choose **Expand** or **Collapse** to set the initial state for each chat. You can still toggle the panel at any time.
   - On Android, if a local or SSH page freezes or ignores taps, try **Web display compatibility** on the **Interface** page in Settings. Save drafts first because changing the setting reloads the page. If you see an old browser engine notice, update Android System WebView or switch to the native interface.
   - **Start a new chat on launch** is off by default. Turn it on to start a fresh native DSH chat on the selected host when the app launches. Your history and drafts stay available. A notification still opens its own chat.
-  - On mobile, turn on **Choose a chat when sharing to BordCoder** under **Chat**. In native DSH chats, you can add shared text, files and ordinary files opened with BordCoder to **New chat**, **Current chat** or another chat on this host. The content stays in the draft until you send it. With this option off (the default), it goes to a new chat draft. With at least five chats, search by title or chat ID. With the picker enabled, Android apps can supply a chat ID using the `io.github.ccch1mneyyy.dsh_app.extra.SESSION_ID` string extra in `ACTION_SEND`. The picker shows only an exact match on this host. Tap the chat to add the content to its draft or clear the search to choose another chat.
-  - On Android, you can also select text in another app and tap **BordCoder** in its selection menu. The original app keeps its text. In native chats with **Choose a chat when sharing to BordCoder** on, the picker defaults to **Text only**. Tap **Translate** or **Search** to add a request before the selected text, then choose a chat. Translation defaults to the interface language. If a long selection becomes a text attachment, you can still edit the request in the message field. Review and edit the draft before sending it.
+  - On mobile, turn on **Choose a chat when sharing to Birdcoder** under **Chat**. In native DSH chats, you can add shared text, files and ordinary files opened with Birdcoder to **New chat**, **Current chat** or another chat on this host. The content stays in the draft until you send it. With this option off (the default), it goes to a new chat draft. With at least five chats, search by title or chat ID. With the picker enabled, Android apps can supply a chat ID using the `io.github.ccch1mneyyy.dsh_app.extra.SESSION_ID` string extra in `ACTION_SEND`. The picker shows only an exact match on this host. Tap the chat to add the content to its draft or clear the search to choose another chat.
+  - On Android, you can also select text in another app and tap **Birdcoder** in its selection menu. The original app keeps its text. In native chats with **Choose a chat when sharing to Birdcoder** on, the picker defaults to **Text only**. Tap **Translate** or **Search** to add a request before the selected text, then choose a chat. Translation defaults to the interface language. If a long selection becomes a text attachment, you can still edit the request in the message field. Review and edit the draft before sending it.
   - Chat and shortcuts: toggle new-chat **Chat suggestions**, **Send with hardware Enter**, **Table tint**, and configure **Swipe-left shortcuts** (see [Chat](01-chat.md)).
   - On mobile, turn on **Smaller group icons** to shrink the icons for pinned chats, folders and projects in the chat list. Text size and tap targets stay the same.
   - **Button next to Send** lets you pin **Context usage**, a `ui.json` shortcut, or a plugin button for the current host. The button stays hidden until you choose one and whenever its action is unavailable.
@@ -108,7 +108,7 @@ Put away what you won't use: **Companion room**, **Tavern**, **Pet**, **Whale Is
 - **Community** ([Open](dshgo://open/community)): user groups and the forum.
 - **Diagnostics** ([Open](dshgo://open/diagnostics)): inspect the environment, export a diagnostics bundle, **Let the AI read diagnostics**, or turn on **Automatic failure analysis** (off by default); see [Troubleshooting](11-faq.md).
   - On Android, **App storage** shows app size, app data and the cache included in that data. Tap **Refresh** for a new reading or **Open app info** to manage the cache in system settings.
-- **About BordCoder** ([Open](dshgo://open/about)):
+- **About Birdcoder** ([Open](dshgo://open/about)):
   - **Whale Island · 3D Diorama** and Stargazer nameplate: the top card opens the offline 360° 3D diorama, where you can verify a GitHub star to claim a unique global serial number and export a six-palette **Whale Island card**; see [Companion room, Porch and Whale Island](19-companion.md).
   - **Version**: current version and build number in parentheses, e.g. `1.8.1 (10251234)`. Shows **Update available** on the Settings hub when a release is ready.
   - **Check for updates**:
@@ -119,7 +119,7 @@ Put away what you won't use: **Companion room**, **Tavern**, **Pet**, **Whale Is
     - iOS: no in-app APK self-update; install new releases through your iOS distribution channel.
   - **Update download source** on Android lets you choose automatic routing, official sources only, a preset or a custom GitHub proxy. Enter an HTTPS prefix such as `https://proxy.example/github/` and tap **Done** to save it. APKs, patches and checksum files try your chosen proxy first, then official sources. Official release information takes precedence. A download already in progress keeps its original settings.
   - **Check automatically**: on by default, checking on launch or resume at most once per 24 hours after a successful check; skipped versions aren't offered again and nothing installs automatically.
-  - **Star BordCoder on GitHub** opens the repository. **Open-source licenses** lists third-party components. **Project license and assets** opens the licensing notes in the repository. **Project contributors** opens the contribution history on GitHub.
+  - **Star Birdcoder on GitHub** opens the repository. **Open-source licenses** lists third-party components. **Project license and assets** opens the licensing notes in the repository. **Project contributors** opens the contribution history on GitHub.
 
 ## Permissions
 

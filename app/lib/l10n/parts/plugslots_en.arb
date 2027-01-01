@@ -106,7 +106,7 @@
       }
     }
   },
-  "plugslotsIssueNeedsApp": "Needs BordCoder {version} or later",
+  "plugslotsIssueNeedsApp": "Needs Birdcoder {version} or later",
   "@plugslotsIssueNeedsApp": {
     "placeholders": {
       "version": {

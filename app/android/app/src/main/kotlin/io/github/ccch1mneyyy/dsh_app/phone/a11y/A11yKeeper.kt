@@ -11,7 +11,7 @@ import android.util.Log
 import io.github.ccch1mneyyy.dsh_app.phone.PhoneControl
 
 /**
- * 自动恢复无障碍. With phone control switched on in BordCoder and WRITE_SECURE_SETTINGS granted
+ * 自动恢复无障碍. With phone control switched on in Birdcoder and WRITE_SECURE_SETTINGS granted
  * (`pm grant` from a computer or a root shell, or the one tap through the privileged channel), it
  * adds [PhoneA11yService] only if missing. Never remove an existing entry to force a rebind:
  * an interrupted write-back would leave the service disabled. Android owns the global switch.
@@ -94,7 +94,7 @@ class KeeperPlan(private val pkg: String, private val cls: String) {
     private var nextAt = 0L
 
     /**
-     * What to do at [now]: [on] — phone control is switched on in BordCoder; [granted] —
+     * What to do at [now]: [on] — phone control is switched on in Birdcoder; [granted] —
      * WRITE_SECURE_SETTINGS is held; [list] — the setting as read; [connected] — our service is bound.
      */
     fun next(on: Boolean, granted: Boolean, list: String?, connected: Boolean, now: Long): Step {

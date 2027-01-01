@@ -42,7 +42,7 @@
   "hubSettingsFullAccessBody": "AI won’t ask before running commands or changing files.",
   "hubSettingsStorageTitle": "Let AI access phone files?",
   "hubSettingsStorageAllow": "Allow access",
-  "hubSettingsStorageDenied": "Storage access wasn’t granted. Allow “All files access” for BordCoder in system settings, then try again.",
+  "hubSettingsStorageDenied": "Storage access wasn’t granted. Allow “All files access” for Birdcoder in system settings, then try again.",
   "hubSettingsRestartRequired": "Takes effect after restarting the engine",
   "hubSettingsRestartNow": "Restart now",
   "hubSettingsInterface": "Interface",
@@ -161,7 +161,7 @@
   "hubBackupRestore": "Restore settings",
   "hubBackupConfirm": "Replace your current theme mode, text size, avatar size and chat preferences with those in this backup.",
   "hubBackupHosts": "Only new addresses will be added. Existing hosts are kept. Verify each new host when connecting.",
-  "hubBackupInvalid": "Choose a valid BordCoder app settings backup.",
+  "hubBackupInvalid": "Choose a valid Birdcoder app settings backup.",
   "hubBackupFailed": "Some settings could not be restored. Try again.",
   "hubBackupSaved": "App settings restored",
   "hubPrivacySharing": "Sharing",
@@ -176,7 +176,7 @@
   "hubTableTintFillHint": "Alternating rows, easier to scan long tables",
   "hubTableTintFollowHint": "Header tint only, body follows the reply",
   "hubTableTintNoneHint": "Grid lines only, the lightest",
-  "hubAbout": "About BordCoder",
+  "hubAbout": "About Birdcoder",
   "hubAboutContributors": "Project contributors",
   "hubAboutProjectLicense": "Project license and assets",
   "hubAboutProjectLicenseHint": "Core code uses AGPL-3.0. The SDK and examples use MIT. Separate terms apply to branding and assets.",
@@ -254,7 +254,7 @@
   },
   "easterEggTicketEyebrow": "DEEP-SEA SONAR · HIDDEN CHANNEL",
   "easterEggTicketTitle": "You found the door under the chimney",
-  "easterEggTicketBody": "Thanks for tapping all the way down here. BordCoder is a little flying fish swimming inside your phone—may it help turn your wildest ideas into reality.",
+  "easterEggTicketBody": "Thanks for tapping all the way down here. Birdcoder is a little flying fish swimming inside your phone—may it help turn your wildest ideas into reality.",
   "easterEggTicketFirstEcho": "First echo",
   "easterEggTicketHull": "Hull",
   "easterEggTicketBadges": "Keepsakes",
@@ -279,7 +279,7 @@
   "easterEggBadgeWorkshopDesc": "Your creation is live in the Workshop for other captains to enjoy",
   "easterEggBadgeWorkshopHint": "Clue: Publish an approved creation in the Workshop",
   "stargazerBadgeTitle": "Stargazer",
-  "stargazerBadgeDesc": "Lit a star for BordCoder on GitHub · Engraved for @{login}",
+  "stargazerBadgeDesc": "Lit a star for Birdcoder on GitHub · Engraved for @{login}",
   "@stargazerBadgeDesc": {
     "placeholders": {
       "login": {
@@ -287,7 +287,7 @@
       }
     }
   },
-  "stargazerBadgeHint": "Clue: Star BordCoder on GitHub and verify on the About page to forge this gilded medal",
+  "stargazerBadgeHint": "Clue: Star Birdcoder on GitHub and verify on the About page to forge this gilded medal",
   "stargazerInviteEyebrow": "STARGAZER · KEEPSAKE MEDAL",
   "stargazerInviteTitle": "Stargazer Pixel Tag",
   "stargazerInviteBody": "Star on GitHub to inlay the gold star & stamp the back",
@@ -311,7 +311,7 @@
     }
   },
   "stargazerConnectAndVerify": "Connect GitHub & verify",
-  "stargazerOpenRepo": "Star BordCoder on GitHub",
+  "stargazerOpenRepo": "Star Birdcoder on GitHub",
   "stargazerChecking": "Checking GitHub star status for @{login}…",
   "@stargazerChecking": {
     "placeholders": {
@@ -422,7 +422,7 @@
   "whaleIslandPosterShare": "Share card",
   "whaleIslandPosterSaved": "Saved to Photos",
   "whaleIslandPosterSaveFailed": "Couldn't save—try system share instead",
-  "whaleIslandPosterUnlitHint": "Star BordCoder to get your number",
+  "whaleIslandPosterUnlitHint": "Star Birdcoder to get your number",
   "whaleIslandCardUnnumbered": "Whale Island · unnumbered",
   "whaleIslandCardPalette": "Card colours",
   "whaleIslandCardVerseCreamStudio": "Afternoon light on the canvas.\nNothing is in a hurry.",
@@ -436,7 +436,7 @@
   "hubSessionTurnNotFound": "No prompt found for this turn",
   "themeFontBudget": "Fonts and images can total up to 32 MiB. Reusing a font counts it only once.",
   "hubStopOnTaskRemoval": "Stop the local engine when swiped away",
-  "hubStopOnTaskRemovalHint": "Removing BordCoder from Recents interrupts local tasks. Switching apps or locking the screen has no effect.",
+  "hubStopOnTaskRemovalHint": "Removing Birdcoder from Recents interrupts local tasks. Switching apps or locking the screen has no effect.",
   "hubRecentsTask": "Hide from Recents",
   "hubRecentsTaskHint": "Hides the whole card. Reopen the app from its icon or a notification. Ongoing notifications stay visible, and the system can still stop the app.",
   "hubDetailPanelStart": "Chat details on the right",

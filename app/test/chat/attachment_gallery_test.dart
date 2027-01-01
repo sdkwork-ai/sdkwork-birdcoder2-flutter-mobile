@@ -49,7 +49,7 @@ List<MethodCall> _mockGallery(WidgetTester tester) {
   const channel = MethodChannel('dsh/media');
   tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, (call) async {
     calls.add(call);
-    return 'Pictures/BordCoder/saved.png';
+    return 'Pictures/Birdcoder/saved.png';
   });
   addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, null));
   return calls;

@@ -1,6 +1,6 @@
 export const guestInstallRequiredMessage = 'ERR_IOS_GUEST_INSTALL_REQUIRED: 请先在设置中安装 Linux 环境，然后重新启动本机引擎。';
 export const guestSuspendedMessage = 'ERR_IOS_GUEST_SUSPENDED: Linux 环境上次运行未正常结束，已暂停；请在设置中重新启用，然后重新启动本机引擎。';
-export const guestFaultedMessage = 'ERR_IOS_GUEST_FAULTED: 无法确认 Linux 任务已安全退出，当前环境已停用。请完全退出并重新打开 DSH Go，再检查上次任务的结果。';
+export const guestFaultedMessage = 'ERR_IOS_GUEST_FAULTED: 无法确认 Linux 任务已安全退出，当前环境已停用。请完全退出并重新打开 Birdcoder，再检查上次任务的结果。';
 // Owner-side metadata store only. No channel/native imports, filesystem probes,
 // command execution, or guest boot. Publishing is a trusted bootstrap operation;
 // it must never be exposed as a model/config/HTTP mutation API.

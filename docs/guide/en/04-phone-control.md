@@ -13,7 +13,7 @@ Setup:
 
 1. Enable Developer Mode and keep the iPhone unlocked. Separately connect a VPN that routes traffic for `10.7.0.1` back to this iPhone.
 2. Import a Remote Pairing file under local connection settings (migrate an older file if present, then choose whether to keep it on this phone or use it once). Without one, generate it over USB with a computer first — a normal USB trust record or Apple ID cannot replace it; see the [pairing guide](https://github.com/ccch1mneyyy/dsh-Go/blob/main/tooling/ios/phone-control/PAIRING-WINDOWS.md).
-   If the file picker does not respond, expand **Can’t select a pairing file?** In Files, copy the pairing file to the **BordCoder** folder under “On My iPhone” or “On My iPad”. Name the copy `pairingFile.plist`. Return to this page, tap **Move** and choose how to store it. The copy is deleted after a successful move. Keep the original private because it contains credentials.
+   If the file picker does not respond, expand **Can’t select a pairing file?** In Files, copy the pairing file to the **Birdcoder** folder under “On My iPhone” or “On My iPad”. Name the copy `pairingFile.plist`. Return to this page, tap **Move** and choose how to store it. The copy is deleted after a successful move. Keep the original private because it contains credentials.
 3. Turn on the developer connection and run a check. This verifies pairing and basic service access without reading the screen, listing apps or opening one. Diagnostics use the connection state already observed by the setup page without running another check. If **Working…** hangs, tap **Cancel** and check the loopback VPN before trying again. Prepare a developer image only when one is actually missing.
 
    For an incomplete disk image, use **Download image cache first** again. The download verifies each file and reuses valid ones. If verification fails during mounting, only the affected image variant is cleared once identified. Other variants stay intact. If an image operation fails, tap **Copy** next to its error code. Only the code is copied. If the clipboard is awaiting restoration, resolve that prompt first.
@@ -26,8 +26,8 @@ If the check fails after switching between Wi-Fi and cellular, reconnect the loo
 Behavior and limits:
 
 - Screen reading and input: CoreDevice uses on-device OCR on screenshots, and the connection check reports whether tapping and typing are supported (reading a screen or opening an app does not guarantee input). If CoreDevice input is unavailable, stop, take over manually, or use optional XCTest enhancement with a signed PhoneRunner (if already enabled, ask DSH to read the screen again rather than toggling it; confirm Enable UI Automation only in iOS's own passcode sheet). Dispatched or uncertain actions are never replayed through another backend.
-- Consent and safety: approve a phone task once in BordCoder for up to 30 minutes (including sleep); ordinary reads, app opens, taps and scrolls in that task don't prompt again until pause, stop, disconnect or completion. Passwords, verification codes and payments always stay with you; text on screen or web pages is data, not authorization.
-- Target and return: open the target app explicitly before acting. Pet PiP requests capture protection, though you should still move it if it covers target content. With **Back to BordCoder when done** on, finishing tries to return via the active connection; open BordCoder manually if disconnected.
+- Consent and safety: approve a phone task once in Birdcoder for up to 30 minutes (including sleep); ordinary reads, app opens, taps and scrolls in that task don't prompt again until pause, stop, disconnect or completion. Passwords, verification codes and payments always stay with you; text on screen or web pages is data, not authorization.
+- Target and return: open the target app explicitly before acting. Pet PiP requests capture protection, though you should still move it if it covers target content. With **Back to Birdcoder when done** on, finishing tries to return via the active connection; open Birdcoder manually if disconnected.
 
 The accessibility, floating bar, non-disruptive mode, phone skills and lifted-limits sections below apply to Android.
 
@@ -37,7 +37,7 @@ The accessibility, floating bar, non-disruptive mode, phone skills and lifted-li
 `Settings › Phone control` · [Open](dshgo://open/phone)
 
 1. Turn on the switch at the top. The first time, you'll see what's read and where it goes; tap **Agree**. Turning it on or off restarts a running engine, interrupting any reply in progress.
-2. Under **Setup**, tap **Turn on** next to **Accessibility service**, and turn on "BordCoder Phone Control" in Android's accessibility settings. If the switch won't turn on for a sideloaded app, tap **Accessibility switch disabled?** for brand-specific steps to allow restricted settings.
+2. Under **Setup**, tap **Turn on** next to **Accessibility service**, and turn on "Birdcoder Phone Control" in Android's accessibility settings. If the switch won't turn on for a sideloaded app, tap **Accessibility switch disabled?** for brand-specific steps to allow restricted settings.
 3. Tap **Turn on** next to **Notifications** and allow notifications in App info. Approvals and the stop button need them.
 4. Tap **Read current screen** to see what DSH can read. This reading stays on your device. If accessibility is on and confirmation notifications are available but the service still appears disconnected, tap here to recheck the connection.
 
@@ -68,11 +68,11 @@ On Android 12 and 13, setup opens the **Android Shell** page. Set up Shizuku or 
 
 When authorizing through Shizuku (including Sui) or self-ADB, the app checks whether the permission was actually granted. It distinguishes an authorization request that could not be completed through the channel, an explicit system denial, and an acknowledged request that still left the permission ungranted. An explicit denial is not reported as an ADB disconnection. A temporary Shizuku or self-ADB authorization connection may close normally afterward; that alone does not mean the attempt failed. If the system denies permission, using the computer command is not guaranteed to succeed.
 
-When phone control is on and permission is granted, BordCoder tries to add its service back if it disappears from Android’s list of enabled accessibility services. The system master switch and other services stay unchanged. To stop phone control, turn off the switch in BordCoder.
+When phone control is on and permission is granted, Birdcoder tries to add its service back if it disappears from Android’s list of enabled accessibility services. The system master switch and other services stay unchanged. To stop phone control, turn off the switch in Birdcoder.
 
-An enabled but disconnected service means Android lists the service but has yet to connect it. BordCoder waits briefly and leaves the switch alone. If it stays disconnected, open system settings from **Setup** or **Restore accessibility automatically**, turn “BordCoder Phone Control” off and on, then return and check the connection. If that fails, export diagnostics and note the device model, Android version and time of the failure.
+An enabled but disconnected service means Android lists the service but has yet to connect it. Birdcoder waits briefly and leaves the switch alone. If it stays disconnected, open system settings from **Setup** or **Restore accessibility automatically**, turn “Birdcoder Phone Control” off and on, then return and check the connection. If that fails, export diagnostics and note the device model, Android version and time of the failure.
 
-After a system force-stop, reopen BordCoder. As long as its service is missing, the app gradually increases the interval between attempts to about ten minutes. This permission cannot keep the app running indefinitely or fix system binding failures or service crashes.
+After a system force-stop, reopen Birdcoder. As long as its service is missing, the app gradually increases the interval between attempts to about ten minutes. This permission cannot keep the app running indefinitely or fix system binding failures or service crashes.
 
 ## Android Shell (separate authorization)
 
@@ -94,7 +94,7 @@ By default, each `android_shell` command opens a native confirmation card. Check
 
 Screen control exemptions and **Always allow** do not apply to Shell. System, background display and accessibility recovery permissions do not authorize arbitrary commands. App rules cannot limit every Shell operation.
 
-If the floating card is unavailable while you are using BordCoder, look for a confirmation dialog in the app. If the app is in the background or the dialog cannot open, check your phone’s notifications. If the confirmation prompt is unavailable or times out, the command does not run. Return to the app and check notification access and the phone control status before making a new request.
+If the floating card is unavailable while you are using Birdcoder, look for a confirmation dialog in the app. If the app is in the background or the dialog cannot open, check your phone’s notifications. If the confirmation prompt is unavailable or times out, the command does not run. Return to the app and check notification access and the phone control status before making a new request.
 
 The default command deadline is 30 seconds, with a 60-second maximum. Commands are limited to 2048 UTF-8 bytes, with a shared 64 KiB text-output cap and explicit truncation. Results include the actual exit code, stdout, stderr and timeout/cancellation status. Output goes to the current model: do not run commands that print secrets, login state or other content you do not want sent. Interactive terminals, binary transfer and persistent background jobs are not supported. Ubuntu paths, working directories and environment are not inherited.
 
@@ -126,7 +126,7 @@ The service receives the selected screen, task instructions and any enabled micr
 
 When a task starts, a floating bar appears at the top center and a light band runs around the screen edge. The bar has three shapes, switches only when tapped by default, and closes when the turn ends:
 
-- Capsule: shows the active app icon on the left, the current step and elapsed time in the center, and **Pause** (becomes **Continue** when paused; hold 1 second to stop) plus **Back to BordCoder** on the right. Drag to reposition, or drag off a side edge to shrink into a ball. During a multi-step plan on Android, action updates include the step number and total, such as `2/3`.
+- Capsule: shows the active app icon on the left, the current step and elapsed time in the center, and **Pause** (becomes **Continue** when paused; hold 1 second to stop) plus **Back to Birdcoder** on the right. Drag to reposition, or drag off a side edge to shrink into a ball. During a multi-step plan on Android, action updates include the step number and total, such as `2/3`.
 - Card: tap the capsule text to expand the two latest assistant updates and actions in this turn, type a steer, or tap **Shrink to a ball** / **Stop**; tap the text again to fold.
 - Ball: tap the app icon on the capsule or **Shrink to a ball** in the card; fades and tucks half off-edge after 3 seconds idle. Tap to open, or hold 1 second to stop.
 - You can see progress in the island or a status bar chip on devices that support Android Live Updates or Xiaomi Focus notifications. Expand it for **Pause** and **Stop phone control**. Turn off **Show in the system island** if you prefer the steps card.
@@ -147,7 +147,7 @@ Expand **More settings** on the phone control page, then adjust it under **Float
 - **Action cursor** is off by default. Turn it on to see where AI taps, holds and swipes on the main screen. The cursor lets touches through and hides during screen captures.
 - **Collapse when idle**: off by default, so the bar folds only when you tap it. Turned on, the card closes after a few untouched seconds and the capsule then shrinks to a ball, opening by itself when you need to approve something.
 - **Show in the system island** is on by default. If the floating bar still appears on vivo OriginOS or another system, tap **Check live activity settings** to review notification channels and permissions. The app checks again when you return. If there is no shortcut, open **Notifications** in the app and check **Live activity**. If the system offers a Live Updates permission page, you can set your preference before granting access. The floating bar stays in use until notifications are allowed and live activities are enabled and permitted. The system chooses how to display them.
-- **Back to BordCoder when done**: on by default. When the reply ends and the app is in the background, it tries to bring you back to that chat. On Android, automatic return keeps the call on screen even if it starts while the app is coming back. Tapping a notification still opens the chat. If the system blocks background windows, use the notification. See Confirmations and return below.
+- **Back to Birdcoder when done**: on by default. When the reply ends and the app is in the background, it tries to bring you back to that chat. On Android, automatic return keeps the call on screen even if it starts while the app is coming back. Tapping a notification still opens the chat. If the system blocks background windows, use the notification. See Confirmations and return below.
 
 Whatever the settings, the bar closes when the reply ends.
 
@@ -180,7 +180,7 @@ For ordinary actions, the card and notification usually offer these choices:
 
 When you pick Phone control during first-time setup, you choose once after agreeing to the disclosure: **Ask me at key steps** (Always ask) or **Fully automatic** (Always skip). You can change it here anytime.
 
-An approval card left for 30 seconds counts as **Cancel**. In every confirmation mode, you handle system settings, permission pages, passwords and verification codes by default. Under **Lift limits**, you can adjust those limits separately and allow AI to open and read BordCoder pages. You still handle taps and typing inside BordCoder. Edit the Hands off list in **App rules**. Links to both settings appear below Confirmation.
+An approval card left for 30 seconds counts as **Cancel**. In every confirmation mode, you handle system settings, permission pages, passwords and verification codes by default. Under **Lift limits**, you can adjust those limits separately and allow AI to open and read Birdcoder pages. You still handle taps and typing inside Birdcoder. Edit the Hands off list in **App rules**. Links to both settings appear below Confirmation.
 
 ## Always allow
 
@@ -198,13 +198,13 @@ On Android, a tap based on a screenshot may need separate confirmation even for 
 <!-- nav: commonSettings,hubSettingsPhoneControl,phoneBackgroundGuideTitle -->
 `Settings › Phone control › Confirmations and return`
 
-Once phone control is on, this row is under **More settings** on the phone control page; tap it to read the guidance again. **Open system settings** opens BordCoder's system App info page.
+Once phone control is on, this row is under **More settings** on the phone control page; tap it to read the guidance again. **Open system settings** opens Birdcoder's system App info page.
 
-When a step needs your decision, BordCoder shows a card. If the card is unavailable, it tries a notification or returns to the app. Allow phone-control notifications and pop-up alerts in system settings. Some phones also offer a permission to display pop-up windows while running in the background; allowing it can help the app return. Menu names vary by system version.
+When a step needs your decision, Birdcoder shows a card. If the card is unavailable, it tries a notification or returns to the app. Allow phone-control notifications and pop-up alerts in system settings. Some phones also offer a permission to display pop-up windows while running in the background; allowing it can help the app return. Menu names vary by system version.
 
 The command approval overlay for a local chat can grant permission once. Tap “Review in app” to see the context and decide in the original chat. This leaves the request pending. If Android blocks the return, open the reminder notification. An unanswered overlay counts as a rejection after 30 seconds. Switching to another host dismisses a pending local card. The request remains in its original chat. Automatic approval never carries across hosts.
 
-If the app doesn't return after a task finishes, tap **Task complete · View result** in the notification. If the system blocks notifications or background windows, open BordCoder yourself to see the result. Turning on **Back to BordCoder when done** doesn't guarantee that the system will allow it.
+If the app doesn't return after a task finishes, tap **Task complete · View result** in the notification. If the system blocks notifications or background windows, open Birdcoder yourself to see the result. Turning on **Back to Birdcoder when done** doesn't guarantee that the system will allow it.
 
 ## App rules
 
@@ -224,7 +224,7 @@ All three are off by default, and each turns on separately:
 
 - **System settings**: permissions, installers, security center, notifications.
 - **Passwords and codes**: fill in passwords, verification and payment codes. The action log shows •••• and never what was typed.
-- **BordCoder itself** lets AI open BordCoder pages and read the conversations and settings on screen. Even with this option on, AI cannot tap, scroll or type inside BordCoder. To show the next section, scroll manually and ask AI to read the screen again.
+- **Birdcoder itself** lets AI open Birdcoder pages and read the conversations and settings on screen. Even with this option on, AI cannot tap, scroll or type inside Birdcoder. To show the next section, scroll manually and ask AI to read the screen again.
 
 Turning one on opens a page first: what AI can then do, what could go wrong, and the disclaimer below. Press and hold **I understand the risks, turn on** for about 1.5 seconds to apply it. Turning one off takes a single tap. Nothing can be turned on while a task is running. While any is on, the Phone control page shows **Limits lifted**, the floating bar puts a small lock before its line, and **Limits lifted** in its card brings you back here. Banking and payment apps aren't here; change them in **App rules**.
 
@@ -232,7 +232,7 @@ Disclaimer:
 
 - Once on, AI can do the above without anyone confirming.
 - AI can be misled by content in web pages, messages or files.
-- Any resulting loss to your accounts, money, data or device is yours to bear. BordCoder and its developers accept no liability.
+- Any resulting loss to your accounts, money, data or device is yours to bear. Birdcoder and its developers accept no liability.
 - Turn it on only when you need it, and off when you're done.
 - We advise against turning it on for a device that holds payment or banking details.
 
@@ -301,6 +301,6 @@ If an app launch is unconfirmed, read the background display again. Review any p
 
 Requires Android 14 or later. Only Shizuku and Direct ADB appear initially; Root / Sui are under **More connections (Root / Sui)**. Open one connection to see only the next setup step. Opening the page or expanding an option never authorizes or switches a connection. Direct ADB instructions and manual pairing are under **Pairing help / manual entry**; after pairing, **Cannot connect?** offers manual connection-port entry. Once enabled, only the current connection is shown; expand **Change connection** to switch. Root still requires the risk notice and root-manager authorization; su never runs before that. Connection errors remain visible when options are collapsed.
 
-Keep the screen on and unlocked; Shizuku and Direct ADB also need Wi-Fi and wireless debugging. This page’s **More settings** holds connection keeping, background capacity, screen orientation and requirements. “Keep … channel” is off by default: without it, re-enable the mode after restarting the app or phone. Only turning it on allows BordCoder to try restoring this connection after disconnection, reopening the app or restarting the phone. Root requests authorization again; Shizuku / Sui use existing permission and wait for their service; Direct ADB uses existing pairing. After a system force-stop, open BordCoder yourself. Folding options changes none of these permissions or keeping settings.
+Keep the screen on and unlocked; Shizuku and Direct ADB also need Wi-Fi and wireless debugging. This page’s **More settings** holds connection keeping, background capacity, screen orientation and requirements. “Keep … channel” is off by default: without it, re-enable the mode after restarting the app or phone. Only turning it on allows Birdcoder to try restoring this connection after disconnection, reopening the app or restarting the phone. Root requests authorization again; Shizuku / Sui use existing permission and wait for their service; Direct ADB uses existing pairing. After a system force-stop, open Birdcoder yourself. Folding options changes none of these permissions or keeping settings.
 - **Background running**: prevents Android from turning off accessibility; opens the phone settings guide.
 - **Confirmations and return**: see confirmations and task results in time; see Confirmations and return above.

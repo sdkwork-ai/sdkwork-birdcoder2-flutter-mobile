@@ -24,7 +24,7 @@ When **Thinking translation** is enabled on the current host, open a description
 
 Tap the bookmark at the top of a plugin’s details to save it on this device without installing it. Pick the default folder or create one. Use **Saved plugins** or a folder at the top of the market to filter the current catalog. Tap the bookmark again to move the plugin or remove it from your saved list.
 
-1. Search in **BordCoder Market** or **Community**, **Sort** by **Default**, **Trending**, **Most installed**, **Most liked**, or **Newest**, or filter by category and **Tags**, then tap a plugin for its description, **BordCoder features**, source, and required DSH version. You can paste the listed `package@version` or Git repository URL into search. If nothing matches, clear any filters and use the button below the empty results to search the other catalog with the same query. Installation uses the version and source shown in the plugin details.
+1. Search in **Birdcoder Market** or **Community**, **Sort** by **Default**, **Trending**, **Most installed**, **Most liked**, or **Newest**, or filter by category and **Tags**, then tap a plugin for its description, **Birdcoder features**, source, and required DSH version. You can paste the listed `package@version` or Git repository URL into search. If nothing matches, clear any filters and use the button below the empty results to search the other catalog with the same query. Installation uses the version and source shown in the plugin details.
 2. Tap the install button at the bottom; it names the target host.
 3. If a restart is needed, choose **Restart engine** or **Later** on this phone. Restarting interrupts replies in progress. For a remote host, restart DSH there as prompted.
 
@@ -115,22 +115,22 @@ The native UI needs the dsh-go bridge on the host: this phone's engine has it bu
 
 Set `"density": "compact"` in the host’s `ui.json` to reduce spacing between messages and turns in native chats. If your theme already uses tighter spacing, it stays in place. Switch to `"comfortable"` or remove the setting to restore theme spacing.
 
-## BordCoder market
+## Birdcoder market
 
-The plugin market has two independent views that load without blocking each other: **BordCoder Market** and **Community**. Both support search, **Sort** (**Default**, **Trending**, **Most installed**, **Most liked**, **Newest**), category filtering, and multi-select **Tags**:
+The plugin market has two independent views that load without blocking each other: **Birdcoder Market** and **Community**. Both support search, **Sort** (**Default**, **Trending**, **Most installed**, **Most liked**, **Newest**), category filtering, and multi-select **Tags**:
 
-- **BordCoder Market** (default): lists every plugin in the official index, with **All**, **Official**, and **Made for BordCoder** scope filters and **Submit a plugin** at the bottom. The official index is cached locally for 6 hours; pull down to revalidate immediately.
-- **Community**: uses **DSH Market Pro** by default (an open-source MIT third-party catalog maintained by Bruce Van — not affiliated with DeepSeek or BordCoder, and listing does not imply a security review). It offers clear categories, CDN mirror fallbacks, local caching, and both npm and Git sources (Git-sourced installs require GitHub access). You can switch to **dshfind** with one tap (broader npm coverage, though direct access from mainland China may be blocked); if a community source fails to load, **BordCoder Market** stays usable and you can tap **Switch source**.
+- **Birdcoder Market** (default): lists every plugin in the official index, with **All**, **Official**, and **Made for Birdcoder** scope filters and **Submit a plugin** at the bottom. The official index is cached locally for 6 hours; pull down to revalidate immediately.
+- **Community**: uses **DSH Market Pro** by default (an open-source MIT third-party catalog maintained by Bruce Van — not affiliated with DeepSeek or Birdcoder, and listing does not imply a security review). It offers clear categories, CDN mirror fallbacks, local caching, and both npm and Git sources (Git-sourced installs require GitHub access). You can switch to **dshfind** with one tap (broader npm coverage, though direct access from mainland China may be blocked); if a community source fails to load, **Birdcoder Market** stays usable and you can tap **Switch source**.
 
 With a host connected, tap **Plugin market indexes** at the top of the market and open **Index sources** to add or remove URLs. This changes the current host’s Discover page and its `plugin_market` tool. The two catalogs in the app stay the same. The host must have the plugin market enabled.
 
-When a package appears in both views, the official index's checked, pinned version takes precedence. Cards show install and like counts once available. Details let you tap **Like** at the top, and display installs, **Tags**, **BordCoder features** (such as **Native slots**, **Native cards**, **Media generation**, and **Native settings**), risk flags, **Community impressions**, minimum app version, screenshots, and localized descriptions. Liking and picking up to 2 tags under **Community impressions** (**Reliable**, **Well adapted**, **Useful**, **Polished**, **Fun**, **Great look**) need no sign-in—they are signed with an anonymous key generated on this device. Risk flags describe capabilities rather than a guarantee of safety; medium- and high-risk installations ask for confirmation.
+When a package appears in both views, the official index's checked, pinned version takes precedence. Cards show install and like counts once available. Details let you tap **Like** at the top, and display installs, **Tags**, **Birdcoder features** (such as **Native slots**, **Native cards**, **Media generation**, and **Native settings**), risk flags, **Community impressions**, minimum app version, screenshots, and localized descriptions. Liking and picking up to 2 tags under **Community impressions** (**Reliable**, **Well adapted**, **Useful**, **Polished**, **Fun**, **Great look**) need no sign-in—they are signed with an anonymous key generated on this device. Risk flags describe capabilities rather than a guarantee of safety; medium- and high-risk installations ask for confirmation.
 
 Before installation or an update, the app compares the declared digest with npm registry metadata. An unavailable or mismatching digest stops the operation before removing an old version. This does not verify the bytes eventually downloaded by the host; that requires host protocol support. Changing host or connection invalidates pending consent. Withdrawn installed versions show a warning. When **Send anonymous usage stats** is on, a finished install reports one anonymous, deduplicated install count in the background without blocking the install.
 
 Share a plugin page from its details (the web landing page also displays install and like counts when available). Opening a shared link leads to the matching details so you can choose the installation host.
 
-The **Official** filter in **BordCoder Market** includes Images and video, with no npm package name to enter. Connect to and select the target Host, then open the card to install.
+The **Official** filter in **Birdcoder Market** includes Images and video, with no npm package name to enter. Connect to and select the target Host, then open the card to install.
 
 <!-- nav: commonSettings,mediaSettingsTitle -->
 `Settings › Images and video` · [Open](dshgo://open/media)

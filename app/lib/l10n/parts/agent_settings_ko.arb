@@ -11,7 +11,7 @@
   "agentSettingsDefaultsHint": "이후 새로 시작하는 채팅에만 적용돼요. '기본값'을 선택하면 {name} 자체 설정을 사용해요.",
   "agentSettingsDefaultChoice": "{name} 자체 설정 사용",
   "agentSettingsUpdate": "업데이트",
-  "agentSettingsUpdateHint": "현재 버전이 너무 오래됐어요. BordCoder가 지원하는 버전으로 업데이트하세요",
+  "agentSettingsUpdateHint": "현재 버전이 너무 오래됐어요. Birdcoder가 지원하는 버전으로 업데이트하세요",
   "agentSettingsUpdating": "업데이트하는 중…",
   "agentSettingsInstall": "설치",
   "agentCodexPackageMissing": "이 플랫폼용 Codex 패키지가 없습니다. npm 레지스트리에 해당 패키지가 있는지 확인한 뒤 에이전트 설정에서 다시 검색하거나 정상 작동하는 Codex의 CLI 경로를 지정하세요.",
@@ -50,7 +50,7 @@
   "agentApiKeysEdit": "API 키 편집",
   "agentApiKeysUses": "새 채팅에 {name} 사용",
   "agentApiKeysLoadFailed": "저장된 키를 불러오지 못했어요",
-  "agentApiKeysUnsupported": "이 호스트는 아직 API 키를 지원하지 않아요. 호스트의 BordCoder를 업데이트한 뒤 다시 시도해 주세요.",
+  "agentApiKeysUnsupported": "이 호스트는 아직 API 키를 지원하지 않아요. 호스트의 Birdcoder를 업데이트한 뒤 다시 시도해 주세요.",
   "agentsTitle": "에이전트",
   "agentsReady": "{count, plural, other{{count}개 사용 가능}}",
   "agentsInUse": "사용 중",
@@ -98,8 +98,8 @@
   "agentCodexServerCrash": "Codex 서버가 비정상 종료되었습니다(SIGSEGV / 139). 호스트에서 CLI 버전과 실행 환경을 확인하세요. 문제를 보고할 때 발생 시간을 알려 주세요.",
   "agentRemoveComponent": "구성 요소 제거",
   "agentRemoveSdk": "Claude SDK 제거",
-  "agentRemoveSdkConfirm": "이 호스트에서 BordCoder가 설치한 Claude SDK와 함께 제공된 프로그램만 제거합니다. 별도 설치한 CLI, 로그인 정보, 채널, 대화 기록은 유지됩니다. 나중에 다시 설치할 수 있습니다.",
+  "agentRemoveSdkConfirm": "이 호스트에서 Birdcoder가 설치한 Claude SDK와 함께 제공된 프로그램만 제거합니다. 별도 설치한 CLI, 로그인 정보, 채널, 대화 기록은 유지됩니다. 나중에 다시 설치할 수 있습니다.",
   "agentComponentBusy": "구성 요소를 사용 중입니다. 해당 세션을 닫고 로그인 또는 설치가 끝난 후 다시 시도하세요.",
   "agentRemoveAgy": "Antigravity CLI 제거",
-  "agentRemoveAgyConfirm": "BordCoder가 이 호스트에 다운로드한 agy 프로그램만 제거합니다. 로그인 정보와 대화 기록은 유지됩니다. 다시 설치할 때까지 다른 기기에서도 사용할 수 없습니다."
+  "agentRemoveAgyConfirm": "Birdcoder가 이 호스트에 다운로드한 agy 프로그램만 제거합니다. 로그인 정보와 대화 기록은 유지됩니다. 다시 설치할 때까지 다른 기기에서도 사용할 수 없습니다."
 }

@@ -610,7 +610,7 @@ void main() {
       final messenger = tester.binding.defaultBinaryMessenger;
       messenger.setMockMethodCallHandler(media, (call) async {
         gallery.add(call);
-        return 'Movies/BordCoder/${(call.arguments as Map)['name']}';
+        return 'Movies/Birdcoder/${(call.arguments as Map)['name']}';
       });
       addTearDown(() => messenger.setMockMethodCallHandler(media, null));
       await tester.pumpWidget(batch());

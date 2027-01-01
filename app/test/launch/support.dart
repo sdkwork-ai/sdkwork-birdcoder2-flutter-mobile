@@ -65,6 +65,9 @@ Future<ui.Image> shippedIcon(int px, {String variant = 'mist'}) async {
     for (final m in RegExp(r'android:color="#([0-9A-Fa-f]{8})"').allMatches(xml))
       Color(int.parse(m.group(1)!, radix: 16)),
   ];
+  double attr(String a) => double.parse(RegExp('android:$a="([-0-9.]+)"').firstMatch(xml)!.group(1)!);
+  final start = Offset(attr('startX'), attr('startY'));
+  final end = Offset(attr('endX'), attr('endY'));
   final bytes = File('android/app/src/main/res/mipmap-xxxhdpi/ic_launcher${suffix}_foreground.png').readAsBytesSync();
   final codec = await ui.instantiateImageCodec(bytes);
   final foreground = (await codec.getNextFrame()).image;
@@ -79,7 +82,7 @@ Future<ui.Image> shippedIcon(int px, {String variant = 'mist'}) async {
     ..translate(-18, -18)
     ..drawRect(
       const Rect.fromLTWH(0, 0, 108, 108),
-      Paint()..shader = ui.Gradient.linear(const Offset(7.57, -5.87), const Offset(100.43, 113.87), colours),
+      Paint()..shader = ui.Gradient.linear(start, end, colours),
     )
     ..drawImageRect(
       foreground,

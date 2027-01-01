@@ -898,7 +898,7 @@ final class IOSPhoneCoreDeviceTests: XCTestCase {
     assertFailure(result, code: "ERR_PHONE_STOP_UNCONFIRMED")
     XCTAssertTrue(value.native.stops.isEmpty)
     XCTAssertEqual(value.native.launches.count, 1)
-    XCTAssertTrue(IOSPhoneRunner.coreStopUnconfirmed.contains("彻底关闭 BordCoder"))
+    XCTAssertTrue(IOSPhoneRunner.coreStopUnconfirmed.contains("彻底关闭 Birdcoder"))
     XCTAssertTrue(IOSPhoneRunner.coreStopUnconfirmed.contains("不要自动重试"))
   }
 

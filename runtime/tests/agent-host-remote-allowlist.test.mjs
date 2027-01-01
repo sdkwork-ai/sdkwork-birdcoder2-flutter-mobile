@@ -1,4 +1,4 @@
-// The DSH Go HostTunnel must expose only the same remote RPC surface as the
+// The Birdcoder HostTunnel must expose only the same remote RPC surface as the
 // canonical plugin; local-only Host APIs stay unreachable from paired clients.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';

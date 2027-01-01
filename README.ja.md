@@ -5,7 +5,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-en-dark.webp">
-    <img src="docs/assets/hero-en-light.webp" alt="DSH Go：AIエージェントを、ポケットの中に" width="100%">
+    <img src="docs/assets/hero-en-light.webp" alt="Birdcoder：AIエージェントを、ポケットの中に" width="100%">
   </picture>
 </p>
 
@@ -26,7 +26,7 @@
 </p>
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/319451"><img src="https://trendshift.io/api/badge/trendshift/repositories/319451/daily" alt="DSH Go：Trendshift 全言語デイリー1位（2026-10-30）" width="240" height="53"></a>
+  <a href="https://trendshift.io/repositories/319451"><img src="https://trendshift.io/api/badge/trendshift/repositories/319451/daily" alt="Birdcoder：Trendshift 全言語デイリー1位（2026-10-30）" width="240" height="53"></a>
 </p>
 
 <a id="download"></a>
@@ -122,7 +122,7 @@
 - **iOS（15.0+）**：Releases の `*-ios-unsigned.ipa` を自己署名するか、[app/ios/README.md](app/ios/README.md) に沿ってビルドします。
 - **HarmonyOS（7.0 / API 26+）**：Releases の `*-ohos-unsigned.hap` をサイドロードします（[初回導入ガイド](docs/design/harmonyos/first-device.md) · [app/ohos/README.md](app/ohos/README.md)）。
 - **Windows（x64）**：`dsh-go-windows-x64-*.zip` を展開して起動（Node 22 と VC++ ランタイム同梱。スマホから QR コードを読み取るだけで LAN ペアリングできます）。
-- **macOS（13 以降）**：`dsh-go-macos-arm64-*.dmg`（Apple シリコン）または `dsh-go-macos-x64-*.dmg`（Intel）をダウンロードし、DSH Go を「アプリケーション」へドラッグします。Apple の公証を受けていないため、初回の起動がブロックされたら「システム設定 › プライバシーとセキュリティ」で**このまま開く**を選んでください。Node 22 と npm を同梱し、アプリ内で更新できます。
+- **macOS（13 以降）**：`dsh-go-macos-arm64-*.dmg`（Apple シリコン）または `dsh-go-macos-x64-*.dmg`（Intel）をダウンロードし、Birdcoder を「アプリケーション」へドラッグします。Apple の公証を受けていないため、初回の起動がブロックされたら「システム設定 › プライバシーとセキュリティ」で**このまま開く**を選んでください。Node 22 と npm を同梱し、アプリ内で更新できます。
 - **Linux（x64）**：単一ファイルでそのまま起動できる `dsh-go-linux-x64-*.AppImage`（実行権限を付与してそのまま起動。Node 22 とトレイ・シークレット用ライブラリを同梱し `libfuse2` 不要）、または `dsh-go-linux-x64-*.tar.gz` を展開して `./dsh_go` を起動（任意で `./install-linux.sh` でランチャーとアイコンを登録）。
 
 初回起動時は**この端末で実行**・**リモートホスト接続**・**酒場のみ**から選べ、後者 2 つはローカルランタイム不要です。
@@ -179,8 +179,8 @@ AI の応答やツール実行は誤ることがあり、外部ページやフ�
 ## ライセンスと謝辞
 
 - **コード：** 本体は [AGPL-3.0](LICENSE)、`sdk/` と `examples/` は **MIT**。サードパーティ表記は [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) にまとめています。
-- **ブランドと素材：** DSH Go の名称・ロゴ・マスコット（Deepy・クジラ娘）は AGPL-3.0 の対象外です。改変版を配布する場合は独自の名称と素材へ差し替えてください（[ASSETS.md](ASSETS.md)）。
+- **ブランドと素材：** Birdcoder の名称・ロゴ・マスコット（Deepy・クジラ娘）は AGPL-3.0 の対象外です。改変版を配布する場合は独自の名称と素材へ差し替えてください（[ASSETS.md](ASSETS.md)）。
 - **派生版の配布：** 学習やセルフホスト目的のフォークは歓迎です。派生プロダクトを公開する際は事前に [Issues](https://github.com/ccch1mneyyy/dsh-go/issues) または[コミュニティ](#community)から [ccch1mneyyy](https://github.com/ccch1mneyyy) へ連絡し、本リポジトリを明記してください。
 - **謝辞：** [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)、[DSH-TUI](https://github.com/ccch1mneyyy/dsh-TUI)、[ds-harness-remote](https://github.com/liguobao/ds-harness-remote)。
 
-<p align="center"><sub>DSH Go は非公式のコミュニティ製クライアントであり、DeepSeek と提携・承認関係にはありません。</sub></p>
+<p align="center"><sub>Birdcoder は非公式のコミュニティ製クライアントであり、DeepSeek と提携・承認関係にはありません。</sub></p>

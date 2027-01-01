@@ -424,7 +424,7 @@ void main() {
 | 方案 | iPhone 能否使用 | 能否自动连点 | 适合程度 |
 | --- | --- | --- | --- |
 | iOS 语音控制 + 快捷指令 | 能 | 不能 | 仅适合打开 App |
-| DSH Go 手机操控 | 能 | 目前不适合秒杀 | 一般代办 |''',
+| Birdcoder 手机操控 | 能 | 目前不适合秒杀 | 一般代办 |''',
       );
       tester.view
         ..devicePixelRatio = 3

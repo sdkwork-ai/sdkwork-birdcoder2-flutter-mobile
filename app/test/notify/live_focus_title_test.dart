@@ -118,7 +118,7 @@ void main() {
     prefs.set(const NotifyPrefs(loaded: true, hideDetails: true));
     final private = c.read(livePushProvider);
     expect(private.toMap()['hideDetails'], true);
-    expect(private.activity?.title, 'DSH Go');
+    expect(private.activity?.title, 'Birdcoder');
     prefs.set(const NotifyPrefs(loaded: true));
     expect(c.read(livePushProvider).activity?.title, 'Fresh');
     expect(c.read(livePushProvider).toMap()['hideDetails'], false);

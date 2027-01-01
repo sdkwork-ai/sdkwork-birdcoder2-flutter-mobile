@@ -20,10 +20,10 @@ class L10nJa extends L10n {
 
   @override
   String get a11yRestoreNotice =>
-      '有効なサービスの一覧から消えた場合、BordCoder は自身のユーザー補助サービスだけを追加し直します。システムのメインスイッチは変更しません。スマホ操作を停止するには、BordCoder 内でオフにしてください。';
+      '有効なサービスの一覧から消えた場合、Birdcoder は自身のユーザー補助サービスだけを追加し直します。システムのメインスイッチは変更しません。スマホ操作を停止するには、Birdcoder 内でオフにしてください。';
 
   @override
-  String get a11yRestoreForceStop => '強制停止された場合は、BordCoder を開き直すと復元されます。';
+  String get a11yRestoreForceStop => '強制停止された場合は、Birdcoder を開き直すと復元されます。';
 
   @override
   String get a11yRestoreGrant => '許可して有効化';
@@ -86,7 +86,7 @@ class L10nJa extends L10n {
   String get a11yRestoreManualResume => '自動復元の権限が取り消されました。再開後、システム設定で DSH のユーザー補助サービスを手動で有効にしてください。';
 
   @override
-  String get accessPickTitle => 'BordCoderに手伝ってほしい機能を選ぶ';
+  String get accessPickTitle => 'Birdcoderに手伝ってほしい機能を選ぶ';
 
   @override
   String get accessPickMessage => '選んでから順番にオンにします';
@@ -231,7 +231,7 @@ class L10nJa extends L10n {
   String get accessPopupTitle => 'バックグラウンドでのポップアップ表示を許可';
 
   @override
-  String get accessPopupWhy => 'スマホ操作の完了後にBordCoderへ戻れるようにします';
+  String get accessPopupWhy => 'スマホ操作の完了後にBirdcoderへ戻れるようにします';
 
   @override
   String accessVivoPopupPath(String app) {
@@ -1920,7 +1920,7 @@ class L10nJa extends L10n {
   String get agentBackendDsh => 'DSH';
 
   @override
-  String get agentBackendDshSubtitle => 'BordCoder 内蔵';
+  String get agentBackendDshSubtitle => 'Birdcoder 内蔵';
 
   @override
   String get agentBackendDetecting => 'このホスト上のエージェントを検出中…';
@@ -2380,11 +2380,11 @@ class L10nJa extends L10n {
   String get agentScanOffPathTag => 'PATH 外';
 
   @override
-  String get agentScanOffPathHint => '通常のツールフォルダから見つかりましたが、端末の PATH には入っていません。BordCoder からは直接実行できます。';
+  String get agentScanOffPathHint => '通常のツールフォルダから見つかりましたが、端末の PATH には入っていません。Birdcoder からは直接実行できます。';
 
   @override
   String agentScanNeedsComponentHint(String name) {
-    return '$name CLI は検出されました。ランタイムコンポーネントを入れると BordCoder で使えます。';
+    return '$name CLI は検出されました。ランタイムコンポーネントを入れると Birdcoder で使えます。';
   }
 
   @override
@@ -2480,7 +2480,7 @@ class L10nJa extends L10n {
 
   @override
   String get agentRemoveNpmConfirm =>
-      'このホストに BordCoder がインストールしたグローバル npm パッケージだけを削除します。他のアプリやデバイスからもこれらのコマンドを使えなくなります。別途インストールしたコンポーネント、ログイン情報、会話履歴は残ります。';
+      'このホストに Birdcoder がインストールしたグローバル npm パッケージだけを削除します。他のアプリやデバイスからもこれらのコマンドを使えなくなります。別途インストールしたコンポーネント、ログイン情報、会話履歴は残ります。';
 
   @override
   String get channelOfficial => '公式ログイン';
@@ -3315,7 +3315,7 @@ class L10nJa extends L10n {
 
   @override
   String get agentPiChannelModels =>
-      '現在、Pi には BordCoder のチャンネルモデルのみが表示されています。Pi の標準モデルを使うには、ホストで Pi のログイン状態と API キーの設定を確認してください。';
+      '現在、Pi には Birdcoder のチャンネルモデルのみが表示されています。Pi の標準モデルを使うには、ホストで Pi のログイン状態と API キーの設定を確認してください。';
 
   @override
   String get agentDshAcpModels =>
@@ -3456,7 +3456,7 @@ class L10nJa extends L10n {
   String get agentHostAutoUpdate => '自動更新';
 
   @override
-  String get agentHostAutoUpdateHint => 'BordCoder に合わせて、エージェントが待機中になったタイミングで更新します';
+  String get agentHostAutoUpdateHint => 'Birdcoder に合わせて、エージェントが待機中になったタイミングで更新します';
 
   @override
   String get agentHostRemove => 'パソコンから削除';
@@ -3500,7 +3500,7 @@ class L10nJa extends L10n {
 
   @override
   String get agentInventoryAcpNote =>
-      'BordCoder が提供した MCP サーバーのみ表示します。接続状態は不明です。CLI 自身の MCP、スキル、サブエージェント、指示の設定は読み取っていません。';
+      'Birdcoder が提供した MCP サーバーのみ表示します。接続状態は不明です。CLI 自身の MCP、スキル、サブエージェント、指示の設定は読み取っていません。';
 
   @override
   String get agentInventoryUnread => '未取得';
@@ -3530,7 +3530,7 @@ class L10nJa extends L10n {
   String get agentInventoryUpdateHost => 'ホストの更新が必要です';
 
   @override
-  String get agentInventoryUpdateHostHint => 'ホスト上の BordCoder を更新すると表示されます';
+  String get agentInventoryUpdateHostHint => 'ホスト上の Birdcoder を更新すると表示されます';
 
   @override
   String get agentInventoryFailed => '読み込めませんでした';
@@ -3746,7 +3746,7 @@ class L10nJa extends L10n {
   String get agentSettingsUpdate => '更新';
 
   @override
-  String get agentSettingsUpdateHint => 'このバージョンは古いため、BordCoder 対応バージョンに更新してください';
+  String get agentSettingsUpdateHint => 'このバージョンは古いため、Birdcoder 対応バージョンに更新してください';
 
   @override
   String get agentSettingsUpdating => '更新中…';
@@ -3878,7 +3878,7 @@ class L10nJa extends L10n {
   String get agentApiKeysLoadFailed => '保存済みのキーを読み込めませんでした';
 
   @override
-  String get agentApiKeysUnsupported => 'このホストは APIキーにまだ対応していません。ホスト上の BordCoder を更新してからお試しください';
+  String get agentApiKeysUnsupported => 'このホストは APIキーにまだ対応していません。ホスト上の Birdcoder を更新してからお試しください';
 
   @override
   String get agentsTitle => 'エージェント';
@@ -4041,7 +4041,7 @@ class L10nJa extends L10n {
 
   @override
   String get agentRemoveSdkConfirm =>
-      'このホスト上で BordCoder がインストールした Claude SDK と付属プログラムのみを削除します。別途インストールした CLI、ログイン情報、チャンネル、会話履歴は残ります。後から再インストールできます。';
+      'このホスト上で Birdcoder がインストールした Claude SDK と付属プログラムのみを削除します。別途インストールした CLI、ログイン情報、チャンネル、会話履歴は残ります。後から再インストールできます。';
 
   @override
   String get agentComponentBusy => 'コンポーネントを使用中です。該当するセッションを閉じ、ログインまたはインストールの完了後にもう一度お試しください。';
@@ -4051,7 +4051,7 @@ class L10nJa extends L10n {
 
   @override
   String get agentRemoveAgyConfirm =>
-      'このホストに BordCoder がダウンロードした agy のみを削除します。ログイン情報と会話履歴は残ります。再インストールするまで他の端末でも使用できません。';
+      'このホストに Birdcoder がダウンロードした agy のみを削除します。ログイン情報と会話履歴は残ります。再インストールするまで他の端末でも使用できません。';
 
   @override
   String get agentSlashGroupApp => 'アプリ';
@@ -5434,7 +5434,7 @@ class L10nJa extends L10n {
   String get botsForumSubtitle => '質問・共有・仲間探し';
 
   @override
-  String get botsProjectHome => 'BordCoder プロジェクトホーム';
+  String get botsProjectHome => 'Birdcoder プロジェクトホーム';
 
   @override
   String get botsOpenSource => 'オープンソースプロジェクト';
@@ -8580,7 +8580,7 @@ class L10nJa extends L10n {
   String get companionAssistantChoose => 'デフォルトのデジタルアシスタントを選択';
 
   @override
-  String get companionAssistantChooseHint => 'システム設定で「BordCoder コンパニオン」をデフォルトのアシスタントにすると、ジェスチャーやボタンでいつでも呼び出せます。';
+  String get companionAssistantChooseHint => 'システム設定で「Birdcoder コンパニオン」をデフォルトのアシスタントにすると、ジェスチャーやボタンでいつでも呼び出せます。';
 
   @override
   String get companionAssistantSelected => '彼女はすでにデフォルトのアシスタントです。ここをタップすると別のアシスタントに戻せます。';
@@ -8803,7 +8803,7 @@ class L10nJa extends L10n {
   String get companionGreetEasterEgg => 'さっき「アプリについて」のページで10回ノックする音が聞こえたよ……隠された乗船券を見つけたの？';
 
   @override
-  String get companionGreetStargazer => 'わぁ、BordCoderにつけてくれたStarが見えたよ！あなたが前を照らしてくれるから、深海も全然暗くないね。';
+  String get companionGreetStargazer => 'わぁ、BirdcoderにつけてくれたStarが見えたよ！あなたが前を照らしてくれるから、深海も全然暗くないね。';
 
   @override
   String companionGreetWorkshopLikes(int total) {
@@ -11022,7 +11022,7 @@ class L10nJa extends L10n {
   String get companionNoticesHint => '選んだアプリに通知が届くと、彼女がひと目確認して伝える価値があるときだけ話しかけます';
 
   @override
-  String get companionNoticesNeedsAccess => 'あと一歩：BordCoderに通知の読み取りを許可してください';
+  String get companionNoticesNeedsAccess => 'あと一歩：Birdcoderに通知の読み取りを許可してください';
 
   @override
   String get companionNoticesAllow => '許可する';
@@ -11356,7 +11356,7 @@ class L10nJa extends L10n {
   String get companionAssistantCalendarDenied => 'カレンダーへのアクセスが許可されていません。必要な場合はシステムのアプリ権限で許可してください。';
 
   @override
-  String get companionAssistantPermissionsMissing => '権限画面を開けません。システム設定で BordCoder を探し、アプリの権限を確認してください。';
+  String get companionAssistantPermissionsMissing => '権限画面を開けません。システム設定で Birdcoder を探し、アプリの権限を確認してください。';
 
   @override
   String get companionConnectTimeout => 'ホストへの接続がタイムアウトしました。ホストとネットワークを確認して、もう一度お試しください。';
@@ -11843,13 +11843,13 @@ class L10nJa extends L10n {
   String get computerSectionTitle => 'パソコン';
 
   @override
-  String get computerSectionFooter => 'デスクトップ版BordCoderが入ったパソコンは、表示されるペアリング用QRコードをスキャンするだけで接続できます。アカウントもSSHも不要です。';
+  String get computerSectionFooter => 'デスクトップ版Birdcoderが入ったパソコンは、表示されるペアリング用QRコードをスキャンするだけで接続できます。アカウントもSSHも不要です。';
 
   @override
   String get computerPairEntry => 'QRコードでパソコンに接続';
 
   @override
-  String get computerPairSubtitle => 'パソコンのBordCoderに表示されるQRコードをスキャンするか、ペアリングリンクを貼り付けてください';
+  String get computerPairSubtitle => 'パソコンのBirdcoderに表示されるQRコードをスキャンするか、ペアリングリンクを貼り付けてください';
 
   @override
   String get computerPairAddress => 'アドレス';
@@ -12050,7 +12050,7 @@ class L10nJa extends L10n {
   String get desktopPairTitle => 'スマホを接続';
 
   @override
-  String get desktopPairHint => 'スマホ版BordCoderでQRコードをスキャン';
+  String get desktopPairHint => 'スマホ版BirdcoderでQRコードをスキャン';
 
   @override
   String desktopPairExpires(String time) {
@@ -12145,7 +12145,7 @@ class L10nJa extends L10n {
 
   @override
   String get desktopDshNpmMissing =>
-      'このパソコンに npm が見つかりません。npm を含む Node.js をインストールし、このパソコンの BordCoder を再起動してからもう一度お試しください。';
+      'このパソコンに npm が見つかりません。npm を含む Node.js をインストールし、このパソコンの Birdcoder を再起動してからもう一度お試しください。';
 
   @override
   String get desktopDshRunning => '稼働中';
@@ -12157,7 +12157,7 @@ class L10nJa extends L10n {
   String get desktopNeedsPart => 'コンポーネントが1つ不足しています';
 
   @override
-  String get desktopWelcome => 'BordCoderへようこそ';
+  String get desktopWelcome => 'Birdcoderへようこそ';
 
   @override
   String get desktopWelcomeText => 'まずこのPCの環境を確認し、次にスマホを接続します';
@@ -12269,7 +12269,7 @@ class L10nJa extends L10n {
 
   @override
   String get desktopFirewallMissingBody =>
-      '同じWi-Fi上のスマホからこのPCを見つけられるようにするため、WindowsでBordCoderホストのプライベートネットワーク通信を許可する必要があります（1回のみ確認）。';
+      '同じWi-Fi上のスマホからこのPCを見つけられるようにするため、WindowsでBirdcoderホストのプライベートネットワーク通信を許可する必要があります（1回のみ確認）。';
 
   @override
   String get desktopFirewallMissingAction => 'ファイアウォールで許可';
@@ -12380,7 +12380,7 @@ class L10nJa extends L10n {
   String get desktopPhoneStepsTitle => '3ステップでペアリング';
 
   @override
-  String get desktopPhoneStep1 => 'スマホ版 BordCoder を開き「デバイス」へ進みます';
+  String get desktopPhoneStep1 => 'スマホ版 Birdcoder を開き「デバイス」へ進みます';
 
   @override
   String get desktopPhoneStep2 => 'スキャンをタップして左の QR コードを読み取ります';
@@ -12519,7 +12519,7 @@ class L10nJa extends L10n {
   String get desktopRemotePairStart => 'スマホQRでペアリング';
 
   @override
-  String get desktopRemotePairQrHint => 'スマホ版 BordCoder でスキャンし、表示された8桁の確認コードを入力してください';
+  String get desktopRemotePairQrHint => 'スマホ版 Birdcoder でスキャンし、表示された8桁の確認コードを入力してください';
 
   @override
   String desktopRemotePairClaimedBy(String name) {
@@ -12600,7 +12600,7 @@ class L10nJa extends L10n {
   String get macCloseToMenuBarHint => 'ホストはバックグラウンドで動き続け、Dockやメニューバーから開き直せます。オフにすると、ウインドウを閉じたときに終了します';
 
   @override
-  String get macMenuAbout => 'BordCoderについて';
+  String get macMenuAbout => 'Birdcoderについて';
 
   @override
   String get macMenuBringAllToFront => 'すべてを手前に移動';
@@ -12627,7 +12627,7 @@ class L10nJa extends L10n {
   String get macMenuHelp => 'ヘルプ';
 
   @override
-  String get macMenuHide => 'BordCoderを非表示';
+  String get macMenuHide => 'Birdcoderを非表示';
 
   @override
   String get macMenuHideOthers => 'ほかを非表示';
@@ -12639,7 +12639,7 @@ class L10nJa extends L10n {
   String get macMenuPaste => 'ペースト';
 
   @override
-  String get macMenuQuit => 'BordCoderを終了';
+  String get macMenuQuit => 'Birdcoderを終了';
 
   @override
   String get macMenuRedo => 'やり直す';
@@ -12684,7 +12684,7 @@ class L10nJa extends L10n {
   String get desktopWindowTraySoftwareRender => 'ソフトウェア描画で再起動';
 
   @override
-  String get desktopWindowTrayTip => 'BordCoder';
+  String get desktopWindowTrayTip => 'Birdcoder';
 
   @override
   String get desktopWindowTrayCheckUpdate => 'アップデートを確認';
@@ -13034,7 +13034,7 @@ class L10nJa extends L10n {
   String get engineAccountFinishInBrowser => 'ブラウザでログインを完了してください';
 
   @override
-  String get engineAccountReturnToDsh => 'ログイン完了後にBordCoderへ戻ってください';
+  String get engineAccountReturnToDsh => 'ログイン完了後にBirdcoderへ戻ってください';
 
   @override
   String get engineAccountFinishingSignIn => 'ログインを完了しています';
@@ -15796,11 +15796,11 @@ class L10nJa extends L10n {
   String get fileSharingBannerExitOnly => 'メンテナンスモードのみ終了';
 
   @override
-  String get fileSharingMountGuideTitle => 'BordCoderフォルダのマウント方法';
+  String get fileSharingMountGuideTitle => 'Birdcoderフォルダのマウント方法';
 
   @override
   String get fileSharingMountGuideBody =>
-      'この端末では標準のファイルピッカー入口が提供されていません（一部のカスタムAndroid ROMでよく見られます）。SAF対応の外部ファイルマネージャーから手動でマウントしてください：\n\n1. MTマネージャーまたはMaterial Filesを開く\n2. サイドバーから「ローカルストレージを追加」/「ストレージアクセスフレームワーク」を選択\n3. 一覧から「BordCoder」のワークスペースまたはルートディレクトリを選んで権限を付与\n\nヒント：PCとUSB（MTP）接続してもこのフォルダは表示されません。上のスイッチをオフにすると、保存済みブックマークの権限も即座に解除されます。';
+      'この端末では標準のファイルピッカー入口が提供されていません（一部のカスタムAndroid ROMでよく見られます）。SAF対応の外部ファイルマネージャーから手動でマウントしてください：\n\n1. MTマネージャーまたはMaterial Filesを開く\n2. サイドバーから「ローカルストレージを追加」/「ストレージアクセスフレームワーク」を選択\n3. 一覧から「Birdcoder」のワークスペースまたはルートディレクトリを選んで権限を付与\n\nヒント：PCとUSB（MTP）接続してもこのフォルダは表示されません。上のスイッチをオフにすると、保存済みブックマークの権限も即座に解除されます。';
 
   @override
   String get fileSharingMountGuideEnableFirst =>
@@ -15843,7 +15843,7 @@ class L10nJa extends L10n {
   String get fileSharingBackupFailed => 'バックアップが完了しませんでした。メンテナンスモードと空き容量を確認し、不完全な ZIP を削除して再試行してください。';
 
   @override
-  String get fileSharingBackupDestination => 'BordCoder の共有フォルダ以外を選んでください。';
+  String get fileSharingBackupDestination => 'Birdcoder の共有フォルダ以外を選んでください。';
 
   @override
   String get fileSharingBackupUnavailable => '保存先を選択できません。メンテナンスモードを確認するか、ファイルマネージャーで手動コピーしてください。';
@@ -15935,7 +15935,7 @@ class L10nJa extends L10n {
   String get harmonyPageUnavailable => 'このバージョンではこのページを利用できません';
 
   @override
-  String get harmonyNotificationSettingsFailed => 'システム設定を開けませんでした。「設定 → 通知とステータスバー → BordCoder」でオンにしてください';
+  String get harmonyNotificationSettingsFailed => 'システム設定を開けませんでした。「設定 → 通知とステータスバー → Birdcoder」でオンにしてください';
 
   @override
   String get harmonySearchUnavailable => 'このバージョンではこの機能を利用できません';
@@ -16069,7 +16069,7 @@ class L10nJa extends L10n {
   String get harmonyLiveBlockedTitle => 'システムで進行状況通知が許可されていません';
 
   @override
-  String get harmonyLiveBlockedText => 'システム設定でBordCoderの通知をオンにしてください';
+  String get harmonyLiveBlockedText => 'システム設定でBirdcoderの通知をオンにしてください';
 
   @override
   String get harmonyAlertsOffTitle => 'リマインド通知がオフです';
@@ -17281,7 +17281,7 @@ class L10nJa extends L10n {
   String get hubSettingsStorageAllow => '読み書きを許可';
 
   @override
-  String get hubSettingsStorageDenied => 'ストレージ権限がありません。システム設定で BordCoder の「すべてのファイルへのアクセス」を許可してからお試しください';
+  String get hubSettingsStorageDenied => 'ストレージ権限がありません。システム設定で Birdcoder の「すべてのファイルへのアクセス」を許可してからお試しください';
 
   @override
   String get hubSettingsRestartRequired => 'エンジンの再起動後に反映されます';
@@ -17678,7 +17678,7 @@ class L10nJa extends L10n {
   String get hubBackupHosts => '既存のホストは変更せず、新しい接続先だけを追加します。初回接続時に再確認が必要です。';
 
   @override
-  String get hubBackupInvalid => '有効な BordCoder アプリ設定のバックアップを選んでください。';
+  String get hubBackupInvalid => '有効な Birdcoder アプリ設定のバックアップを選んでください。';
 
   @override
   String get hubBackupFailed => '一部の設定を復元できませんでした。もう一度お試しください。';
@@ -17723,7 +17723,7 @@ class L10nJa extends L10n {
   String get hubTableTintNoneHint => '罫線のみの最もシンプルな表示';
 
   @override
-  String get hubAbout => 'BordCoder について';
+  String get hubAbout => 'Birdcoder について';
 
   @override
   String get hubAboutContributors => 'プロジェクトの貢献者';
@@ -17735,7 +17735,7 @@ class L10nJa extends L10n {
   String get hubAboutProjectLicenseHint => '本体のコードは AGPL-3.0、SDK とサンプルは MIT です。ブランドと素材には別の条件が適用されます。';
 
   @override
-  String get hubAboutAuthor => 'BordCoder 原作者';
+  String get hubAboutAuthor => 'Birdcoder 原作者';
 
   @override
   String get hubAboutWebsite => '個人サイト';
@@ -17872,7 +17872,7 @@ class L10nJa extends L10n {
   String get easterEggTicketTitle => '煙突の底の隠し扉をノックしました';
 
   @override
-  String get easterEggTicketBody => 'ここまで見つけてくれてありがとう。BordCoder はスマホの中を自由に泳ぐ小さなトビウオです。あなたのひらめきを形にする旅のお供になれますように。';
+  String get easterEggTicketBody => 'ここまで見つけてくれてありがとう。Birdcoder はスマホの中を自由に泳ぐ小さなトビウオです。あなたのひらめきを形にする旅のお供になれますように。';
 
   @override
   String get easterEggTicketFirstEcho => '出会いの日';
@@ -17948,7 +17948,7 @@ class L10nJa extends L10n {
 
   @override
   String stargazerBadgeDesc(String login) {
-    return 'GitHub で BordCoder に Star を灯した · @$login を刻印済み';
+    return 'GitHub で Birdcoder に Star を灯した · @$login を刻印済み';
   }
 
   @override
@@ -18220,7 +18220,7 @@ class L10nJa extends L10n {
   String get hubStopOnTaskRemoval => '履歴から消すと端末のエンジンを停止';
 
   @override
-  String get hubStopOnTaskRemovalHint => '履歴から BordCoder を消すと端末のタスクが中断されます。アプリの切り替えや画面のロックには影響しません。';
+  String get hubStopOnTaskRemovalHint => '履歴から Birdcoder を消すと端末のタスクが中断されます。アプリの切り替えや画面のロックには影響しません。';
 
   @override
   String get hubRecentsTask => '最近使ったアプリに表示しない';
@@ -18280,13 +18280,13 @@ class L10nJa extends L10n {
   String get hubSessionQuestionIndex => '質問一覧';
 
   @override
-  String get iamLoginTitle => 'BordCoder にサインイン';
+  String get iamLoginTitle => 'Birdcoder にサインイン';
 
   @override
   String get iamLoginSubtitle => 'サインインしてタスクと会話を続けましょう。';
 
   @override
-  String get iamRegisterTitle => 'BordCoder アカウントを作成';
+  String get iamRegisterTitle => 'Birdcoder アカウントを作成';
 
   @override
   String get iamRegisterSubtitle => 'メールアドレスまたは電話番号で登録してアプリを始めましょう。';
@@ -18307,7 +18307,7 @@ class L10nJa extends L10n {
   String get iamErrorRequestFailed => 'リクエストに失敗しました。もう一度お試しください。';
 
   @override
-  String get iamSignOutTitle => 'BordCoder からサインアウトしますか？';
+  String get iamSignOutTitle => 'Birdcoder からサインアウトしますか？';
 
   @override
   String get iamSignOutBody => 'アプリを使うには再度サインインが必要です。';
@@ -18361,7 +18361,7 @@ class L10nJa extends L10n {
   String get iosSaveToFiles => '「ファイル」に保存';
 
   @override
-  String get iosFilesFolderHint => '「ファイル」アプリのBordCoderフォルダ';
+  String get iosFilesFolderHint => '「ファイル」アプリのBirdcoderフォルダ';
 
   @override
   String get iosSavingToFiles => '「ファイル」に保存中…';
@@ -18373,7 +18373,7 @@ class L10nJa extends L10n {
   String get iosEnableBanners => 'バナーが表示されない場合は、システム設定で「バナー」をオンにしてください';
 
   @override
-  String get iosNotificationSettingsFailed => 'システム設定を開けませんでした。「設定 → BordCoder → 通知」でオンにしてください';
+  String get iosNotificationSettingsFailed => 'システム設定を開けませんでした。「設定 → Birdcoder → 通知」でオンにしてください';
 
   @override
   String get iosRemoteAlertsRequirement =>
@@ -18772,7 +18772,7 @@ class L10nJa extends L10n {
 
   @override
   String get iosPhoneLinkPickerHelpBody =>
-      '「ファイル」で「このiPhone内」または「このiPad内」の BordCoder フォルダにペアリングファイルをコピーし、コピーの名前を pairingFile.plist にします。この画面に戻って「移行」をタップします。移行が完了するとコピーは削除されます。';
+      '「ファイル」で「このiPhone内」または「このiPad内」の Birdcoder フォルダにペアリングファイルをコピーし、コピーの名前を pairingFile.plist にします。この画面に戻って「移行」をタップします。移行が完了するとコピーは削除されます。';
 
   @override
   String get iosPhoneLinkVpnSetup => '10.7.0.1 への通信をこの iPhone に戻す VPN に別途接続してください。デベロッパ接続をオンにしても VPN 構成は作成されません。';
@@ -18918,7 +18918,7 @@ class L10nJa extends L10n {
   String get iconShortcutChatUpdated => 'ホーム画面のショートカットを更新しました';
 
   @override
-  String get iconShortcutNote => 'システムの制限によりアプリアイコン自体は自由に変更できないため、BordCoderを開く別のショートカットを作成します。ランチャーによっては角に小さなバッジが付きます。';
+  String get iconShortcutNote => 'システムの制限によりアプリアイコン自体は自由に変更できないため、Birdcoderを開く別のショートカットを作成します。ランチャーによっては角に小さなバッジが付きます。';
 
   @override
   String get iconShortcutAdded => 'ホーム画面に追加しました';
@@ -18927,7 +18927,7 @@ class L10nJa extends L10n {
   String get iconShortcutConfirm => '表示されたダイアログで確認してください';
 
   @override
-  String get iconShortcutNoDialog => 'ダイアログが出ない場合は、システム設定でBordCoderにホーム画面ショートカットの作成を許可してください';
+  String get iconShortcutNoDialog => 'ダイアログが出ない場合は、システム設定でBirdcoderにホーム画面ショートカットの作成を許可してください';
 
   @override
   String get iconShortcutSettings => '設定を開く';
@@ -19225,19 +19225,19 @@ class L10nJa extends L10n {
   String get liveBlockedTitle => 'ライブアクティビティの権限がオフです';
 
   @override
-  String get liveBlockedText => 'システム設定でBordCoderの「ライブアクティビティ」をオンにしてください（機種によっては「ライブアラート」などの名称です）。';
+  String get liveBlockedText => 'システム設定でBirdcoderの「ライブアクティビティ」をオンにしてください（機種によっては「ライブアラート」などの名称です）。';
 
   @override
-  String get liveBlockedTextXiaomi => 'システム設定でBordCoderの「ライブアクティビティ」または「フォーカス通知」（Super Island）をオンにしてください。';
+  String get liveBlockedTextXiaomi => 'システム設定でBirdcoderの「ライブアクティビティ」または「フォーカス通知」（Super Island）をオンにしてください。';
 
   @override
-  String get liveBlockedTextOppo => 'システム設定でBordCoderの「Fluid Cloud」（ライブアラート）をオンにしてください。';
+  String get liveBlockedTextOppo => 'システム設定でBirdcoderの「Fluid Cloud」（ライブアラート）をオンにしてください。';
 
   @override
-  String get liveBlockedTextHonor => 'システム設定でBordCoderの「Magic Capsule」（ライブアクティビティ）をオンにしてください。';
+  String get liveBlockedTextHonor => 'システム設定でBirdcoderの「Magic Capsule」（ライブアクティビティ）をオンにしてください。';
 
   @override
-  String get liveBlockedTextSamsung => 'システム設定でBordCoderの「ライブ通知」（Now Bar）をオンにしてください。';
+  String get liveBlockedTextSamsung => 'システム設定でBirdcoderの「ライブ通知」（Now Bar）をオンにしてください。';
 
   @override
   String get liveChannelBlockedTitle => 'ライブアクティビティ通知チャンネルがオフまたはミュートです';
@@ -19249,7 +19249,7 @@ class L10nJa extends L10n {
   String get liveFocusBlockedTitle => 'HyperOSフォーカス通知がオフです';
 
   @override
-  String get liveFocusBlockedText => 'システムの通知設定でBordCoderの「フォーカス通知」または「Super Island」の権限をオンにしてください。';
+  String get liveFocusBlockedText => 'システムの通知設定でBirdcoderの「フォーカス通知」または「Super Island」の権限をオンにしてください。';
 
   @override
   String get liveDiagBackendAndroid16 => 'Android 16 Live Updates';
@@ -19295,7 +19295,7 @@ class L10nJa extends L10n {
   String get liveIosUnsupported => 'iOS 16.2以降が必要です';
 
   @override
-  String get liveIosBlockedText => '「設定」→「BordCoder」で「ライブアクティビティ」をオンにしてください';
+  String get liveIosBlockedText => '「設定」→「Birdcoder」で「ライブアクティビティ」をオンにしてください';
 
   @override
   String get localeTitle => '言語';
@@ -19448,7 +19448,7 @@ class L10nJa extends L10n {
   String get marketInstallRefused => 'このエンジンではマーケットプラグインをインストールできません';
 
   @override
-  String get localEnvChooseUseTitle => 'BordCoderをどのように使いますか？';
+  String get localEnvChooseUseTitle => 'Birdcoderをどのように使いますか？';
 
   @override
   String get localEnvTavernTitle => 'キャラクターと話す';
@@ -19461,7 +19461,7 @@ class L10nJa extends L10n {
 
   @override
   String get marketDisclaimerBody =>
-      'サードパーティ製プラグインは各開発者が提出・保守しています。掲載や自動チェックの通過はBordCoder公式による推奨ではなく、安全性・プライバシー保護・互換性を保証するものでもありません。プラグイン内の外部リンク・宣伝・有料サービスはBordCoder公式サービスではありません。\n\nプラグインはインターネットに接続したり、リモートコンテンツを読み込んだり、実行権限の範囲内でデータを読み取り・変更・送信したりする場合があります。インストールや更新の前に、開発者・提供元・必要な権限・プライバシー説明を確認してください。信頼できないプラグインにパスワードやAPIキーなどの機密情報を入力したり、不明なリンクからログイン・決済を行ったりしないでください。\n\nサードパーティ製プラグインおよびサービスについては、法令に基づき各開発者が責任を負います。本免責事項は、法令上ユーザーに認められる権利を制限するものではなく、適用法令に基づきBordCoderが負う責任を免除するものでもありません。異常を見つけた場合はプラグインを無効化し、プラグイン名・バージョン・問題の内容をプロジェクトのフィードバック窓口へご報告ください。キーや未マスクのログは添付しないでください。';
+      'サードパーティ製プラグインは各開発者が提出・保守しています。掲載や自動チェックの通過はBirdcoder公式による推奨ではなく、安全性・プライバシー保護・互換性を保証するものでもありません。プラグイン内の外部リンク・宣伝・有料サービスはBirdcoder公式サービスではありません。\n\nプラグインはインターネットに接続したり、リモートコンテンツを読み込んだり、実行権限の範囲内でデータを読み取り・変更・送信したりする場合があります。インストールや更新の前に、開発者・提供元・必要な権限・プライバシー説明を確認してください。信頼できないプラグインにパスワードやAPIキーなどの機密情報を入力したり、不明なリンクからログイン・決済を行ったりしないでください。\n\nサードパーティ製プラグインおよびサービスについては、法令に基づき各開発者が責任を負います。本免責事項は、法令上ユーザーに認められる権利を制限するものではなく、適用法令に基づきBirdcoderが負う責任を免除するものでもありません。異常を見つけた場合はプラグインを無効化し、プラグイン名・バージョン・問題の内容をプロジェクトのフィードバック窓口へご報告ください。キーや未マスクのログは添付しないでください。';
 
   @override
   String get marketDisclaimerLeave => '今は入らない';
@@ -19485,7 +19485,7 @@ class L10nJa extends L10n {
   String get marketSectionOfficial => '公式';
 
   @override
-  String get marketSectionAdapted => 'BordCoder対応';
+  String get marketSectionAdapted => 'Birdcoder対応';
 
   @override
   String get marketSectionAll => 'すべて';
@@ -19503,7 +19503,7 @@ class L10nJa extends L10n {
   String get marketTierOfficial => '公式';
 
   @override
-  String get marketTierAdapted => 'BordCoder対応';
+  String get marketTierAdapted => 'Birdcoder対応';
 
   @override
   String get marketRiskMedium => '中リスク';
@@ -19587,11 +19587,11 @@ class L10nJa extends L10n {
   String get marketPinnedVersion => 'バージョン固定';
 
   @override
-  String get marketRequiresApp => 'BordCoderが必要';
+  String get marketRequiresApp => 'Birdcoderが必要';
 
   @override
   String marketNeedsApp(String version) {
-    return 'BordCoder $version以降が必要です';
+    return 'Birdcoder $version以降が必要です';
   }
 
   @override
@@ -19645,7 +19645,7 @@ class L10nJa extends L10n {
   }
 
   @override
-  String get marketViewOfficial => 'BordCoderマーケット';
+  String get marketViewOfficial => 'Birdcoderマーケット';
 
   @override
   String get marketViewCommunity => 'コミュニティカタログ';
@@ -19670,10 +19670,10 @@ class L10nJa extends L10n {
 
   @override
   String get marketSourceNotePro =>
-      'Bruce Van氏がMITライセンスで保守しているサードパーティ製コミュニティカタログです。BordCoder公式サービスではなく、掲載は安全審査を意味しません。';
+      'Bruce Van氏がMITライセンスで保守しているサードパーティ製コミュニティカタログです。Birdcoder公式サービスではなく、掲載は安全審査を意味しません。';
 
   @override
-  String get marketSourceNoteDshfind => 'dshfind提供のサードパーティ製コミュニティカタログです。BordCoder公式サービスではなく、掲載は安全審査を意味しません。';
+  String get marketSourceNoteDshfind => 'dshfind提供のサードパーティ製コミュニティカタログです。Birdcoder公式サービスではなく、掲載は安全審査を意味しません。';
 
   @override
   String get marketOfficialEmpty => '公式カタログにはまだプラグインがありません';
@@ -19682,7 +19682,7 @@ class L10nJa extends L10n {
   String get marketTagsTitle => 'タグ';
 
   @override
-  String get marketFeaturesTitle => 'BordCoder対応機能';
+  String get marketFeaturesTitle => 'Birdcoder対応機能';
 
   @override
   String get marketFeatureNativeSlots => 'ネイティブスロット';
@@ -19769,7 +19769,7 @@ class L10nJa extends L10n {
   String get marketSearchCommunity => 'コミュニティカタログで検索';
 
   @override
-  String get marketSearchOfficial => 'BordCoderマーケットで検索';
+  String get marketSearchOfficial => 'Birdcoderマーケットで検索';
 
   @override
   String get mcpAddTitle => 'MCP サーバーを追加';
@@ -21578,7 +21578,7 @@ class L10nJa extends L10n {
   String get phoneDndEnabled => '邪魔しないモードをオンにしました';
 
   @override
-  String get phoneDndShizukuPermissionFailed => '許可されていません。Shizuku の「アプリ管理」で BordCoder を許可してください';
+  String get phoneDndShizukuPermissionFailed => '許可されていません。Shizuku の「アプリ管理」で Birdcoder を許可してください';
 
   @override
   String get phoneDndPairedConnect => 'ペアリングが完了しました。「接続」をタップしてください';
@@ -21683,7 +21683,7 @@ class L10nJa extends L10n {
   String get phoneDndRootConnected => 'root に接続しました。切断後はここで再選択が必要です。「詳細設定」で「root チャンネルを維持」をオンにすると切断時に自動で再申請します。';
 
   @override
-  String get phoneDndRootConnectedKept => 'root に接続しました。切断後は BordCoder が自動で再申請します。';
+  String get phoneDndRootConnectedKept => 'root に接続しました。切断後は Birdcoder が自動で再申請します。';
 
   @override
   String get phoneDndRootRetry => 'root 権限を再申請';
@@ -21698,10 +21698,10 @@ class L10nJa extends L10n {
   String get phoneDndStartShizuku => 'Shizuku を開き、Wi‑Fi 接続下で「ワイヤレスデバッグで開始」の手順を行ってください。戻ると自動で更新されます。';
 
   @override
-  String get phoneDndGrantShizukuHint => 'Shizuku は起動済みです。次に BordCoder への許可を与えてください。';
+  String get phoneDndGrantShizukuHint => 'Shizuku は起動済みです。次に Birdcoder への許可を与えてください。';
 
   @override
-  String get phoneDndGrantShizuku => 'BordCoder を許可';
+  String get phoneDndGrantShizuku => 'Birdcoder を許可';
 
   @override
   String get phoneDndShizukuAllSet => 'Shizuku が起動・許可されました。次にバックグラウンド画面へ接続します。';
@@ -21713,7 +21713,7 @@ class L10nJa extends L10n {
   String get phoneDndShizukuRunning => 'Shizuku 実行中';
 
   @override
-  String get phoneDndShizukuGranted => 'BordCoder 許可済み';
+  String get phoneDndShizukuGranted => 'Birdcoder 許可済み';
 
   @override
   String get phoneDndShizukuCompatibility => 'この Android バージョンには公式版 Shizuku との互換性の問題があります。';
@@ -21826,7 +21826,7 @@ class L10nJa extends L10n {
   String get phoneOpenAccessibilityFailed => 'システム設定を開けません。「設定 → ユーザー補助」から DSH を探してください';
 
   @override
-  String get phoneOpenAppInfoFailed => 'アプリ情報を開けません。「設定 → アプリ」から BordCoder を探してください';
+  String get phoneOpenAppInfoFailed => 'アプリ情報を開けません。「設定 → アプリ」から Birdcoder を探してください';
 
   @override
   String get phoneStopFailed => '停止できませんでした。フローティングバーまたは通知の「停止」をタップしてください';
@@ -22077,14 +22077,14 @@ class L10nJa extends L10n {
 
   @override
   String get phoneRestrictedTryOverlay =>
-      'まず「フローティングウィンドウ」設定で BordCoder のスイッチを一度タップし、「制限付き設定」の表示が出たら「OK」をタップしてください（この手順を行わないと下の項目が表示されません）。';
+      'まず「フローティングウィンドウ」設定で Birdcoder のスイッチを一度タップし、「制限付き設定」の表示が出たら「OK」をタップしてください（この手順を行わないと下の項目が表示されません）。';
 
   @override
-  String get phoneRestrictedBackOverlay => '「フローティングウィンドウ」設定に戻り、BordCoder をオンにします。';
+  String get phoneRestrictedBackOverlay => '「フローティングウィンドウ」設定に戻り、Birdcoder をオンにします。';
 
   @override
   String get phoneRestrictedHuaweiOverlay =>
-      'Huawei HarmonyOS 4 以前では通常この手順は不要です。そのまま「フローティングウィンドウ」で BordCoder をオンにしてください。';
+      'Huawei HarmonyOS 4 以前では通常この手順は不要です。そのまま「フローティングウィンドウ」で Birdcoder をオンにしてください。';
 
   @override
   String get phoneRestrictedHuaweiAccessibility => 'Huawei HarmonyOS 4 以前では通常この手順は不要です。そのまま「ユーザー補助」で DSH をオンにしてください。';
@@ -22614,7 +22614,7 @@ class L10nJa extends L10n {
   String get phoneControlEnabledPending => 'オン · エンジン起動後に有効になります';
 
   @override
-  String get phoneReturnAfterDone => '完了後に BordCoder へ戻る';
+  String get phoneReturnAfterDone => '完了後に Birdcoder へ戻る';
 
   @override
   String get phoneReturnAfterDoneHint => 'フローティングバーを閉じ、チャット画面に戻って結果を表示';
@@ -23344,14 +23344,14 @@ class L10nJa extends L10n {
 
   @override
   String get phoneBackgroundGuideBody =>
-      '承認が必要なときは BordCoder のカードがポップアップします。カードを使えない場合は通知を送るか、アプリへ切り替えます。\n\nシステム設定でスマホ操作の通知とポップアップ表示を許可してください。';
+      '承認が必要なときは Birdcoder のカードがポップアップします。カードを使えない場合は通知を送るか、アプリへ切り替えます。\n\nシステム設定でスマホ操作の通知とポップアップ表示を許可してください。';
 
   @override
   String get phoneBackgroundOemHint => 'システム権限画面で「バックグラウンドでのポップアップ表示」（機種により名称が異なります）を許可すると、タスク終了後によりスムーズに自動で戻れます。';
 
   @override
   String get phoneBackgroundReturnHint =>
-      'タスク終了後に自動で戻らない場合は、通知の「タスク完了 · 結果を見る」をタップしてください。通知やバックグラウンドポップアップが制限されている場合は手動で BordCoder に切り替えてください。';
+      'タスク終了後に自動で戻らない場合は、通知の「タスク完了 · 結果を見る」をタップしてください。通知やバックグラウンドポップアップが制限されている場合は手動で Birdcoder に切り替えてください。';
 
   @override
   String get phoneBackgroundGotIt => '了解';
@@ -23363,7 +23363,7 @@ class L10nJa extends L10n {
   String get phoneBackgroundNotificationBlocked => 'アプリの通知はオンです。「スマホ操作の承認」のポップアップを許可してください。';
 
   @override
-  String get phonePrivilegedUpgrade => 'このバージョンではこの特権チャンネルに対応していません。BordCoder を更新してください。';
+  String get phonePrivilegedUpgrade => 'このバージョンではこの特権チャンネルに対応していません。Birdcoder を更新してください。';
 
   @override
   String get phonePrivilegedSui => 'Sui';
@@ -23396,11 +23396,11 @@ class L10nJa extends L10n {
   String get phonePrivilegedSuggested => '推奨';
 
   @override
-  String get phonePrivilegedRootRiskTitle => 'BordCoder に root 権限を付与しますか？';
+  String get phonePrivilegedRootRiskTitle => 'Birdcoder に root 権限を付与しますか？';
 
   @override
   String get phonePrivilegedRootRiskBody =>
-      'Magisk・KernelSU・APatch の承認ダイアログが表示されます。許可すると、BordCoder はバックグラウンドサービスを root 権限で実行します。\n\n「root チャンネルを維持」をオンにしている場合のみ、切断や再起動後に自動で再申請します。';
+      'Magisk・KernelSU・APatch の承認ダイアログが表示されます。許可すると、Birdcoder はバックグラウンドサービスを root 権限で実行します。\n\n「root チャンネルを維持」をオンにしている場合のみ、切断や再起動後に自動で再申請します。';
 
   @override
   String phoneKeepTitle(String mode) {
@@ -23416,7 +23416,7 @@ class L10nJa extends L10n {
 
   @override
   String get phoneKeepRootDescription =>
-      '切断、アプリの再起動、または端末の再起動後に、BordCoder が自動で root マネージャーへ再申請します。許可するかはマネージャー側の設定に従います。';
+      '切断、アプリの再起動、または端末の再起動後に、Birdcoder が自動で root マネージャーへ再申請します。許可するかはマネージャー側の設定に従います。';
 
   @override
   String get phoneKeepSharedDescription => '切断、アプリの再起動、または端末の再起動後に、既存の許可を使って自動で再接続します。新たに権限を申請することはありません。';
@@ -23969,7 +23969,7 @@ class L10nJa extends L10n {
   String get phoneModeAutoNoteTitle => '以下は引き続きユーザーが操作します';
 
   @override
-  String get phoneModeAutoNote => 'システム設定や権限画面、パスワードや認証コード、BordCoder 自身は引き続きユーザーが操作します。銀行・決済アプリはデフォルトで対象外です（設定で変更可能）。';
+  String get phoneModeAutoNote => 'システム設定や権限画面、パスワードや認証コード、Birdcoder 自身は引き続きユーザーが操作します。銀行・決済アプリはデフォルトで対象外です（設定で変更可能）。';
 
   @override
   String get phoneModeAutoUnlockNote => 'AI にシステム設定やパスワード入力なども任せる場合は、「設定 › スマホ操作 › 制限を解除」から有効にできます。';
@@ -23987,7 +23987,7 @@ class L10nJa extends L10n {
   String get phoneYoursSecrets => 'パスワードと認証コード';
 
   @override
-  String get phoneYoursOwnApp => 'BordCoder 自身';
+  String get phoneYoursOwnApp => 'Birdcoder 自身';
 
   @override
   String get phoneYoursDenyList => 'アプリルールで「操作しない」に設定されたアプリ（デフォルトで銀行・決済系を含む）';
@@ -24011,7 +24011,7 @@ class L10nJa extends L10n {
   String get phoneUnlockSecretsHint => 'パスワード・認証コード・決済パスワードを入力';
 
   @override
-  String get phoneUnlockOwnApp => 'BordCoder 自身';
+  String get phoneUnlockOwnApp => 'Birdcoder 自身';
 
   @override
   String get phoneUnlockOwnAppHint => '読み取り専用。タップ、スクロール、入力は不可';
@@ -24047,7 +24047,7 @@ class L10nJa extends L10n {
   String get phoneUnlockConfirmSecretsTitle => 'AI にパスワードと認証コードの入力を許可しますか？';
 
   @override
-  String get phoneUnlockConfirmOwnAppTitle => 'AI に BordCoder 自身の読み取りを許可しますか？';
+  String get phoneUnlockConfirmOwnAppTitle => 'AI に Birdcoder 自身の読み取りを許可しますか？';
 
   @override
   String get phoneUnlockCanTitle => '有効にすると AI ができること';
@@ -24089,10 +24089,10 @@ class L10nJa extends L10n {
   String get phoneUnlockSecretsRisk2 => '意図しない決済や送金が完了してしまう恐れがあります';
 
   @override
-  String get phoneUnlockOwnAppCan1 => 'BordCoder の画面を開けます。タップ、スクロール、入力はできません';
+  String get phoneUnlockOwnAppCan1 => 'Birdcoder の画面を開けます。タップ、スクロール、入力はできません';
 
   @override
-  String get phoneUnlockOwnAppCan2 => 'BordCoder 画面上のチャットや設定を読み取る';
+  String get phoneUnlockOwnAppCan2 => 'Birdcoder 画面上のチャットや設定を読み取る';
 
   @override
   String get phoneUnlockOwnAppRisk1 => '画面上のテキストに AI を誤誘導する指示が含まれている可能性があります';
@@ -24107,7 +24107,7 @@ class L10nJa extends L10n {
   String get phoneUnlockDisclaimer2 => 'AI は Web ページ・メッセージ・ファイル内の内容によって誤誘導される可能性があります。';
 
   @override
-  String get phoneUnlockDisclaimer3 => 'これによって生じたアカウント・資金・データ・端末の損害はすべてユーザー自身の責任となり、BordCoder および開発者は一切の責任を負いません。';
+  String get phoneUnlockDisclaimer3 => 'これによって生じたアカウント・資金・データ・端末の損害はすべてユーザー自身の責任となり、Birdcoder および開発者は一切の責任を負いません。';
 
   @override
   String get phoneUnlockDisclaimer4 => '必要なときだけ一時的にオンにし、完了後はオフにすることを推奨します。';
@@ -24132,7 +24132,7 @@ class L10nJa extends L10n {
   }
 
   @override
-  String get searchKwPhoneUnlock => '制限解除,制限を解除,パスワード,認証コード,システム設定,BordCoder 自身,リスク,免責';
+  String get searchKwPhoneUnlock => '制限解除,制限を解除,パスワード,認証コード,システム設定,Birdcoder 自身,リスク,免責';
 
   @override
   String get pluginConfigUnsaved => '未保存';
@@ -24641,7 +24641,7 @@ class L10nJa extends L10n {
   String get pluginsFileWriteFailed => 'ファイルに書き込めませんでした';
 
   @override
-  String get pluginsProfileTitle => 'BordCoder 設定';
+  String get pluginsProfileTitle => 'Birdcoder 設定';
 
   @override
   String get pluginsGistTokenInvalid => 'GitHub トークンが無効か、Gist 権限がありません';
@@ -25228,7 +25228,7 @@ class L10nJa extends L10n {
   String get pluginsNotifications => '通知';
 
   @override
-  String get pluginsNotificationSettingsFailed => 'システム設定を開けません。「設定 › アプリ › BordCoder › 通知」から有効にしてください';
+  String get pluginsNotificationSettingsFailed => 'システム設定を開けません。「設定 › アプリ › Birdcoder › 通知」から有効にしてください';
 
   @override
   String get pluginsSystemNotificationsOff => 'システム通知がオフです';
@@ -25512,7 +25512,7 @@ class L10nJa extends L10n {
   String get pluginsShareOpenFailed => 'この共有コードを開けませんでした';
 
   @override
-  String get pluginsPluginShareTitle => 'BordCoder プラグイン';
+  String get pluginsPluginShareTitle => 'Birdcoder プラグイン';
 
   @override
   String get pluginsShareSheetOpenFailed => '共有メニューを開けませんでした';
@@ -25904,7 +25904,7 @@ class L10nJa extends L10n {
 
   @override
   String plugslotsIssueNeedsApp(String version) {
-    return 'BordCoder $version 以降が必要です';
+    return 'Birdcoder $version 以降が必要です';
   }
 
   @override
@@ -26602,7 +26602,7 @@ class L10nJa extends L10n {
   String get remoteErrHostNotOwned => 'このホストはあなたの DSH Remote アカウントに紐付いていません';
 
   @override
-  String get remoteErrUpdateNeeded => 'バージョンが一致しません。BordCoder とホストの Remote プラグインを更新してください';
+  String get remoteErrUpdateNeeded => 'バージョンが一致しません。Birdcoder とホストの Remote プラグインを更新してください';
 
   @override
   String get remoteErrVersionIncompatible => 'ホスト上の DSH または Remote プラグインの更新が必要です';
@@ -28588,7 +28588,7 @@ class L10nJa extends L10n {
 
   @override
   String get remotePairNeedsDeepSeekBody =>
-      'まず BordCoder で DeepSeek アカウントにログインしてください。\n\nペアリングではこのスマホを識別するためのアカウント ID のみを使用し、パスワード・Cookie・トークンは一切送信しません。';
+      'まず Birdcoder で DeepSeek アカウントにログインしてください。\n\nペアリングではこのスマホを識別するためのアカウント ID のみを使用し、パスワード・Cookie・トークンは一切送信しません。';
 
   @override
   String get remotePairScanHint => 'パソコンの Remote プラグインに表示されたペアリング QR コードに向けてください';
@@ -28692,7 +28692,7 @@ class L10nJa extends L10n {
   String get remotePairScanAgain => 'もう一度スキャン';
 
   @override
-  String get remotePairErrInvalidCode => 'BordCoder のペアリング用 QR コードではありません';
+  String get remotePairErrInvalidCode => 'Birdcoder のペアリング用 QR コードではありません';
 
   @override
   String get remotePairErrOtherServer => '別の Remote サーバーの QR コードです';
@@ -28845,7 +28845,7 @@ class L10nJa extends L10n {
   String get riskPetOverlayTitle => '他のアプリの上に重ねて表示しますか？';
 
   @override
-  String get riskPetOverlayBody => 'システム設定でBordCoderに「他のアプリの上に重ねて表示」を許可すると、他のアプリの上にもペットを表示できます。';
+  String get riskPetOverlayBody => 'システム設定でBirdcoderに「他のアプリの上に重ねて表示」を許可すると、他のアプリの上にもペットを表示できます。';
 
   @override
   String get riskPetOverlayAction => '設定を開く';
@@ -28861,19 +28861,19 @@ class L10nJa extends L10n {
 
   @override
   String askAiAboutApp(String question) {
-    return 'BordCoderアプリについて：$question';
+    return 'Birdcoderアプリについて：$question';
   }
 
   @override
   String askAiWithGuide(String question) {
-    return 'BordCoderアプリについて：$question\n添付の使い方ガイドに沿って回答してください。';
+    return 'Birdcoderアプリについて：$question\n添付の使い方ガイドに沿って回答してください。';
   }
 
   @override
-  String get askAiNoGuide => 'このホストにはBordCoderの使い方ガイドがないため、回答が正確でない場合があります';
+  String get askAiNoGuide => 'このホストにはBirdcoderの使い方ガイドがないため、回答が正確でない場合があります';
 
   @override
-  String get askAiQuestionOverview => 'BordCoderで何ができますか？どこから始めればいいですか？';
+  String get askAiQuestionOverview => 'Birdcoderで何ができますか？どこから始めればいいですか？';
 
   @override
   String get askAiQuestionPhoneControl => 'スマホ操作はどのような仕組みですか？どんなリスクがありますか？';
@@ -28971,7 +28971,7 @@ class L10nJa extends L10n {
   }
 
   @override
-  String get rootAuthorizeRiskTitle => 'BordCoder に Root 権限を渡しますか？';
+  String get rootAuthorizeRiskTitle => 'Birdcoder に Root 権限を渡しますか？';
 
   @override
   String get rootAuthorizeRiskBody =>
@@ -30002,7 +30002,7 @@ class L10nJa extends L10n {
 
   @override
   String get shellOfficialChannelsMessage =>
-      'BordCoder は下記の公式配布元からの入手をおすすめします。AGPL-3.0 の条件に従った第三者による再配布も可能です。第三者のビルドは配布元、変更内容、チェックサムを確認し、なりすましや未公開の変更にご注意ください。';
+      'Birdcoder は下記の公式配布元からの入手をおすすめします。AGPL-3.0 の条件に従った第三者による再配布も可能です。第三者のビルドは配布元、変更内容、チェックサムを確認し、なりすましや未公開の変更にご注意ください。';
 
   @override
   String get shellOfficialDownloadSection => '公式ダウンロード先';
@@ -30029,7 +30029,7 @@ class L10nJa extends L10n {
 
   @override
   String get shellUsageTermsBody =>
-      'BordCoderはDeepSeek Harnessをベースにした非公式のオープンソースアプリ（AGPL-3.0）です。ご利用になるモデル、リモートホスト、プラグインにはそれぞれの規約が適用されます。';
+      'BirdcoderはDeepSeek Harnessをベースにした非公式のオープンソースアプリ（AGPL-3.0）です。ご利用になるモデル、リモートホスト、プラグインにはそれぞれの規約が適用されます。';
 
   @override
   String get shellUsageDisclaimerTitle => 'リスク案内と免責事項';
@@ -30730,7 +30730,7 @@ class L10nJa extends L10n {
 
   @override
   String shellSkillInstallPrompt(String skill) {
-    return 'このホストにBordCoderのインターフェーススキル $skill をインストールしてください：';
+    return 'このホストにBirdcoderのインターフェーススキル $skill をインストールしてください：';
   }
 
   @override
@@ -31306,7 +31306,7 @@ class L10nJa extends L10n {
   String get skydivePermissions => '操作権限';
 
   @override
-  String get skydivePermissionsHint => 'BordCoder、システム設定、権限の確認画面など';
+  String get skydivePermissionsHint => 'Birdcoder、システム設定、権限の確認画面など';
 
   @override
   String get skydiveLiveGrants => '自動保存され、次回のリアルタイムセッションから適用されます';
@@ -31498,7 +31498,7 @@ class L10nJa extends L10n {
   String get slimStepTitle => '表示をシンプルにしますか？';
 
   @override
-  String get slimStepMessage => 'BordCoderには多くの機能があります。使わない機能は先に隠しておけます。設定 › インターフェース からいつでも変更できます。';
+  String get slimStepMessage => 'Birdcoderには多くの機能があります。使わない機能は先に隠しておけます。設定 › インターフェース からいつでも変更できます。';
 
   @override
   String get slimStepFull => 'フル機能';
@@ -31939,7 +31939,7 @@ class L10nJa extends L10n {
   }
 
   @override
-  String get porchPairWaitingBody => '相手がBordCoderを開くと応答され、成立するとご近所さん一覧に表示されます';
+  String get porchPairWaitingBody => '相手がBirdcoderを開くと応答され、成立するとご近所さん一覧に表示されます';
 
   @override
   String get porchPairRefused => 'ペアリングできませんでした';
@@ -32401,9 +32401,9 @@ class L10nJa extends L10n {
     String _temp0 = intl.Intl.pluralLogic(
       hours,
       locale: localeName,
-      other: 'このクジラはもう$hours時間、BordCoderでいっしょに過ごしてるよ⁠〜',
-      one: 'このクジラはもう1時間、BordCoderでいっしょに過ごしてるよ⁠〜',
-      zero: 'このクジラはもう30分、BordCoderでいっしょに過ごしてるよ⁠〜',
+      other: 'このクジラはもう$hours時間、Birdcoderでいっしょに過ごしてるよ⁠〜',
+      one: 'このクジラはもう1時間、Birdcoderでいっしょに過ごしてるよ⁠〜',
+      zero: 'このクジラはもう30分、Birdcoderでいっしょに過ごしてるよ⁠〜',
     );
     return '$_temp0';
   }
@@ -32415,19 +32415,19 @@ class L10nJa extends L10n {
   String get starPromptPlea => 'お願いします〜 本当にすごく大事なんです！！';
 
   @override
-  String get starPromptBody2 => 'ここを気に入ってくれたみたいですね！Starは数秒で終わりますが、もっと多くの人にBordCoderを知ってもらえて、このクジラもさらに張り切れます！';
+  String get starPromptBody2 => 'ここを気に入ってくれたみたいですね！Starは数秒で終わりますが、もっと多くの人にBirdcoderを知ってもらえて、このクジラもさらに張り切れます！';
 
   @override
   String get starPromptPlea2 => 'あとはあなたのStarひとつだけ〜';
 
   @override
-  String get starPromptBody3 => 'BordCoderは無料・広告なしで、みなさんのStarのおかげで多くの人に届いています。少しでもお役に立てていたら、このクジラにStarを贈ってもらえませんか？';
+  String get starPromptBody3 => 'Birdcoderは無料・広告なしで、みなさんのStarのおかげで多くの人に届いています。少しでもお役に立てていたら、このクジラにStarを贈ってもらえませんか？';
 
   @override
   String get starPromptPlea3 => 'このクジラ、目をキラキラさせて待ってます〜';
 
   @override
-  String get starPromptBody4 => 'ずっとそばにいましたよ。BordCoderが毎日開くアプリになっていたなら、Starは作者へのいちばんのお返しになります。';
+  String get starPromptBody4 => 'ずっとそばにいましたよ。Birdcoderが毎日開くアプリになっていたなら、Starは作者へのいちばんのお返しになります。';
 
   @override
   String get starPromptPlea4 => 'どうかお願いします、ほんのワンタップだけ〜';
@@ -32448,14 +32448,14 @@ class L10nJa extends L10n {
   String get starPromptLater => 'また今度';
 
   @override
-  String get starSettingsTitle => 'BordCoderにStarをつける';
+  String get starSettingsTitle => 'BirdcoderにStarをつける';
 
   @override
-  String get starMonthTitle => 'BordCoderが1か月を迎えました⁠〜';
+  String get starMonthTitle => 'Birdcoderが1か月を迎えました⁠〜';
 
   @override
   String get starMonthBody =>
-      'パブリックベータ開始から1か月、BordCoderは20以上のバージョンを公開し、たくさんの新機能を追加しながら、ずっと無料・オープンソースで続けてきました。Starが増えるほど多くの人に見つけてもらえます——1か月の記念日に、ひとつ応援していただけませんか？';
+      'パブリックベータ開始から1か月、Birdcoderは20以上のバージョンを公開し、たくさんの新機能を追加しながら、ずっと無料・オープンソースで続けてきました。Starが増えるほど多くの人に見つけてもらえます——1か月の記念日に、ひとつ応援していただけませんか？';
 
   @override
   String get starMonthPlea => 'すでに3.5万人以上の方が星を灯してくれました。あとはあなたのひとつだけ⁠〜 AIをみんなのものにする夢をいっしょに応援しましょう！';
@@ -32489,7 +32489,7 @@ class L10nJa extends L10n {
   String get phoneStartupPortNotReady => '起動トークンは受信しましたが、ローカルポートの準備が整っていません。ログを確認してください。';
 
   @override
-  String get stateDiagnosticsSubject => 'BordCoder 診断パッケージ';
+  String get stateDiagnosticsSubject => 'Birdcoder 診断パッケージ';
 
   @override
   String get stateStoragePermission => 'ストレージ権限がないため「ダウンロード」に保存できません';
@@ -33861,7 +33861,7 @@ class L10nJa extends L10n {
   String get systemActionsWaitingEngine => 'オン（ローカルエンジンの起動待ち）';
 
   @override
-  String get systemActionsOffScreen => 'オン（BordCoder を画面に戻すと有効）';
+  String get systemActionsOffScreen => 'オン（Birdcoder を画面に戻すと有効）';
 
   @override
   String get systemActionsConnecting => '接続中';
@@ -33882,10 +33882,10 @@ class L10nJa extends L10n {
   String get systemActionsRemoteHint => 'システム操作はローカルエンジンのチャットでのみ動作します';
 
   @override
-  String get systemActionsOnScreenTitle => 'BordCoder が画面に表示されている間のみ動作';
+  String get systemActionsOnScreenTitle => 'Birdcoder が画面に表示されている間のみ動作';
 
   @override
-  String get systemActionsOnScreenBody => 'システムによりバックグラウンドでの実行は制限されています。AI が別アプリを開いた後は、BordCoder に戻ると続行します。';
+  String get systemActionsOnScreenBody => 'システムによりバックグラウンドでの実行は制限されています。AI が別アプリを開いた後は、Birdcoder に戻ると続行します。';
 
   @override
   String get systemActionsCanTitle => 'できること';
@@ -33989,7 +33989,7 @@ class L10nJa extends L10n {
 
   @override
   String get systemActionsDisclosureWhenBody =>
-      'チャットで必要になり、かつ BordCoder が前面にあるときだけ実行されます。デフォルトは毎回確認します（「フルアクセス」チャットを除く）。';
+      'チャットで必要になり、かつ Birdcoder が前面にあるときだけ実行されます。デフォルトは毎回確認します（「フルアクセス」チャットを除く）。';
 
   @override
   String get systemActionsDisclosureWhoTitle => '結果の送信先';
@@ -34013,7 +34013,7 @@ class L10nJa extends L10n {
   String get systemActionsHandoffTitle => 'あなたの操作番です';
 
   @override
-  String get systemActionsHandoffNote => '操作を終えたら BordCoder に戻り「続行」をタップしてください。「続行」は確認の合図のみで、AI は他アプリ内の操作を見られません。';
+  String get systemActionsHandoffNote => '操作を終えたら Birdcoder に戻り「続行」をタップしてください。「続行」は確認の合図のみで、AI は他アプリ内の操作を見られません。';
 
   @override
   String get systemActionsHandoffFailed => '反映されませんでした。案内がまだ表示されている場合はもう一度タップしてください';
@@ -34040,7 +34040,7 @@ class L10nJa extends L10n {
   String get systemActionsResultUnsupported => 'HarmonyOS 版ではこの操作に対応していないため、実行されませんでした。';
 
   @override
-  String get systemActionsResultOffScreen => 'BordCoder が画面に表示されていなかったため、実行されませんでした。';
+  String get systemActionsResultOffScreen => 'Birdcoder が画面に表示されていなかったため、実行されませんでした。';
 
   @override
   String get systemActionsResultUnavailable => 'システム操作がオフまたは接続できないため実行されませんでした。「設定 → システム操作」を確認してください。';
@@ -35237,7 +35237,7 @@ class L10nJa extends L10n {
   }
 
   @override
-  String get tavernStorybookMadeWith => 'BordCoder タバーンで作成';
+  String get tavernStorybookMadeWith => 'Birdcoder タバーンで作成';
 
   @override
   String get tavernStorybookContents => '目次';
@@ -38199,7 +38199,7 @@ class L10nJa extends L10n {
   String get updateSettingsOpenFailed => 'システム設定を開けませんでした';
 
   @override
-  String get updateSettingsOpenFailedMessage => '「設定 → アプリ → BordCoder」で「不明なアプリのインストール」を許可してから戻ってください。';
+  String get updateSettingsOpenFailedMessage => '「設定 → アプリ → Birdcoder」で「不明なアプリのインストール」を許可してから戻ってください。';
 
   @override
   String get updateInstallCancelled => 'インストールをキャンセルしました';
@@ -38293,7 +38293,7 @@ class L10nJa extends L10n {
   String get updateNoReleaseNotes => 'このバージョンのリリースノートはありません。';
 
   @override
-  String get updateInstallKeepsData => 'インストール時にBordCoderは一度終了しますが、チャットと設定はそのまま残ります';
+  String get updateInstallKeepsData => 'インストール時にBirdcoderは一度終了しますが、チャットと設定はそのまま残ります';
 
   @override
   String get updateNoCompatiblePackage => 'この端末に対応するパッケージがありません';
@@ -38328,7 +38328,7 @@ class L10nJa extends L10n {
   String get updateReadyToInstall => '検証を通過しました。インストールできます。';
 
   @override
-  String get updateAllowInstall => 'BordCoderによるアプリのインストールを許可';
+  String get updateAllowInstall => 'Birdcoderによるアプリのインストールを許可';
 
   @override
   String get updateAllowInstallMessage => 'システム設定で「不明なアプリのインストール」をオンにすると、戻った後に自動で続行します。';
@@ -38416,17 +38416,17 @@ class L10nJa extends L10n {
   String get usageStatsTitle => '匿名の利用統計を送信';
 
   @override
-  String get usageStatsSection => 'BordCoderの改善に協力';
+  String get usageStatsSection => 'Birdcoderの改善に協力';
 
   @override
   String get usageStatsFooter =>
-      'BordCoderの機能利用回数、トークン使用量、端末・バージョン情報のみを集計します。チャット内容、キャラクターカード、ファイル、アカウント情報は含まれません。Google ML Kit SDKの計測には影響しません。';
+      'Birdcoderの機能利用回数、トークン使用量、端末・バージョン情報のみを集計します。チャット内容、キャラクターカード、ファイル、アカウント情報は含まれません。Google ML Kit SDKの計測には影響しません。';
 
   @override
   String get usageNoticeBody => 'チャット内容や個人情報は含まれません。いつでもオフにできます。';
 
   @override
-  String get usageUpgradeNotice => 'BordCoderの改善に役立てるため、匿名の利用統計機能を追加しました。\nチャット内容や個人情報は含まれません。';
+  String get usageUpgradeNotice => 'Birdcoderの改善に役立てるため、匿名の利用統計機能を追加しました。\nチャット内容や個人情報は含まれません。';
 
   @override
   String get usageV4Welcome => '機能の利用状況とトークン使用量を日単位で集計します。チャット内容は含まれず、いつでもオフにできます。';
@@ -39117,7 +39117,7 @@ class L10nJa extends L10n {
   String get viewTipKeyboard => 'キーボード接続時：Ctrl+Enterで送信、Escを2回押して停止';
 
   @override
-  String get viewTipShareIn => 'ほかのアプリから文字や画像をBordCoderへ共有すると、すぐ新しいチャットを始められます';
+  String get viewTipShareIn => 'ほかのアプリから文字や画像をBirdcoderへ共有すると、すぐ新しいチャットを始められます';
 
   @override
   String get viewTipShareSelect => 'チャット共有時は長押ししてなぞると、複数のメッセージをまとめて選べます';
@@ -39357,7 +39357,7 @@ class L10nJa extends L10n {
 
   @override
   String viewContinueHeader(String value) {
-    return '> 共有されたBordCoderチャット・$value\n';
+    return '> 共有されたBirdcoderチャット・$value\n';
   }
 
   @override
@@ -39411,7 +39411,7 @@ class L10nJa extends L10n {
 
   @override
   String viewShareLinkText(String first, String second) {
-    return '「$first」・BordCoderチャット\n$second';
+    return '「$first」・Birdcoderチャット\n$second';
   }
 
   @override
@@ -39428,7 +39428,7 @@ class L10nJa extends L10n {
   }
 
   @override
-  String get viewShareFileHint => 'BordCoderで再生して続きを話せます';
+  String get viewShareFileHint => 'Birdcoderで再生して続きを話せます';
 
   @override
   String get viewShareWebHint => 'オフラインでもあらゆるブラウザで開けます';
@@ -41481,7 +41481,7 @@ class L10nJa extends L10n {
 
   @override
   String workshopMinApp(String version) {
-    return 'BordCoder $version以降が必要です。';
+    return 'Birdcoder $version以降が必要です。';
   }
 
   @override

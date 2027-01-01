@@ -394,13 +394,13 @@ class LiveSystemStatus {
   /// Android 16 promotion exists here (QPR1+), or HyperOS takes the focus template.
   final bool supported;
 
-  /// And it is allowed for BordCoder: the live activity will be posted.
+  /// And it is allowed for Birdcoder: the live activity will be posted.
   final bool allowed;
 
   /// The system page with the per-app switch opens.
   final bool settings;
 
-  /// HyperOS shows BordCoder's focus notifications.
+  /// HyperOS shows Birdcoder's focus notifications.
   final bool xiaomiFocus;
 
   /// The native implementation offers ordinary status notifications, not a
@@ -604,7 +604,7 @@ class NotifyChannel {
     }
   }
 
-  /// Opens BordCoder's 「实时活动」 switch where the system has one, else its notification settings.
+  /// Opens Birdcoder's 「实时活动」 switch where the system has one, else its notification settings.
   Future<bool> openLiveSettings() async {
     try {
       return await _methods.invokeMethod<bool>('openLiveSettings') ?? false;
