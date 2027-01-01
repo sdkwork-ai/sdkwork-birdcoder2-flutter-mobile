@@ -18,6 +18,9 @@ class ProviderEndpoints {
   static const String googleUserinfoUrl = "https://openidconnect.googleapis.com/v1/userinfo";
   static const String xProfileBase = "https://x.com";
   static const String facebookProfileBase = "https://www.facebook.com";
+  static const String xApi = "https://api.x.com";
+  static const String douyinOpenApi = "https://open.douyin.com";
+  static const String metaGraphBase = "https://graph.facebook.com";
   static const String qwenCodeAssetsBase = "https://qwen-code-assets.oss-cn-hangzhou.aliyuncs.com";
   static const String dashscopeApiOrigin = "https://dashscope.aliyuncs.com";
   static const String volcengineArkOrigin = "https://ark.cn-beijing.volces.com";
