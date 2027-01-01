@@ -16,6 +16,7 @@
 import 'package:dsh_client/dsh_client.dart';
 
 import '../media/generate_header.dart';
+import '../generated/provider_endpoints.dart';
 
 /// The metadata key the catalogue sits under.
 const mediaCatalogMetaKey = 'dsh-go/media/catalog';
@@ -436,7 +437,7 @@ const fallbackMediaPresets = <MediaPreset>[
     labelEn: 'Volcengine Ark · Image',
     provider: 'ark',
     profile: 'ark-image',
-    baseUrl: 'https://ark.cn-beijing.volces.com',
+    baseUrl: ProviderEndpoints.volcengineArkOrigin,
     models: ['doubao-seedream-5-0-pro-260628'],
     kind: GenerateKind.image,
     keyGroup: 'ark',
@@ -447,7 +448,7 @@ const fallbackMediaPresets = <MediaPreset>[
     labelEn: 'Volcengine Ark · Video',
     provider: 'ark',
     profile: 'ark-video',
-    baseUrl: 'https://ark.cn-beijing.volces.com',
+    baseUrl: ProviderEndpoints.volcengineArkOrigin,
     models: ['doubao-seedance-2-5-260628'],
     kind: GenerateKind.video,
     keyGroup: 'ark',
@@ -458,7 +459,7 @@ const fallbackMediaPresets = <MediaPreset>[
     labelEn: 'Alibaba Model Studio · Image',
     provider: 'aliyun',
     profile: 'ali-wan-image',
-    baseUrl: 'https://dashscope.aliyuncs.com',
+    baseUrl: ProviderEndpoints.dashscopeApiOrigin,
     models: ['wan2.7-image'],
     kind: GenerateKind.image,
     keyGroup: 'aliyun',
@@ -469,7 +470,7 @@ const fallbackMediaPresets = <MediaPreset>[
     labelEn: 'Alibaba Model Studio · Video',
     provider: 'aliyun',
     profile: 'ali-video',
-    baseUrl: 'https://dashscope.aliyuncs.com',
+    baseUrl: ProviderEndpoints.dashscopeApiOrigin,
     models: ['wan2.7-t2v-2026-06-12', 'wan2.7-i2v-2026-04-25'],
     kind: GenerateKind.video,
     keyGroup: 'aliyun',

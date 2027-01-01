@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "standard": "OPEN_LIBS_SPEC.md",
+  "repository": "sdkwork-birdcoder2-flutter-mobile",
+  "exceptions": [
+    {
+      "path": "services/share-worker/scripts/publish-smoke.mjs",
+      "capability": "share.publish-smoke-fixture",
+      "providers": [
+        "aliyun",
+        "tencentcloud"
+      ],
+      "reason": "The local publish smoke fixture embeds fake OSS/COS bucket base URLs to verify release scripts without network access.",
+      "owner": "sdkwork-birdcoder2 maintainers",
+      "expires": "2027-06-30",
+      "replacement": "Use generated provider metadata when the smoke fixture is next refactored."
+    }
+  ]
+}

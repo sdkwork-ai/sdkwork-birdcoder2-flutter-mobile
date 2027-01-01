@@ -22,6 +22,7 @@ import '../l10n/l10n.dart';
 import '../secrets/secure_storage.dart' show AppSecureStorage;
 import '../speech/deepseek_speech.dart';
 import 'companion_memory_id.dart';
+import '../generated/provider_endpoints.dart';
 
 part 'breeze_voice.dart';
 part 'openai_realtime_voice.dart';
@@ -209,7 +210,7 @@ final companionVoicePresets = <CompanionVoicePreset>[
     // Qwen-TTS (Beijing region): the reply links to a WAV for 24 hours.
     build: (base, key, voice, style) => base.copyWith(
       source: CompanionVoiceSource.custom,
-      customUrl: 'https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation',
+      customUrl: '${ProviderEndpoints.dashscopeApiOrigin}/api/v1/services/aigc/multimodal-generation/generation',
       customPost: true,
       customHeaders: 'Authorization: Bearer $key',
       customBody: _jsonText({

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// open-libs-exception: local publish smoke fixture; see specs/open-libs-exceptions.json
 // Rehearses scripts/publish-release.sh with nothing real: a fake dist/ and
 // made-up keys. Nothing leaves this machine.
 //

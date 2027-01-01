@@ -258,7 +258,7 @@
   }
 
   async function fetchGistCode(id, sum) {
-    var res = await fetch('https://api.github.com/gists/' + encodeURIComponent(id), {
+    var res = await fetch(window.PROVIDER_BASE_URLS.GITHUB_API_BASE + '/gists/' + encodeURIComponent(id), {
       headers: { Accept: 'application/vnd.github+json' },
       referrerPolicy: 'no-referrer',
       credentials: 'omit'

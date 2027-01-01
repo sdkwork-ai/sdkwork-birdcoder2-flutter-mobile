@@ -1,3 +1,4 @@
+import '../generated/provider_endpoints.dart';
 /// Where in-app updates come from. Everything network-facing about updates is
 /// configured here; the conventions and trade-offs are in `docs/release.md`.
 ///
@@ -23,7 +24,7 @@ const updateRepo = 'ccch1mneyyy/dsh-go';
 
 /// `releases/latest` of the REST API: tag, notes, assets with sizes and
 /// SHA-256 digests. Unauthenticated: 60 requests per hour per IP.
-final githubLatestApi = Uri.parse('https://api.github.com/repos/$updateRepo/releases/latest');
+final githubLatestApi = Uri.parse('${ProviderEndpoints.githubApiBase}/repos/$updateRepo/releases/latest');
 
 /// The latest release's page, for "open in browser".
 final githubReleasesPage = Uri.parse('https://github.com/$updateRepo/releases/latest');

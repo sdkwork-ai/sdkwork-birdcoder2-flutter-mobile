@@ -1,5 +1,6 @@
 import '../l10n/l10n.dart';
 import '../update/update_config.dart' show updateMirrorOrigin, updateRepo;
+import '../generated/provider_endpoints.dart';
 
 /// Build-time app metadata.
 ///
@@ -59,7 +60,7 @@ abstract final class AppInfo {
   static const authorBilibiliName = 'ccchimneyyy';
   static const authorBilibiliUrl = 'https://space.bilibili.com/39041753';
   static const authorXHandle = '@cccch1mneyyyy';
-  static const authorXUrl = 'https://x.com/cccch1mneyyyy';
+  static const authorXUrl = '${ProviderEndpoints.xProfileBase}/cccch1mneyyyy';
   static const authorGithubUrl = 'https://github.com/ccch1mneyyy';
 
   static const deepseekPlatform = 'https://platform.deepseek.com/api_keys';

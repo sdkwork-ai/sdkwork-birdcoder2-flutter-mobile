@@ -21,8 +21,9 @@ import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 import 'workspace_git.dart';
+import '../../generated/provider_endpoints.dart';
 
-final gitHubApi = Uri.parse('https://api.github.com');
+final gitHubApi = Uri.parse(ProviderEndpoints.githubApiBase);
 
 enum PullState { open, draft, merged, closed }
 

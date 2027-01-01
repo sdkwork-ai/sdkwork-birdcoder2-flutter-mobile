@@ -18,11 +18,12 @@ import {
   type WhaleIslandDerivedDna,
   type WhaleIslandDna,
 } from './whale-island-dna';
+import { PROVIDER_BASE_URLS } from './providerBaseUrls.generated';
 
 export const REGISTRY_OBJECT_NAME = 'global';
 export const MAX_DNA_ATTEMPTS = 64;
 
-const GITHUB_API_ORIGIN = 'https://api.github.com';
+const GITHUB_API_ORIGIN = PROVIDER_BASE_URLS.GITHUB_API_BASE;
 const GITHUB_TIMEOUT_MS = 10_000;
 const GITHUB_USER_AGENT = 'dshgo-share (+https://go.chimneys.ai)';
 const BEARER_RE = /^Bearer\s+([A-Za-z0-9_.-]{1,255})$/i;

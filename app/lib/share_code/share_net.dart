@@ -11,6 +11,7 @@ import 'package:flutter/foundation.dart' show compute;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../l10n/l10n.dart';
+import '../generated/provider_endpoints.dart';
 
 /// What the registry says about one npm version.
 class NpmFacts {
@@ -83,7 +84,7 @@ class HttpShareNet implements ShareNet {
   Future<String> createGist({required String token, required String fileName, required String content}) async {
     final http = _client()..connectionTimeout = const Duration(seconds: 15);
     try {
-      final request = await http.postUrl(Uri.parse('https://api.github.com/gists'));
+      final request = await http.postUrl(Uri.parse('${ProviderEndpoints.githubApiBase}/gists'));
       request.headers
         ..set(HttpHeaders.acceptHeader, 'application/vnd.github+json')
         ..set(HttpHeaders.authorizationHeader, 'Bearer ${token.trim()}')
@@ -122,7 +123,7 @@ class HttpShareNet implements ShareNet {
   @override
   Future<String> fetchGist(String id) async {
     try {
-      final text = await _getText(Uri.parse('https://api.github.com/gists/$id'), timeout: const Duration(seconds: 15));
+      final text = await _getText(Uri.parse('${ProviderEndpoints.githubApiBase}/gists/$id'), timeout: const Duration(seconds: 15));
       final json = await compute(jsonDecode, text);
       final files = json is Map ? json['files'] : null;
       if (files is! Map) throw GistException(appL10n.pluginsGistNotFound);

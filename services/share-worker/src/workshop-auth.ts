@@ -6,6 +6,7 @@ import { burstAllowed, clientKey, uploadQuota } from './limits';
 import { strictJson } from './workshop-archive';
 import { requireWorkshop as need, sha256, text, whole, WorkshopError, type WorkshopKind } from './workshop-common';
 import { ACCOUNT_ORIGIN, type Owner } from './workshop-state';
+import { PROVIDER_BASE_URLS } from './providerBaseUrls.generated';
 
 export function features(env: Env) { return { uploads: env.WORKSHOP_UPLOAD_ENABLED === undefined || env.WORKSHOP_UPLOAD_ENABLED === '1', companion: env.WORKSHOP_COMPANION_ENABLED === undefined || env.WORKSHOP_COMPANION_ENABLED === '1' }; }
 export function enabled(env: Env, kind?: WorkshopKind): void {
@@ -20,7 +21,7 @@ export function account(env: Env) {
 }
 function githubApi(env: Env): string {
   // Operator configuration for tests and the local rehearsal; never taken from a request.
-  const url = new URL(env.WORKSHOP_GITHUB_API_URL ?? 'https://api.github.com');
+  const url = new URL(env.WORKSHOP_GITHUB_API_URL ?? PROVIDER_BASE_URLS.GITHUB_API_BASE);
   need(url.protocol === 'https:' && !url.username && !url.password && url.pathname === '/' && !url.search && !url.hash, 'account_unavailable', 503);
   return url.origin;
 }

@@ -17,9 +17,10 @@ import 'dart:convert';
 import 'workshop_client.dart' show workshopResponseJson, workshopTransportError;
 import 'workshop_http.dart';
 import 'workshop_models.dart';
+import '../generated/provider_endpoints.dart';
 
 final githubWebOrigin = Uri.parse('https://github.com');
-final githubApiOrigin = Uri.parse('https://api.github.com');
+final githubApiOrigin = Uri.parse(ProviderEndpoints.githubApiBase);
 final _token = RegExp(r'^[A-Za-z0-9_]{1,255}$');
 
 class GitHubDeviceCode {
