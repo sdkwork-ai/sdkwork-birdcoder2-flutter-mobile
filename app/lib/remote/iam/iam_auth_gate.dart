@@ -11,6 +11,7 @@ import '../../state/hosts_state.dart';
 import '../../state/locale_state.dart';
 import 'iam_auth_config.dart';
 import 'iam_auth_data_source.dart';
+import 'iam_login_screen.dart';
 import 'iam_remote_session.dart';
 import 'iam_runtime.dart';
 
@@ -370,16 +371,16 @@ class _IamAuthSurfaceState extends ConsumerState<_IamAuthSurface> {
           onRetry: widget.onRetryPolicy,
         );
       case IamAuthLoginEntryState.local:
-        if (policy.config.loginUnavailable) {
+        if (policy.config.loginUnavailable ||
+            (!policy.config.passwordLoginEnabled && !policy.config.codeLoginEnabled)) {
           return _IamAuthNotice(
             title: appL10n.iamAuthUnavailableTitle,
             message: appL10n.iamAuthUnavailableBody,
             onRetry: widget.onRetryPolicy,
           );
         }
-        return IamFlutterMobileAuthScreen(
+        return IamLoginScreen(
           controller: widget.controller,
-          messages: widget.messages,
           runtimeConfig: policy.config,
           onSignedIn: _signedIn,
           onOpenRegister: _openRegister,

@@ -41,8 +41,8 @@ RuntimeStatus _status(RuntimePhase phase, {String? installed, String bundled = _
 void main() {
   group('initialOnboardingStep', () {
     const fresh = OnboardingPrefs(loaded: true);
-    const seen = OnboardingPrefs(loaded: true, welcomeSeen: true, officialChannelsSeen: true);
-    const skipped = OnboardingPrefs(loaded: true, welcomeSeen: true, officialChannelsSeen: true, keySkipped: true);
+    const seen = OnboardingPrefs(loaded: true, welcomeSeen: true);
+    const skipped = OnboardingPrefs(loaded: true, welcomeSeen: true, keySkipped: true);
 
     test('fresh install starts at the welcome page', () {
       expect(

@@ -18286,6 +18286,90 @@ class L10nZh extends L10n {
   String get iamErrorVerificationUnavailable => '验证码服务暂时不可用，请稍后重试。';
 
   @override
+  String get iamLoginPhone => '手机号登录';
+
+  @override
+  String get iamLoginEmail => '邮箱登录';
+
+  @override
+  String get iamLoginPassword => '用户名密码登录';
+
+  @override
+  String get iamLoginPasswordSubtitle => '输入用户名和密码完成登录';
+
+  @override
+  String get iamLoginPhoneSubtitle => '输入手机号完成登录';
+
+  @override
+  String get iamLoginEmailSubtitle => '输入邮箱完成登录';
+
+  @override
+  String get iamLoginAgreement => '已阅读并同意 Birdcoder 的《服务协议》和《隐私政策》';
+
+  @override
+  String get iamLoginAgreementRequired => '请先阅读并同意服务协议和隐私政策';
+
+  @override
+  String get iamLoginAccountHint => '请输入用户名、邮箱或手机号';
+
+  @override
+  String get iamLoginPasswordHint => '请输入密码';
+
+  @override
+  String get iamLoginPhoneHint => '请输入手机号';
+
+  @override
+  String get iamLoginEmailHint => '请输入邮箱';
+
+  @override
+  String get iamLoginCodeHint => '请输入验证码';
+
+  @override
+  String get iamLoginSubmit => '登录';
+
+  @override
+  String get iamLoginSendCode => '获取验证码';
+
+  @override
+  String get iamLoginResendCode => '重新发送';
+
+  @override
+  String get iamLoginCodeSent => '验证码已发送';
+
+  @override
+  String get iamLoginCodeUnavailable => '该账号暂不支持验证码登录';
+
+  @override
+  String get iamLoginAccountRequired => '请输入账号';
+
+  @override
+  String get iamLoginPasswordRequired => '请输入密码';
+
+  @override
+  String get iamLoginPhoneRequired => '请输入手机号';
+
+  @override
+  String get iamLoginEmailRequired => '请输入邮箱';
+
+  @override
+  String get iamLoginShowPassword => '显示密码';
+
+  @override
+  String get iamLoginHidePassword => '隐藏密码';
+
+  @override
+  String get iamLoginForgotPassword => '忘记密码？';
+
+  @override
+  String get iamLoginRegisterPrompt => '还没有账号？注册';
+
+  @override
+  String get iamLoginPersonalChoice => '个人账号';
+
+  @override
+  String get iamLoginEnterpriseChoice => '企业账号';
+
+  @override
   String get iosSaveToFiles => '存到「文件」';
 
   @override
@@ -29851,30 +29935,6 @@ class L10nZh extends L10n {
 
   @override
   String get shellGetStarted => '开始';
-
-  @override
-  String get shellOfficialChannelsTitle => '认准官方下载渠道';
-
-  @override
-  String get shellOfficialChannelsMessage =>
-      '建议从下方官方渠道下载 Birdcoder。第三方可按 AGPL-3.0 的条件再分发。使用第三方构建时，请核对来源、改动和校验和，警惕冒名网站和隐瞒改动的安装包。';
-
-  @override
-  String get shellOfficialDownloadSection => '官方下载渠道';
-
-  @override
-  String get shellOfficialGithubRepo => 'GitHub 仓库';
-
-  @override
-  String get shellOfficialWebsite => '官方网站';
-
-  @override
-  String shellOfficialAuthorSection(String author) {
-    return '作者本人主页 · $author';
-  }
-
-  @override
-  String get shellOfficialChannelsContinue => '我已了解，继续';
 
   @override
   String get shellUsagePrivacyNotice => '使用与隐私说明';

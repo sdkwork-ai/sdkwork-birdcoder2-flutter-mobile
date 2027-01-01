@@ -19976,6 +19976,91 @@ class L10nRu extends L10n {
   String get iamErrorVerificationUnavailable => 'Сервис кодов подтверждения временно недоступен. Попробуйте снова.';
 
   @override
+  String get iamLoginPhone => 'Вход по телефону';
+
+  @override
+  String get iamLoginEmail => 'Вход по почте';
+
+  @override
+  String get iamLoginPassword => 'Имя пользователя и пароль';
+
+  @override
+  String get iamLoginPasswordSubtitle => 'Введите имя пользователя и пароль для входа.';
+
+  @override
+  String get iamLoginPhoneSubtitle => 'Введите номер телефона для входа.';
+
+  @override
+  String get iamLoginEmailSubtitle => 'Введите адрес почты для входа.';
+
+  @override
+  String get iamLoginAgreement =>
+      'Я прочитал(а) и согласен(на) с Условиями использования и Политикой конфиденциальности Birdcoder.';
+
+  @override
+  String get iamLoginAgreementRequired => 'Сначала примите Условия использования и Политику конфиденциальности.';
+
+  @override
+  String get iamLoginAccountHint => 'Имя пользователя, почта или телефон';
+
+  @override
+  String get iamLoginPasswordHint => 'Введите пароль';
+
+  @override
+  String get iamLoginPhoneHint => 'Введите номер телефона';
+
+  @override
+  String get iamLoginEmailHint => 'Введите адрес почты';
+
+  @override
+  String get iamLoginCodeHint => 'Введите код подтверждения';
+
+  @override
+  String get iamLoginSubmit => 'Войти';
+
+  @override
+  String get iamLoginSendCode => 'Получить код';
+
+  @override
+  String get iamLoginResendCode => 'Отправить снова';
+
+  @override
+  String get iamLoginCodeSent => 'Код подтверждения отправлен';
+
+  @override
+  String get iamLoginCodeUnavailable => 'Для этого аккаунта вход по коду недоступен.';
+
+  @override
+  String get iamLoginAccountRequired => 'Введите аккаунт.';
+
+  @override
+  String get iamLoginPasswordRequired => 'Введите пароль.';
+
+  @override
+  String get iamLoginPhoneRequired => 'Введите номер телефона.';
+
+  @override
+  String get iamLoginEmailRequired => 'Введите адрес почты.';
+
+  @override
+  String get iamLoginShowPassword => 'Показать пароль';
+
+  @override
+  String get iamLoginHidePassword => 'Скрыть пароль';
+
+  @override
+  String get iamLoginForgotPassword => 'Забыли пароль?';
+
+  @override
+  String get iamLoginRegisterPrompt => 'Нет аккаунта? Зарегистрироваться';
+
+  @override
+  String get iamLoginPersonalChoice => 'Личный аккаунт';
+
+  @override
+  String get iamLoginEnterpriseChoice => 'Корпоративный аккаунт';
+
+  @override
   String get iosSaveToFiles => 'Сохранить в «Файлы»';
 
   @override
@@ -32601,30 +32686,6 @@ class L10nRu extends L10n {
 
   @override
   String get shellGetStarted => 'Начать';
-
-  @override
-  String get shellOfficialChannelsTitle => 'Скачивайте только из официальных источников';
-
-  @override
-  String get shellOfficialChannelsMessage =>
-      'Рекомендуем скачивать Birdcoder из официальных источников ниже. Третьи лица могут распространять Birdcoder на условиях AGPL-3.0. Проверяйте источник, изменения и контрольную сумму сторонних сборок. Остерегайтесь поддельных сайтов и скрытых изменений.';
-
-  @override
-  String get shellOfficialDownloadSection => 'Официальные каналы загрузки';
-
-  @override
-  String get shellOfficialGithubRepo => 'Репозиторий GitHub';
-
-  @override
-  String get shellOfficialWebsite => 'Официальный сайт';
-
-  @override
-  String shellOfficialAuthorSection(String author) {
-    return 'Страницы автора · $author';
-  }
-
-  @override
-  String get shellOfficialChannelsContinue => 'Понятно, продолжить';
 
   @override
   String get shellUsagePrivacyNotice => 'Использование и конфиденциальность';

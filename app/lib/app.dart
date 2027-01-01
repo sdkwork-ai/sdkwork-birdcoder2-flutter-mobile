@@ -46,8 +46,8 @@ import 'ui_config/ui_config_state.dart';
 import 'usage/usage_stats.dart';
 import 'remote/iam/iam_auth_gate.dart';
 
-/// Protects the product home with SDKWork IAM (onboarding runs before login so
-/// a confirmed session lands directly on the tabbar home).
+/// Protects the whole root with SDKWork IAM: the login screen is the first
+/// screen, and a confirmed session lands directly on the product home.
 Widget _iamProtectedHome(Widget home) => IamAuthGate(child: home);
 
 /// Unified theme-pack resolution across preview, `ui.json`, and user/plugin selection:

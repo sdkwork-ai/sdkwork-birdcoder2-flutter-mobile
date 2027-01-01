@@ -22,9 +22,9 @@
 #   --remote-chat                    separate remote-only app without phone control, overlays or APK installation
 #   --beta                           embed the beta channel token (internal builds only)
 #   --side                           test build that installs next to the released app
-#                                    (package ...dsh_app.test, named Birdcoder 测试, own data)
+#                                    (package <nativeAppId>.test, named Birdcoder 测试, own data)
 #   --run                            preview track that installs next to Birdcoder and updates
-#                                    only from its own feed (package ...dsh_app.run, named DSH Run)
+#                                    only from its own feed (package <nativeAppId>.run, named DSH Run)
 #   --no-star                        release without the star prompt
 #   --oem-domain <domain>            OEM binding domain (required in an OEM-hosting root;
 #                                    else SDKWORK_OEM_DOMAIN; never a binding-key alias)
@@ -230,7 +230,7 @@ elif ((side)); then
 else
   unset DSH_SIDE_BUILD DSH_RUN_BUILD
 fi
-echo "dsh-go $name ($code, $when) · $mode · ${flavors[*]}$( ((beta)) && echo ' · beta channel')$( ((side)) && echo ' · side (dsh_app.test)')$( ((run)) && echo ' · run (dsh_app.run)')$( ((star_on)) && echo ' · star prompt')"
+echo "dsh-go $name ($code, $when) · $mode · ${flavors[*]}$( ((beta)) && echo ' · beta channel')$( ((side)) && echo ' · side (.test)')$( ((run)) && echo ' · run (.run)')$( ((star_on)) && echo ' · star prompt')"
 if ((dry)); then
   if ((oem_active)); then
     node "$specs_root/tools/oem-build-context.mjs" --root "$ROOT" --oem-domain "$oem_domain_norm" --check \

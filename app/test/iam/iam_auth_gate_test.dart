@@ -9,6 +9,7 @@ import 'package:dsh_app/remote/iam/iam_auth_config.dart';
 import 'package:dsh_app/remote/iam/iam_auth_data_source.dart';
 import 'package:dsh_app/remote/iam/iam_auth_gate.dart';
 import 'package:dsh_app/remote/iam/iam_runtime.dart';
+import 'package:dsh_app/ui/theme/theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -53,10 +54,7 @@ const _messages = <String, String>{
 
 const _localPolicy = IamAuthRuntimePolicy(
   loginEntry: IamAuthLoginEntry(state: IamAuthLoginEntryState.local),
-  config: IamFlutterMobileAuthRuntimeConfig(
-    loginMethods: ['password'],
-    registerMethods: ['email', 'phone'],
-  ),
+  config: IamFlutterMobileAuthRuntimeConfig(loginMethods: ['password'], registerMethods: ['email', 'phone']),
 );
 
 class _FakeSource implements IamFlutterMobileAuthDataSource, IamFlutterMobileAuthExtendedDataSource {
@@ -64,6 +62,7 @@ class _FakeSource implements IamFlutterMobileAuthDataSource, IamFlutterMobileAut
 
   final IamRuntime runtime;
   IamFlutterMobileAuthSession? _session;
+  final List<String> requestedCodes = [];
 
   @override
   IamFlutterMobileAuthSession? get currentSession => _session;
@@ -114,15 +113,18 @@ class _FakeSource implements IamFlutterMobileAuthDataSource, IamFlutterMobileAut
     required String account,
     required String code,
     String? accountType,
-  }) {
-    throw UnsupportedError('code login is not offered');
+  }) async {
+    if (code != '123456') throw StateError('invalid code');
+    return _commit(_open(account));
   }
 
   @override
   Future<void> requestVerificationCode({
     required String account,
     required IamFlutterMobileVerificationScene scene,
-  }) async {}
+  }) async {
+    requestedCodes.add(account);
+  }
 
   @override
   Future<IamFlutterMobileAuthSession> selectLoginContext(Map<String, String> body) async => _session!;
@@ -140,8 +142,7 @@ class _FakeSource implements IamFlutterMobileAuthDataSource, IamFlutterMobileAut
   }
 }
 
-IamRuntime _runtime() =>
-    IamRuntime.create(read: (_) async => null, write: (_, _) async {}, delete: (_) async {});
+IamRuntime _runtime() => IamRuntime.create(read: (_) async => null, write: (_, _) async {}, delete: (_) async {});
 
 Widget _app(
   IamFlutterMobileAuthController controller, {
@@ -161,6 +162,7 @@ Widget _app(
         iamAuthRuntimePolicyProvider.overrideWith((ref) async => policy),
     ],
     child: MaterialApp(
+      theme: buildLightTheme(),
       home: IamAuthGate(
         child: Consumer(
           builder: (context, ref, _) => Scaffold(
@@ -169,10 +171,7 @@ Widget _app(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   const Text('tabbar'),
-                  TextButton(
-                    onPressed: () => ref.read(iamAuthControllerProvider)!.signOut(),
-                    child: const Text('退出'),
-                  ),
+                  TextButton(onPressed: () => ref.read(iamAuthControllerProvider)!.signOut(), child: const Text('退出')),
                 ],
               ),
             ),
@@ -183,8 +182,14 @@ Widget _app(
   );
 }
 
-IamFlutterMobileAuthController _controller(IamRuntime runtime) =>
-    IamFlutterMobileAuthController(service: IamFlutterMobileAuthService(dataSource: _FakeSource(runtime)));
+IamFlutterMobileAuthController _controller(IamRuntime runtime, {_FakeSource? source}) =>
+    IamFlutterMobileAuthController(service: IamFlutterMobileAuthService(dataSource: source ?? _FakeSource(runtime)));
+
+Future<void> _agree(WidgetTester tester) async {
+  await tester.ensureVisible(find.byType(Checkbox));
+  await tester.tap(find.byType(Checkbox));
+  await tester.pump();
+}
 
 void main() {
   testWidgets('the tabbar waits for the IAM password sign-in', (tester) async {
@@ -194,15 +199,24 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('tabbar'), findsNothing);
-    expect(find.text('登录'), findsWidgets);
+    expect(find.text('登录 Birdcoder'), findsOneWidget);
+    expect(find.text('登录后继续你的任务和对话。'), findsOneWidget);
+    expect(find.text('已阅读并同意 Birdcoder 的《服务协议》和《隐私政策》'), findsOneWidget);
 
     await tester.enterText(find.byType(TextField).at(0), 'alice@example.com');
     await tester.enterText(find.byType(TextField).at(1), 'secret');
     await tester.tap(find.widgetWithText(FilledButton, '登录'));
     await tester.pumpAndSettle();
+    // No session without consenting to the service agreement.
+    expect(find.text('请先阅读并同意服务协议和隐私政策'), findsOneWidget);
+    expect(find.text('tabbar'), findsNothing);
+
+    await _agree(tester);
+    await tester.tap(find.widgetWithText(FilledButton, '登录'));
+    await tester.pumpAndSettle();
 
     expect(find.text('tabbar'), findsOneWidget);
-    expect(find.text('登录'), findsNothing);
+    expect(find.text('登录 Birdcoder'), findsNothing);
   });
 
   testWidgets('registration signs in and lands on the tabbar', (tester) async {
@@ -211,7 +225,8 @@ void main() {
     await tester.pumpWidget(_app(controller, runtime: runtime));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('注册'));
+    await tester.ensureVisible(find.text('还没有账号？注册'));
+    await tester.tap(find.text('还没有账号？注册'));
     await tester.pumpAndSettle();
     expect(find.text('创建账号'), findsOneWidget);
 
@@ -232,6 +247,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).at(0), 'alice@example.com');
     await tester.enterText(find.byType(TextField).at(1), 'secret');
+    await _agree(tester);
     await tester.tap(find.widgetWithText(FilledButton, '登录'));
     await tester.pumpAndSettle();
     expect(find.text('tabbar'), findsOneWidget);
@@ -239,7 +255,82 @@ void main() {
     await tester.tap(find.text('退出'));
     await tester.pumpAndSettle();
     expect(find.text('tabbar'), findsNothing);
-    expect(find.text('登录'), findsWidgets);
+    expect(find.text('登录 Birdcoder'), findsOneWidget);
+  });
+
+  testWidgets('phone code login sends a code and signs in with it', (tester) async {
+    const policy = IamAuthRuntimePolicy(
+      loginEntry: IamAuthLoginEntry(state: IamAuthLoginEntryState.local),
+      config: IamFlutterMobileAuthRuntimeConfig(
+        loginMethods: ['phoneCode'],
+        verificationPolicy: IamFlutterMobileAuthVerificationPolicy(phoneCodeLoginEnabled: true),
+      ),
+    );
+    final runtime = _runtime();
+    final source = _FakeSource(runtime);
+    final controller = _controller(runtime, source: source);
+    await tester.pumpWidget(_app(controller, runtime: runtime, policy: policy));
+    await tester.pumpAndSettle();
+
+    expect(find.text('输入手机号完成登录'), findsOneWidget);
+    expect(find.byType(TextField), findsNWidgets(2));
+
+    await tester.enterText(find.byType(TextField).at(0), '13800138000');
+    await tester.tap(find.widgetWithText(TextButton, '获取验证码'));
+    await tester.pumpAndSettle();
+    expect(source.requestedCodes, ['13800138000']);
+    expect(find.text('验证码已发送'), findsOneWidget);
+    expect(find.text('重新发送'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField).at(1), '123456');
+    await _agree(tester);
+    await tester.tap(find.widgetWithText(FilledButton, '登录'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('tabbar'), findsOneWidget);
+  });
+
+  testWidgets('offers phone, email and username-password login icons', (tester) async {
+    const policy = IamAuthRuntimePolicy(
+      loginEntry: IamAuthLoginEntry(state: IamAuthLoginEntryState.local),
+      config: IamFlutterMobileAuthRuntimeConfig(
+        loginMethods: ['password', 'emailCode', 'phoneCode'],
+        verificationPolicy: IamFlutterMobileAuthVerificationPolicy(
+          emailCodeLoginEnabled: true,
+          phoneCodeLoginEnabled: true,
+        ),
+      ),
+    );
+    final runtime = _runtime();
+    final controller = _controller(runtime);
+    await tester.pumpWidget(_app(controller, runtime: runtime, policy: policy));
+    await tester.pumpAndSettle();
+
+    expect(find.text('手机号登录'), findsOneWidget);
+    expect(find.text('邮箱登录'), findsOneWidget);
+    expect(find.text('用户名密码登录'), findsOneWidget);
+    expect(find.byKey(const ValueKey('iam-method-phone')), findsOneWidget);
+    expect(find.byKey(const ValueKey('iam-method-email')), findsOneWidget);
+    expect(find.byKey(const ValueKey('iam-method-password')), findsOneWidget);
+    // Phone code is the first offered method.
+    expect(find.text('输入手机号完成登录'), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('iam-method-email')));
+    await tester.pumpAndSettle();
+    expect(find.text('输入邮箱完成登录'), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('iam-method-password')));
+    await tester.pumpAndSettle();
+    expect(find.text('输入用户名和密码完成登录'), findsOneWidget);
+    expect(find.byType(TextField), findsNWidgets(2));
+
+    await tester.enterText(find.byType(TextField).at(0), 'alice');
+    await tester.enterText(find.byType(TextField).at(1), 'secret');
+    await _agree(tester);
+    await tester.tap(find.widgetWithText(FilledButton, '登录'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('tabbar'), findsOneWidget);
   });
 
   testWidgets('a missing login entry shows unavailable without a credential form', (tester) async {
@@ -270,10 +361,7 @@ void main() {
         controller,
         runtime: runtime,
         policy: const IamAuthRuntimePolicy(
-          loginEntry: IamAuthLoginEntry(
-            state: IamAuthLoginEntryState.sso,
-            ssoLoginOrigin: 'https://sso.example.com',
-          ),
+          loginEntry: IamAuthLoginEntry(state: IamAuthLoginEntryState.sso, ssoLoginOrigin: 'https://sso.example.com'),
           config: IamFlutterMobileAuthRuntimeConfig(loginMethods: ['password']),
         ),
       ),
@@ -350,10 +438,7 @@ void main() {
   });
 
   test('missing or unknown login entry resolves to unavailable', () {
-    expect(
-      iamAuthRuntimePolicyFromMetadata(const {'auth': {}}).loginEntry.state,
-      IamAuthLoginEntryState.unavailable,
-    );
+    expect(iamAuthRuntimePolicyFromMetadata(const {'auth': {}}).loginEntry.state, IamAuthLoginEntryState.unavailable);
     expect(
       iamAuthRuntimePolicyFromMetadata(const {
         'auth': {
@@ -367,11 +452,7 @@ void main() {
   test('SSO login entry keeps its origin', () {
     final policy = iamAuthRuntimePolicyFromMetadata(const {
       'auth': {
-        'loginEntry': {
-          'state': 'SSO',
-          'ssoLoginOrigin': 'https://sso.example.com',
-          'ssoAuthorityId': 'authority-1',
-        },
+        'loginEntry': {'state': 'SSO', 'ssoLoginOrigin': 'https://sso.example.com', 'ssoAuthorityId': 'authority-1'},
       },
     });
     expect(policy.loginEntry.state, IamAuthLoginEntryState.sso);
@@ -409,9 +490,7 @@ void main() {
   test('credential-entry failures map stable server codes and detail', () {
     expect(
       iamAuthErrorText(
-        Exception(
-          'SDKWork request failed (401): {"detail":"invalid username or password","code":40101}',
-        ),
+        Exception('SDKWork request failed (401): {"detail":"invalid username or password","code":40101}'),
       ),
       '账号或密码不正确',
     );

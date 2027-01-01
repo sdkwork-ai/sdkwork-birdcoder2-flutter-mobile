@@ -19443,6 +19443,91 @@ class L10nEs extends L10n {
       'El servicio de códigos de verificación no está disponible temporalmente. Inténtalo de nuevo.';
 
   @override
+  String get iamLoginPhone => 'Iniciar sesión con teléfono';
+
+  @override
+  String get iamLoginEmail => 'Iniciar sesión con correo';
+
+  @override
+  String get iamLoginPassword => 'Usuario y contraseña';
+
+  @override
+  String get iamLoginPasswordSubtitle => 'Introduce tu usuario y contraseña para iniciar sesión.';
+
+  @override
+  String get iamLoginPhoneSubtitle => 'Introduce tu número de teléfono para iniciar sesión.';
+
+  @override
+  String get iamLoginEmailSubtitle => 'Introduce tu correo para iniciar sesión.';
+
+  @override
+  String get iamLoginAgreement =>
+      'He leído y acepto los Términos del servicio y la Política de privacidad de Birdcoder.';
+
+  @override
+  String get iamLoginAgreementRequired => 'Primero acepta los Términos del servicio y la Política de privacidad.';
+
+  @override
+  String get iamLoginAccountHint => 'Usuario, correo o teléfono';
+
+  @override
+  String get iamLoginPasswordHint => 'Introduce tu contraseña';
+
+  @override
+  String get iamLoginPhoneHint => 'Introduce tu número de teléfono';
+
+  @override
+  String get iamLoginEmailHint => 'Introduce tu correo';
+
+  @override
+  String get iamLoginCodeHint => 'Introduce el código de verificación';
+
+  @override
+  String get iamLoginSubmit => 'Iniciar sesión';
+
+  @override
+  String get iamLoginSendCode => 'Obtener código';
+
+  @override
+  String get iamLoginResendCode => 'Reenviar';
+
+  @override
+  String get iamLoginCodeSent => 'Código de verificación enviado';
+
+  @override
+  String get iamLoginCodeUnavailable => 'El inicio de sesión con código no está disponible para esta cuenta.';
+
+  @override
+  String get iamLoginAccountRequired => 'Introduce tu cuenta.';
+
+  @override
+  String get iamLoginPasswordRequired => 'Introduce tu contraseña.';
+
+  @override
+  String get iamLoginPhoneRequired => 'Introduce tu número de teléfono.';
+
+  @override
+  String get iamLoginEmailRequired => 'Introduce tu correo.';
+
+  @override
+  String get iamLoginShowPassword => 'Mostrar contraseña';
+
+  @override
+  String get iamLoginHidePassword => 'Ocultar contraseña';
+
+  @override
+  String get iamLoginForgotPassword => '¿Olvidaste tu contraseña?';
+
+  @override
+  String get iamLoginRegisterPrompt => '¿No tienes cuenta? Regístrate';
+
+  @override
+  String get iamLoginPersonalChoice => 'Cuenta personal';
+
+  @override
+  String get iamLoginEnterpriseChoice => 'Cuenta de empresa';
+
+  @override
   String get iosSaveToFiles => 'Guardar en Archivos';
 
   @override
@@ -31813,30 +31898,6 @@ class L10nEs extends L10n {
 
   @override
   String get shellGetStarted => 'Empezar';
-
-  @override
-  String get shellOfficialChannelsTitle => 'Descarga solo desde canales oficiales';
-
-  @override
-  String get shellOfficialChannelsMessage =>
-      'Recomendamos descargar Birdcoder desde los canales oficiales indicados abajo. Se permite la redistribución por terceros según las condiciones de AGPL-3.0. Comprueba el origen, los cambios y la suma de verificación de estas versiones. Ten cuidado con las suplantaciones y los cambios ocultos.';
-
-  @override
-  String get shellOfficialDownloadSection => 'Canales oficiales de descarga';
-
-  @override
-  String get shellOfficialGithubRepo => 'Repositorio de GitHub';
-
-  @override
-  String get shellOfficialWebsite => 'Sitio web oficial';
-
-  @override
-  String shellOfficialAuthorSection(String author) {
-    return 'Perfiles del autor · $author';
-  }
-
-  @override
-  String get shellOfficialChannelsContinue => 'Entendido, continuar';
 
   @override
   String get shellUsagePrivacyNotice => 'Aviso de uso y privacidad';

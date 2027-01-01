@@ -19210,6 +19210,90 @@ class L10nEn extends L10n {
   String get iamErrorVerificationUnavailable => 'Verification codes are temporarily unavailable. Try again.';
 
   @override
+  String get iamLoginPhone => 'Sign in with phone';
+
+  @override
+  String get iamLoginEmail => 'Sign in with email';
+
+  @override
+  String get iamLoginPassword => 'Username & password';
+
+  @override
+  String get iamLoginPasswordSubtitle => 'Enter your username and password to sign in.';
+
+  @override
+  String get iamLoginPhoneSubtitle => 'Enter your phone number to sign in.';
+
+  @override
+  String get iamLoginEmailSubtitle => 'Enter your email to sign in.';
+
+  @override
+  String get iamLoginAgreement => 'I have read and agree to Birdcoder\'s Terms of Service and Privacy Policy.';
+
+  @override
+  String get iamLoginAgreementRequired => 'Please read and agree to the Terms of Service and Privacy Policy first.';
+
+  @override
+  String get iamLoginAccountHint => 'Username, email, or phone';
+
+  @override
+  String get iamLoginPasswordHint => 'Enter your password';
+
+  @override
+  String get iamLoginPhoneHint => 'Enter your phone number';
+
+  @override
+  String get iamLoginEmailHint => 'Enter your email';
+
+  @override
+  String get iamLoginCodeHint => 'Enter the verification code';
+
+  @override
+  String get iamLoginSubmit => 'Sign in';
+
+  @override
+  String get iamLoginSendCode => 'Get code';
+
+  @override
+  String get iamLoginResendCode => 'Resend';
+
+  @override
+  String get iamLoginCodeSent => 'Verification code sent';
+
+  @override
+  String get iamLoginCodeUnavailable => 'Verification code sign-in is not available for this account.';
+
+  @override
+  String get iamLoginAccountRequired => 'Enter your account.';
+
+  @override
+  String get iamLoginPasswordRequired => 'Enter your password.';
+
+  @override
+  String get iamLoginPhoneRequired => 'Enter your phone number.';
+
+  @override
+  String get iamLoginEmailRequired => 'Enter your email.';
+
+  @override
+  String get iamLoginShowPassword => 'Show password';
+
+  @override
+  String get iamLoginHidePassword => 'Hide password';
+
+  @override
+  String get iamLoginForgotPassword => 'Forgot password?';
+
+  @override
+  String get iamLoginRegisterPrompt => 'No account yet? Sign up';
+
+  @override
+  String get iamLoginPersonalChoice => 'Personal';
+
+  @override
+  String get iamLoginEnterpriseChoice => 'Enterprise';
+
+  @override
   String get iosSaveToFiles => 'Save to Files';
 
   @override
@@ -31396,30 +31480,6 @@ class L10nEn extends L10n {
 
   @override
   String get shellGetStarted => 'Start';
-
-  @override
-  String get shellOfficialChannelsTitle => 'Download only from official channels';
-
-  @override
-  String get shellOfficialChannelsMessage =>
-      'We recommend the official Birdcoder channels below. Third parties may redistribute Birdcoder under the terms of AGPL-3.0. Check the source, changes and checksum of third-party builds. Watch for impersonation and undisclosed changes.';
-
-  @override
-  String get shellOfficialDownloadSection => 'Official download channels';
-
-  @override
-  String get shellOfficialGithubRepo => 'GitHub repository';
-
-  @override
-  String get shellOfficialWebsite => 'Official website';
-
-  @override
-  String shellOfficialAuthorSection(String author) {
-    return 'Author profiles · $author';
-  }
-
-  @override
-  String get shellOfficialChannelsContinue => 'I understand, continue';
 
   @override
   String get shellUsagePrivacyNotice => 'Use and privacy notice';

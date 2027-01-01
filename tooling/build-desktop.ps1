@@ -74,8 +74,37 @@ if (Test-Path -LiteralPath $release) {
 Push-Location $app
 try {
   & (Join-Path $PSScriptRoot 'desktop/prepare-plugins.ps1') -Flutter $Flutter -App $app
-  & $Flutter @buildArgs
-  if ($LASTEXITCODE -ne 0) { throw 'flutter build windows failed' }
+  # Unregistered Visual Studio Build Tools: when DSH_VSWHERE_SHIM names a machine-local
+  # toolchain shim root, expose it as PROGRAMFILES(X86) for the flutter child only so its
+  # Visual Studio probe finds the existing toolchain (its cmake.exe wrapper supplies the
+  # generator instance), and add the shim's atl-compat headers through the CL variable
+  # when the toolset lacks the ATL component (MSBuild overrides INCLUDE, not CL). Both
+  # values are restored right after, so the Inno Setup lookup below still sees the real
+  # Program Files (x86).
+  $vsShim = $env:DSH_VSWHERE_SHIM
+  $shimActive = $vsShim -and (Test-Path -LiteralPath (Join-Path $vsShim 'Microsoft Visual Studio/Installer/vswhere.exe'))
+  $prevX86 = $null
+  $prevCl = $null
+  $clChanged = $false
+  if ($shimActive) {
+    $prevX86 = [Environment]::GetEnvironmentVariable('PROGRAMFILES(X86)', 'Process')
+    [Environment]::SetEnvironmentVariable('PROGRAMFILES(X86)', $vsShim, 'Process')
+    $atlCompat = Join-Path $vsShim 'atl-compat'
+    if (Test-Path -LiteralPath (Join-Path $atlCompat 'atlstr.h')) {
+      $prevCl = [Environment]::GetEnvironmentVariable('CL', 'Process')
+      $cl = "/I`"$atlCompat`""
+      if ($prevCl) { $cl = "$cl $prevCl" }
+      [Environment]::SetEnvironmentVariable('CL', $cl, 'Process')
+      $clChanged = $true
+    }
+  }
+  try {
+    & $Flutter @buildArgs
+    if ($LASTEXITCODE -ne 0) { throw 'flutter build windows failed' }
+  } finally {
+    if ($shimActive) { [Environment]::SetEnvironmentVariable('PROGRAMFILES(X86)', $prevX86, 'Process') }
+    if ($clChanged) { [Environment]::SetEnvironmentVariable('CL', $prevCl, 'Process') }
+  }
 } finally { Pop-Location }
 
 $cache = Join-Path $repo 'tooling/.node-cache'

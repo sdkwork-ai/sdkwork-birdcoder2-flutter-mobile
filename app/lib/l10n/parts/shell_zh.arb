@@ -65,20 +65,6 @@
   "shellEngineLogs": "引擎日志",
   "shellWelcomeMessage": "把 DeepSeek 智能体\n装进口袋",
   "shellGetStarted": "开始",
-  "shellOfficialChannelsTitle": "认准官方下载渠道",
-  "shellOfficialChannelsMessage": "建议从下方官方渠道下载 Birdcoder。第三方可按 AGPL-3.0 的条件再分发。使用第三方构建时，请核对来源、改动和校验和，警惕冒名网站和隐瞒改动的安装包。",
-  "shellOfficialDownloadSection": "官方下载渠道",
-  "shellOfficialGithubRepo": "GitHub 仓库",
-  "shellOfficialWebsite": "官方网站",
-  "shellOfficialAuthorSection": "作者本人主页 · {author}",
-  "@shellOfficialAuthorSection": {
-    "placeholders": {
-      "author": {
-        "type": "String"
-      }
-    }
-  },
-  "shellOfficialChannelsContinue": "我已了解，继续",
   "shellUsagePrivacyNotice": "使用与隐私说明",
   "shellUsageTermsTitle": "开源许可与使用",
   "shellUsageTermsBody": "Birdcoder 是基于 DeepSeek Harness 的非官方开源应用（AGPL-3.0）。你所选的模型、远程主机和插件适用各自条款。",

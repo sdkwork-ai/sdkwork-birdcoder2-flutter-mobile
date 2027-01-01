@@ -38,25 +38,67 @@ val variantSuffix = when {
     sideBuild -> ".test"
     else -> ""
 } + if (remoteChat) ".chat" else ""
-// Static shortcuts name their target package literally; side/run
-// resources get a copy naming their own, and run builds also get a distinct
-// warm amber adaptive-icon background (registered further down).
+
+// Installed identity (OEM_NATIVE_IDENTITY_SPEC.md §5): the generated OEM build record is the
+// authority; a local build without it derives from the catalog default binding's primaryDomain
+// with the same rule (reverse labels, drop '-', prefix a digit-leading label with 'x').
+fun deriveNativeAppId(domain: String): String {
+    val labels = domain.trim().lowercase().split('.').filter { it.isNotEmpty() }
+    check(labels.size >= 2) { "OEM domain '$domain' must be a DNS hostname to derive a native application id" }
+    val id = labels.reversed().joinToString(".") { label ->
+        val compact = label.replace("-", "")
+        check(compact.isNotEmpty() && compact.all { it.isLetterOrDigit() }) {
+            "OEM domain '$domain' has a label without an alphanumeric character"
+        }
+        if (compact.first().isDigit()) "x$compact" else compact
+    }
+    check(id.length <= 50) { "Derived native application id $id exceeds 50 characters" }
+    return id
+}
+
+fun oemNativeAppId(): String {
+    val repoRoot = rootProject.projectDir.resolve("../..").normalize()
+    val record = repoRoot.resolve("app/assets/sdkwork/oem-build-record.json")
+    if (record.isFile) {
+        val match = Regex("\"nativeAppId\"\\s*:\\s*\"([^\"]+)\"").find(record.readText())
+        if (match != null) return match.groupValues[1]
+    }
+    val catalogFile = repoRoot.resolve("etc/oem/oem.catalog.json")
+    check(catalogFile.isFile) { "OEM catalog missing: ${catalogFile.path}" }
+    val catalog = catalogFile.readText()
+    val defaultKey = Regex("\"default\"\\s*:\\s*\"([^\"]+)\"").find(catalog)?.groupValues?.get(1)
+        ?: error("OEM catalog declares no default binding")
+    val bindingPath = Regex("\"$defaultKey\"\\s*:\\s*\\{[^}]*?\"binding\"\\s*:\\s*\"([^\"]+)\"")
+        .find(catalog)?.groupValues?.get(1) ?: "$defaultKey/oem.json"
+    val bindingFile = repoRoot.resolve("etc/oem/$bindingPath")
+    check(bindingFile.isFile) { "OEM binding missing: ${bindingFile.path}" }
+    val domain = Regex("\"primaryDomain\"\\s*:\\s*\"([^\"]+)\"").find(bindingFile.readText())?.groupValues?.get(1)
+        ?: error("OEM binding $bindingPath declares no brand.primaryDomain")
+    return deriveNativeAppId(domain)
+}
+
+val nativeAppId = oemNativeAppId()
+
+// Static shortcuts name their target package literally; every variant's copy is retargeted to
+// the derived application id plus its suffix, and run builds also get a distinct warm amber
+// adaptive-icon background (registered further down).
 abstract class VariantResources : DefaultTask() {
     @get:InputFile abstract val sourceShortcuts: RegularFileProperty
+    @get:Input abstract val applicationId: Property<String>
     @get:Input abstract val suffix: Property<String>
     @get:Input abstract val generateRunIconBackground: Property<Boolean>
     @get:OutputDirectory abstract val outputDir: DirectoryProperty
 
     @TaskAction
     fun write() {
-        val main = "android:targetPackage=\"io.github.ccch1mneyyy.dsh_app\""
-        val text = sourceShortcuts.get().asFile.readText()
-        check(main in text) { "shortcuts.xml no longer names the package as $main" }
+        val source = sourceShortcuts.get().asFile.readText()
+        val targetPackage = Regex("android:targetPackage=\"[^\"]*\"")
+        check(targetPackage.containsMatchIn(source)) { "shortcuts.xml has no android:targetPackage attribute to retarget" }
         val root = outputDir.get().asFile
         val xmlDir = root.resolve("xml")
         xmlDir.mkdirs()
         xmlDir.resolve("shortcuts.xml").writeText(
-            text.replace(main, "android:targetPackage=\"io.github.ccch1mneyyy.dsh_app${suffix.get()}\""))
+            source.replace(targetPackage, "android:targetPackage=\"${applicationId.get()}${suffix.get()}\""))
         if (generateRunIconBackground.get()) {
             val drawableDir = root.resolve("drawable")
             drawableDir.mkdirs()
@@ -130,7 +172,8 @@ android {
         testInstrumentationRunner = "android.test.InstrumentationTestRunner"
         buildConfigField("boolean", "DSH_REMOTE_ONLY", remoteOnly.toString())
         buildConfigField("boolean", "DSH_REMOTE_CHAT", remoteChat.toString())
-        applicationId = "io.github.ccch1mneyyy.dsh_app"
+        // Install/store identity, independent of `namespace` (the Kotlin package above).
+        applicationId = nativeAppId
         if (variantSuffix.isNotEmpty()) applicationIdSuffix = variantSuffix
         manifestPlaceholders["appLabel"] = when {
             remoteChat -> "Birdcoder Chat"
@@ -306,6 +349,7 @@ dependencies {
 if (variantSuffix.isNotEmpty()) {
     val variantResources = tasks.register<VariantResources>("variantResources") {
         sourceShortcuts.set(file("src/main/res/xml/shortcuts.xml"))
+        applicationId.set(nativeAppId)
         suffix.set(variantSuffix)
         generateRunIconBackground.set(runBuild)
         outputDir.set(layout.buildDirectory.dir(if (runBuild) "generated/run-res" else "generated/side-res"))

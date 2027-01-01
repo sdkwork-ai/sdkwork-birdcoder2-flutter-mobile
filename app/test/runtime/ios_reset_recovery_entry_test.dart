@@ -57,7 +57,6 @@ Future<void> showScreen(WidgetTester tester, RecordingLocalRuntime runtime, Stri
       prefs: const OnboardingPrefs(
         loaded: true,
         welcomeSeen: true,
-        officialChannelsSeen: true,
         keySkipped: true,
         localDeclined: true,
       ),

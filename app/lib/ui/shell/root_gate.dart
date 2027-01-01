@@ -31,6 +31,7 @@ import '../../usage/usage_stats.dart';
 import '../common/usage_privacy_notice.dart';
 import '../onboarding/onboarding_flow.dart';
 import '../onboarding/setup_progress.dart';
+import '../remote/remote_auto_connect.dart';
 import '../remote/remote_screen.dart';
 import '../theme/theme.dart';
 import '../web/mode_home.dart';
@@ -40,10 +41,7 @@ import 'usage_upgrade_notice.dart';
 /// Where a launch should start, given what is installed and configured.
 ///
 /// - Truly fresh install (nothing installed, not declined, no resumed setup,
-///   and welcome unseen) → welcome, followed by the official-channels notice.
-/// - Official-channels notice unseen (fresh install after welcome, or an
-///   existing install launching after upgrading to this release), unless an
-///   unpack is already underway → official channels notice.
+///   and welcome unseen) → welcome.
 /// - First run on this phone, set up while the runtime unpacked
 ///   ([OnboardingPrefs.setupStep]) and not over yet → back to that page; the
 ///   connection page only while nothing is connected, the waiting page only
@@ -74,9 +72,6 @@ OnboardingStep? initialOnboardingStep({
   final freshWelcome =
       needsRuntime && !prefs.localDeclined && prefs.setupStep == null && runtimeStepAsks(status) && !prefs.welcomeSeen;
   if (freshWelcome) return OnboardingStep.welcome;
-  if (!prefs.officialChannelsSeen && status.phase != RuntimePhase.installing) {
-    return OnboardingStep.officialChannels;
-  }
   // Only a first install (nothing older to upgrade) that was not given up for
   // a remote host.
   if (prefs.setupStep case final resume?
@@ -116,9 +111,9 @@ class RootGate extends ConsumerStatefulWidget {
   @visibleForTesting
   final Widget? home;
 
-  /// Wraps the product home only (for example the SDKWork IAM login gate), so
-  /// onboarding / runtime setup runs before login and a confirmed session lands
-  /// directly on the tabbar home without another intermediate page.
+  /// Wraps the whole root (for example the SDKWork IAM login gate): when set,
+  /// the login screen is the first screen and the product home mounts directly
+  /// once a confirmed session exists, with no onboarding pages in between.
   final Widget Function(Widget home)? gate;
 
   @override
@@ -179,26 +174,6 @@ class _RootGateState extends ConsumerState<RootGate> {
       _setupUsage = null;
     }
     setState(() => _step = step);
-  }
-
-  void _afterOfficialChannels() {
-    unawaited(_prefs.markOfficialChannelsSeen());
-    final settings = ref.read(settingsProvider);
-    final status = ref.read(localRuntimeProvider).status;
-    final prefs = ref.read(onboardingPrefsProvider).copyWith(officialChannelsSeen: true);
-    _chooseRuntime = runtimeStepAsks(status);
-    final next = initialOnboardingStep(
-      status: status,
-      hasApiKey: settings.hasApiKey,
-      hasCustomProvider: settings.customProviderIds.isNotEmpty,
-      prefs: prefs,
-    );
-    if (_chooseRuntime && next != null) ref.read(localFootprintProvider);
-    if (next == null) {
-      ref.read(launchNoticeShownProvider.notifier).set(true);
-    }
-    _goTo(next);
-    if (prefs.setupStep != null) _resumeBeside(prefs.setupStep, status);
   }
 
   void _afterRuntime() {
@@ -410,12 +385,17 @@ class _RootGateState extends ConsumerState<RootGate> {
     // the runtime doesn't open on 本机 for a frame before its remote host.
     ref.read(activeHostProvider);
 
+    // The gate (SDKWork IAM login) owns the first screen: onboarding is skipped
+    // and a confirmed session lands directly on the product home.
+    final gated = widget.gate != null;
+
     // Mobile-only runtime, bundled-skill, rootfs, and OHOS restoration hooks.
     if (!isDesktop && !remoteOnly) {
       // "重置运行环境" sends the user back through setup; 「卸载运行环境」
       // (localDeclined) stays home.
       ref.listen(localRuntimeProvider.select((s) => s.status.phase), (prev, next) {
-        if (_decided &&
+        if (!gated &&
+            _decided &&
             _step == null &&
             next == RuntimePhase.notInstalled &&
             prev != RuntimePhase.notInstalled &&
@@ -462,8 +442,9 @@ class _RootGateState extends ConsumerState<RootGate> {
     final OnboardingPrefs? onboardingPrefs = !_decided && loaded ? ref.read(onboardingPrefsProvider) : null;
     final pendingStep = _decided
         ? _step
-        : (loaded && !isDesktop
-              ? () {
+        : (gated || isDesktop || !loaded
+              ? null
+              : () {
                   final settings = ref.read(settingsProvider);
                   return initialOnboardingStep(
                     status: runtimeStatus!,
@@ -471,8 +452,7 @@ class _RootGateState extends ConsumerState<RootGate> {
                     hasCustomProvider: settings.customProviderIds.isNotEmpty,
                     prefs: onboardingPrefs!,
                   );
-                }()
-              : null);
+                }());
     final waitingUiMode = pendingStep == null && !uiModeLoaded;
     if (!loaded || waitingUiMode) {
       StartupTrace.mark(
@@ -489,17 +469,17 @@ class _RootGateState extends ConsumerState<RootGate> {
       if (!_decided) {
         _decided = true;
         _step = pendingStep;
-        _chooseRuntime = !isDesktop && runtimeStepAsks(runtimeStatus!);
-        // The choice shows what installing costs: read it before it opens.
-        if (_chooseRuntime && _step != null) ref.read(localFootprintProvider);
-        if (!isDesktop && _step != OnboardingStep.officialChannels) {
-          _resumeBeside(onboardingPrefs!.setupStep, runtimeStatus!);
+        if (!gated) {
+          _chooseRuntime = !isDesktop && runtimeStepAsks(runtimeStatus!);
+          // The choice shows what installing costs: read it before it opens.
+          if (_chooseRuntime && _step != null) ref.read(localFootprintProvider);
+          if (!isDesktop) _resumeBeside(onboardingPrefs!.setupStep, runtimeStatus!);
         }
       }
       // A computer's first run is the desktop frame's own, inside its window (desktop_frame.dart).
-      if (_step case final step?) {
+      if (!gated && _step != null) {
         child = OnboardingFlow(
-          step: step,
+          step: _step!,
           chooseRuntime: _chooseRuntime,
           beside: _beside,
           onLocal: _chooseRuntime ? _chooseLocal : null,
@@ -512,19 +492,17 @@ class _RootGateState extends ConsumerState<RootGate> {
           onWelcomeDone: () {
             unawaited(ref.read(onboardingPrefsProvider.notifier).markWelcomeSeen());
             _chooseRuntime = runtimeStepAsks(ref.read(localRuntimeProvider).status);
-            final seen = ref.read(onboardingPrefsProvider).officialChannelsSeen;
-            _goTo(seen ? OnboardingStep.runtime : OnboardingStep.officialChannels);
+            _goTo(OnboardingStep.runtime);
           },
-          onOfficialChannelsDone: _afterOfficialChannels,
           onRuntimeDone: _afterRuntime,
           onKeyDone: _afterKey,
         );
-      } else if (remoteOnly && ref.watch(activeHostProvider.select((host) => host.isLocal))) {
+      } else if (!gated && remoteOnly && ref.watch(activeHostProvider.select((host) => host.isLocal))) {
         // No selected host (also after sign-out or removal). Preserve the
         // full build's onboarding choices in case it is installed again.
         child = const RemoteScreen();
       } else {
-        if (!isDesktop && !remoteOnly && !_autoStartDone) {
+        if (!gated && !isDesktop && !remoteOnly && !_autoStartDone) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (mounted) unawaited(_maybeAutoStart());
           });
@@ -532,7 +510,7 @@ class _RootGateState extends ConsumerState<RootGate> {
         // The native shell or the web page, by 界面 (ui_mode_state.dart); an
         // install from before usage statistics is told about them there, once.
         final home = widget.home ?? const ModeHome();
-        child = UsageUpgradeNotice(child: widget.home == null && widget.gate != null ? widget.gate!(home) : home);
+        child = UsageUpgradeNotice(child: gated ? RemoteAutoConnect(child: home) : home);
       }
     }
     if (child is! _Splash && !_launchReady) {
@@ -545,7 +523,7 @@ class _RootGateState extends ConsumerState<RootGate> {
         launch.ready();
       });
     }
-    return AnimatedSwitcher(
+    final switcher = AnimatedSwitcher(
       duration: AppMotion.of(context, AppMotion.page),
       switchInCurve: AppMotion.enter,
       switchOutCurve: AppMotion.exit,
@@ -554,6 +532,9 @@ class _RootGateState extends ConsumerState<RootGate> {
         child: child,
       ),
     );
+    // Above the switcher, so the login gate keeps its state across the
+    // splash → home change.
+    return gated ? widget.gate!(switcher) : switcher;
   }
 }
 

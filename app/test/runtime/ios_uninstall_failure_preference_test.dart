@@ -39,7 +39,6 @@ void main() {
             prefs: OnboardingPrefs(
               loaded: true,
               welcomeSeen: true,
-              officialChannelsSeen: true,
               localDeclined: declined,
             ),
             overrides: [

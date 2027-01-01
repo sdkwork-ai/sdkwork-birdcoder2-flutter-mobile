@@ -112,9 +112,9 @@ flowchart TB
 ```text
 app/lib/main.dart (帧探针 -> preloadFirstFrame 并行加载语言/LaunchController/LocalPaths/后端 -> Feel.load -> 注册许可与 tavernPageLink -> 唯一 ProviderScope)
   -> app/lib/app.dart (唯一 MaterialApp; _themesFor 缓存 7 键; 首帧后预热 DistortionWave/MetalShader; RootGate(gate: IamAuthGate))
-  -> app/lib/ui/shell/root_gate.dart (initialOnboardingStep() 单一判据: 本机并行解压 / 远程主机 / 酒馆零运行时；gate 只包产品首页)
+  -> app/lib/ui/shell/root_gate.dart (initialOnboardingStep() 单一判据: 本机并行解压 / 远程主机 / 酒馆零运行时；gate 包住整棵根，生产构建跳过 onboarding)
   -> app/lib/remote/iam/iam_auth_gate.dart (SDKWork IAM 登录/注册/找回/上下文选择；runtime 元数据决定 loginEntry 与账号范围；会话刷新)
-       └─ 登录成功直接挂载 app/lib/ui/web/mode_home.dart -> MainTabBar 四 Tab (任务 / 定时任务 / 发现 / 我的)
+       └─ 登录成功直接挂载 app/lib/ui/remote/remote_auto_connect.dart -> app/lib/ui/web/mode_home.dart -> MainTabBar 四 Tab (任务 / 定时任务 / 发现 / 我的)
   -> app/lib/ui/web/mode_home.dart + app/lib/ui/modes/mode_switch.dart (ModeLaunch 三模式: 工作 / 伙伴 / 酒馆)
        ├─ 工作默认首页: HomeShell (ChatScreen + SessionsDrawer + QuickPanel + SystemEntryHost/LinkHost) 或 WebHome (官方 Web)
        └─ 伙伴 / 酒馆: 通过 DistortionWaveRoute 推在首页之上，返回总是落回工作首页

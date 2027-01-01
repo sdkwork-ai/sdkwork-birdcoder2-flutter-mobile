@@ -18389,6 +18389,90 @@ class L10nKo extends L10n {
   String get iamErrorVerificationUnavailable => '인증 코드 서비스를 일시적으로 사용할 수 없습니다. 다시 시도하세요.';
 
   @override
+  String get iamLoginPhone => '휴대폰 번호로 로그인';
+
+  @override
+  String get iamLoginEmail => '이메일로 로그인';
+
+  @override
+  String get iamLoginPassword => '아이디·비밀번호 로그인';
+
+  @override
+  String get iamLoginPasswordSubtitle => '아이디와 비밀번호를 입력해 로그인하세요.';
+
+  @override
+  String get iamLoginPhoneSubtitle => '휴대폰 번호를 입력해 로그인하세요.';
+
+  @override
+  String get iamLoginEmailSubtitle => '이메일을 입력해 로그인하세요.';
+
+  @override
+  String get iamLoginAgreement => 'Birdcoder의 서비스 약관 및 개인정보 처리방침을 읽고 동의합니다.';
+
+  @override
+  String get iamLoginAgreementRequired => '먼저 서비스 약관 및 개인정보 처리방침에 동의해 주세요.';
+
+  @override
+  String get iamLoginAccountHint => '아이디, 이메일 또는 휴대폰 번호';
+
+  @override
+  String get iamLoginPasswordHint => '비밀번호를 입력하세요';
+
+  @override
+  String get iamLoginPhoneHint => '휴대폰 번호를 입력하세요';
+
+  @override
+  String get iamLoginEmailHint => '이메일을 입력하세요';
+
+  @override
+  String get iamLoginCodeHint => '인증번호를 입력하세요';
+
+  @override
+  String get iamLoginSubmit => '로그인';
+
+  @override
+  String get iamLoginSendCode => '인증번호 받기';
+
+  @override
+  String get iamLoginResendCode => '다시 보내기';
+
+  @override
+  String get iamLoginCodeSent => '인증번호를 보냈습니다';
+
+  @override
+  String get iamLoginCodeUnavailable => '이 계정은 인증번호 로그인을 사용할 수 없습니다.';
+
+  @override
+  String get iamLoginAccountRequired => '계정을 입력하세요.';
+
+  @override
+  String get iamLoginPasswordRequired => '비밀번호를 입력하세요.';
+
+  @override
+  String get iamLoginPhoneRequired => '휴대폰 번호를 입력하세요.';
+
+  @override
+  String get iamLoginEmailRequired => '이메일을 입력하세요.';
+
+  @override
+  String get iamLoginShowPassword => '비밀번호 표시';
+
+  @override
+  String get iamLoginHidePassword => '비밀번호 숨기기';
+
+  @override
+  String get iamLoginForgotPassword => '비밀번호를 잊으셨나요?';
+
+  @override
+  String get iamLoginRegisterPrompt => '계정이 없으신가요? 가입하기';
+
+  @override
+  String get iamLoginPersonalChoice => '개인 계정';
+
+  @override
+  String get iamLoginEnterpriseChoice => '기업 계정';
+
+  @override
   String get iosSaveToFiles => '\'파일\'에 저장';
 
   @override
@@ -30051,30 +30135,6 @@ class L10nKo extends L10n {
 
   @override
   String get shellGetStarted => '시작하기';
-
-  @override
-  String get shellOfficialChannelsTitle => '공식 다운로드 경로를 확인하세요';
-
-  @override
-  String get shellOfficialChannelsMessage =>
-      '아래 공식 채널에서 Birdcoder를 받는 것을 권장합니다. 제3자도 AGPL-3.0 조건에 따라 재배포할 수 있습니다. 제3자 빌드의 출처, 변경 사항과 체크섬을 확인하고 사칭 사이트와 공개되지 않은 변경 사항에 주의하세요.';
-
-  @override
-  String get shellOfficialDownloadSection => '공식 다운로드 경로';
-
-  @override
-  String get shellOfficialGithubRepo => 'GitHub 저장소';
-
-  @override
-  String get shellOfficialWebsite => '공식 웹사이트';
-
-  @override
-  String shellOfficialAuthorSection(String author) {
-    return '개발자 공식 프로필 · $author';
-  }
-
-  @override
-  String get shellOfficialChannelsContinue => '확인했어요, 계속';
 
   @override
   String get shellUsagePrivacyNotice => '이용 및 개인정보 안내';

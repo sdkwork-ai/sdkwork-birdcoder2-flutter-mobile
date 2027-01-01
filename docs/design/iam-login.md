@@ -1,9 +1,11 @@
 # SDKWork IAM 登录与注册
 
 产品首页（四 Tab：`RootGate` → `ModeHome` → `HomeShell(tabs:)`）由 SDKWork IAM
-登录门保护：首次安装先完成运行环境设置（本机解压/密钥等），之后进入 IAM 登录；
-**登录验证成功后直接进入四 Tab 首页**（任务 / 定时任务 / 发现 / 我的），不再经过中间页。
-已设置好的设备启动后直接停在 IAM 登录门，登录后直达四 Tab 首页。
+登录门保护：**IAM 登录验证界面是默认首屏**，不经过运行环境设置、官方下载渠道提示等
+引导页；**登录验证成功后直接进入四 Tab 首页**（任务 / 定时任务 / 发现 / 我的）。
+已登录设备启动后直接停在 IAM 登录门，登录后直达四 Tab 首页，并由
+`RemoteAutoConnect` 按 SDKWork IAM 设备授权目录（`api.birdcoder.com`）自动选择在线的
+ds-harness-remote 主机建立连接，无需扫码配对。
 
 规范依据：`sdkwork-specs` 的 `IAM_LOGIN_INTEGRATION_SPEC.md`、`IAM_SSO_SPEC.md`、
 `IAM_SPEC.md`、`APP_SDK_INTEGRATION_SPEC.md`、`APP_ACCESS_TOKEN_SPEC.md`、
@@ -14,16 +16,16 @@
 ```text
 MaterialApp.home
   └─ RootGate                       app/lib/ui/shell/root_gate.dart
-       ├─ OnboardingFlow            首次安装：运行环境设置
-       └─ gate(ModeHome)            app/lib/app.dart 传入 IamAuthGate
+       └─ gate(...)                 app/lib/app.dart 传入 IamAuthGate（包住整棵根）
             └─ IamAuthGate          app/lib/remote/iam/iam_auth_gate.dart
                  ├─ IamAuthSplash   运行时/策略/文案未就绪
                  ├─ IamAuthNotice   登录入口 UNAVAILABLE / SSO / 读取失败重试
-                 ├─ IamFlutterMobileAuthScreen          登录（IAM 包自有 UI）
+                 ├─ IamLoginScreen                      登录（应用自有移动端布局）
                  │    ├─ 忘记密码 → IamFlutterMobileAuthForgotPasswordScreen
                  │    ├─ 注册     → IamFlutterMobileAuthRegisterScreen
                  │    └─ 上下文选择 → IamFlutterMobileAuthContextSelectionScreen
-                 └─ ModeHome       仅有完整双 token 会话时才渲染（四 Tab 首页）
+                 └─ RemoteAutoConnect → ModeHome       仅有完整双 token 会话时才渲染
+                      └─ ModeHome  四 Tab 首页（ui/remote/remote_auto_connect.dart）
 ```
 
 - 登录态来自 `IamRuntime.contextStore` 与 `IamFlutterMobileAuthController`，不来自缓存的
@@ -31,9 +33,24 @@ MaterialApp.home
 - 启动时 `IamRuntime.initialize()` 先写入本次构建的公共 `Access-Token`，再恢复并校验
   持久化会话（`auth/sessions/current`）。不完整、被撤销、离线或格式错误的会话一律清除
   并回到匿名态。
-- 首次安装的运行环境设置不属于受保护产品数据，因此位于登录门前；登录成功后 IAM 门
-  直接挂载 `ModeHome`，不再插入运行环境设置。
+- 有 `gate` 的根（生产构建）跳过全部 onboarding 页面：登录门前不插入运行环境设置或
+  官方下载渠道提示页，登录成功后 IAM 门直接挂载 `ModeHome`。
+- 登录后 `RemoteAutoConnect` 监听 `relayAccountProvider`：IAM 会话经
+  `syncIamRemoteSession` 注册设备并拉取设备目录（`api.birdcoder.com`，app-api 设备
+  授权），自动把首个在线且身份键可信的远程主机设为活动主机并连接；首次连接自动固定
+  目录返回的指纹，`keyChanged` 的主机永不自动信任，已选主机仍在目录中时保持不变。
 - `IamAuthGate` 也包住网页模式：两种界面都必须先通过 IAM。
+- 登录表单由 `app/lib/remote/iam/iam_login_screen.dart` 的 `IamLoginScreen` 渲染（iOS /
+  Android / 鸿蒙共用同一 Flutter 界面），替代 IAM 包的通用 `IamFlutterMobileAuthScreen`：
+  - 品牌区（`BrandMark` + `iamLoginTitle` / `iamLoginSubtitle`）；
+  - 登录方式图标行：手机号验证码、邮箱验证码、用户名密码（`Icons.password_rounded`），
+    只列出 runtime/verification policy 开启的方式；只开启一种时不显示图标行；
+  - 圆角输入框 + 验证码后缀「获取验证码 / 重新发送」+ 密码可见性切换；
+  - 服务协议勾选（`iamLoginAgreement`，未勾选提交时提示 `iamLoginAgreementRequired` 且
+    不发起登录）；主按钮 `iamLoginSubmit`；忘记密码与注册入口按策略显示；
+  - 文案全部来自应用 l10n 的 `iamLogin*` / `iamError*`；控制器、策略、登录上下文挑战、
+    注册 / 忘记密码 / 上下文选择路由仍由 IAM 包承担；手机号或邮箱验证码登录调用
+    `signInWithCode`，用户名密码登录调用 `signIn`。
 
 ## 2. 登录入口与账号范围策略
 
@@ -132,8 +149,9 @@ build context 与 access-token hook。`flutter run` 时手动带
 python3 app/tool/l10n_merge.py --check
 ```
 
-- `iam_auth_gate_test.dart`：未登录不出现产品；密码登录直接进入产品；注册成功后进入
-  产品；退出回到登录；`LOCAL` / `SSO` / `UNAVAILABLE` 与读取失败重试；账号范围/验证
+- `iam_auth_gate_test.dart`：未登录不出现产品；服务协议未勾选不登录；密码登录直接进入
+  产品；手机号验证码获取与登录；手机号 / 邮箱 / 用户名密码三种方式图标切换；注册成功后
+  进入产品；退出回到登录；`LOCAL` / `SSO` / `UNAVAILABLE` 与读取失败重试；账号范围/验证
   策略映射；错误码映射；并发刷新合并与 refreshToken 保留。
 - 真机还需要验证：安全存储写入/恢复、冷启动直接进产品、真机输入法下的表单、退出后
   重新登录、注册后被 IAM 服务端接收、令牌到期前自动刷新。

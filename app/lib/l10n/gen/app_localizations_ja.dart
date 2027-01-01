@@ -18358,6 +18358,90 @@ class L10nJa extends L10n {
   String get iamErrorVerificationUnavailable => '認証コードサービスは一時的に利用できません。もう一度お試しください。';
 
   @override
+  String get iamLoginPhone => '電話番号でログイン';
+
+  @override
+  String get iamLoginEmail => 'メールでログイン';
+
+  @override
+  String get iamLoginPassword => 'ユーザー名とパスワードでログイン';
+
+  @override
+  String get iamLoginPasswordSubtitle => 'ユーザー名とパスワードを入力してログイン';
+
+  @override
+  String get iamLoginPhoneSubtitle => '電話番号を入力してログイン';
+
+  @override
+  String get iamLoginEmailSubtitle => 'メールアドレスを入力してログイン';
+
+  @override
+  String get iamLoginAgreement => 'Birdcoder の利用規約とプライバシーポリシーを読み、同意します';
+
+  @override
+  String get iamLoginAgreementRequired => '先に利用規約とプライバシーポリシーに同意してください';
+
+  @override
+  String get iamLoginAccountHint => 'ユーザー名・メール・電話番号を入力';
+
+  @override
+  String get iamLoginPasswordHint => 'パスワードを入力';
+
+  @override
+  String get iamLoginPhoneHint => '電話番号を入力';
+
+  @override
+  String get iamLoginEmailHint => 'メールアドレスを入力';
+
+  @override
+  String get iamLoginCodeHint => '認証コードを入力';
+
+  @override
+  String get iamLoginSubmit => 'ログイン';
+
+  @override
+  String get iamLoginSendCode => '認証コードを取得';
+
+  @override
+  String get iamLoginResendCode => '再送信';
+
+  @override
+  String get iamLoginCodeSent => '認証コードを送信しました';
+
+  @override
+  String get iamLoginCodeUnavailable => 'このアカウントは認証コードでログインできません';
+
+  @override
+  String get iamLoginAccountRequired => 'アカウントを入力してください';
+
+  @override
+  String get iamLoginPasswordRequired => 'パスワードを入力してください';
+
+  @override
+  String get iamLoginPhoneRequired => '電話番号を入力してください';
+
+  @override
+  String get iamLoginEmailRequired => 'メールアドレスを入力してください';
+
+  @override
+  String get iamLoginShowPassword => 'パスワードを表示';
+
+  @override
+  String get iamLoginHidePassword => 'パスワードを隠す';
+
+  @override
+  String get iamLoginForgotPassword => 'パスワードをお忘れですか？';
+
+  @override
+  String get iamLoginRegisterPrompt => 'アカウントをお持ちでない方は新規登録';
+
+  @override
+  String get iamLoginPersonalChoice => '個人アカウント';
+
+  @override
+  String get iamLoginEnterpriseChoice => '企業アカウント';
+
+  @override
   String get iosSaveToFiles => '「ファイル」に保存';
 
   @override
@@ -29996,30 +30080,6 @@ class L10nJa extends L10n {
 
   @override
   String get shellGetStarted => 'はじめる';
-
-  @override
-  String get shellOfficialChannelsTitle => '公式ダウンロード経路をご確認ください';
-
-  @override
-  String get shellOfficialChannelsMessage =>
-      'Birdcoder は下記の公式配布元からの入手をおすすめします。AGPL-3.0 の条件に従った第三者による再配布も可能です。第三者のビルドは配布元、変更内容、チェックサムを確認し、なりすましや未公開の変更にご注意ください。';
-
-  @override
-  String get shellOfficialDownloadSection => '公式ダウンロード先';
-
-  @override
-  String get shellOfficialGithubRepo => 'GitHubリポジトリ';
-
-  @override
-  String get shellOfficialWebsite => '公式サイト';
-
-  @override
-  String shellOfficialAuthorSection(String author) {
-    return '作者プロフィール · $author';
-  }
-
-  @override
-  String get shellOfficialChannelsContinue => '理解して続行';
 
   @override
   String get shellUsagePrivacyNotice => '利用規約とプライバシー案内';

@@ -33686,6 +33686,174 @@ abstract class L10n {
   /// **'验证码服务暂时不可用，请稍后重试。'**
   String get iamErrorVerificationUnavailable;
 
+  /// No description provided for @iamLoginPhone.
+  ///
+  /// In zh, this message translates to:
+  /// **'手机号登录'**
+  String get iamLoginPhone;
+
+  /// No description provided for @iamLoginEmail.
+  ///
+  /// In zh, this message translates to:
+  /// **'邮箱登录'**
+  String get iamLoginEmail;
+
+  /// No description provided for @iamLoginPassword.
+  ///
+  /// In zh, this message translates to:
+  /// **'用户名密码登录'**
+  String get iamLoginPassword;
+
+  /// No description provided for @iamLoginPasswordSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'输入用户名和密码完成登录'**
+  String get iamLoginPasswordSubtitle;
+
+  /// No description provided for @iamLoginPhoneSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'输入手机号完成登录'**
+  String get iamLoginPhoneSubtitle;
+
+  /// No description provided for @iamLoginEmailSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'输入邮箱完成登录'**
+  String get iamLoginEmailSubtitle;
+
+  /// No description provided for @iamLoginAgreement.
+  ///
+  /// In zh, this message translates to:
+  /// **'已阅读并同意 Birdcoder 的《服务协议》和《隐私政策》'**
+  String get iamLoginAgreement;
+
+  /// No description provided for @iamLoginAgreementRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'请先阅读并同意服务协议和隐私政策'**
+  String get iamLoginAgreementRequired;
+
+  /// No description provided for @iamLoginAccountHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入用户名、邮箱或手机号'**
+  String get iamLoginAccountHint;
+
+  /// No description provided for @iamLoginPasswordHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入密码'**
+  String get iamLoginPasswordHint;
+
+  /// No description provided for @iamLoginPhoneHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入手机号'**
+  String get iamLoginPhoneHint;
+
+  /// No description provided for @iamLoginEmailHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入邮箱'**
+  String get iamLoginEmailHint;
+
+  /// No description provided for @iamLoginCodeHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入验证码'**
+  String get iamLoginCodeHint;
+
+  /// No description provided for @iamLoginSubmit.
+  ///
+  /// In zh, this message translates to:
+  /// **'登录'**
+  String get iamLoginSubmit;
+
+  /// No description provided for @iamLoginSendCode.
+  ///
+  /// In zh, this message translates to:
+  /// **'获取验证码'**
+  String get iamLoginSendCode;
+
+  /// No description provided for @iamLoginResendCode.
+  ///
+  /// In zh, this message translates to:
+  /// **'重新发送'**
+  String get iamLoginResendCode;
+
+  /// No description provided for @iamLoginCodeSent.
+  ///
+  /// In zh, this message translates to:
+  /// **'验证码已发送'**
+  String get iamLoginCodeSent;
+
+  /// No description provided for @iamLoginCodeUnavailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'该账号暂不支持验证码登录'**
+  String get iamLoginCodeUnavailable;
+
+  /// No description provided for @iamLoginAccountRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入账号'**
+  String get iamLoginAccountRequired;
+
+  /// No description provided for @iamLoginPasswordRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入密码'**
+  String get iamLoginPasswordRequired;
+
+  /// No description provided for @iamLoginPhoneRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入手机号'**
+  String get iamLoginPhoneRequired;
+
+  /// No description provided for @iamLoginEmailRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入邮箱'**
+  String get iamLoginEmailRequired;
+
+  /// No description provided for @iamLoginShowPassword.
+  ///
+  /// In zh, this message translates to:
+  /// **'显示密码'**
+  String get iamLoginShowPassword;
+
+  /// No description provided for @iamLoginHidePassword.
+  ///
+  /// In zh, this message translates to:
+  /// **'隐藏密码'**
+  String get iamLoginHidePassword;
+
+  /// No description provided for @iamLoginForgotPassword.
+  ///
+  /// In zh, this message translates to:
+  /// **'忘记密码？'**
+  String get iamLoginForgotPassword;
+
+  /// No description provided for @iamLoginRegisterPrompt.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有账号？注册'**
+  String get iamLoginRegisterPrompt;
+
+  /// No description provided for @iamLoginPersonalChoice.
+  ///
+  /// In zh, this message translates to:
+  /// **'个人账号'**
+  String get iamLoginPersonalChoice;
+
+  /// No description provided for @iamLoginEnterpriseChoice.
+  ///
+  /// In zh, this message translates to:
+  /// **'企业账号'**
+  String get iamLoginEnterpriseChoice;
+
   /// No description provided for @iosSaveToFiles.
   ///
   /// In zh, this message translates to:
@@ -54901,48 +55069,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'开始'**
   String get shellGetStarted;
-
-  /// No description provided for @shellOfficialChannelsTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'认准官方下载渠道'**
-  String get shellOfficialChannelsTitle;
-
-  /// No description provided for @shellOfficialChannelsMessage.
-  ///
-  /// In zh, this message translates to:
-  /// **'建议从下方官方渠道下载 Birdcoder。第三方可按 AGPL-3.0 的条件再分发。使用第三方构建时，请核对来源、改动和校验和，警惕冒名网站和隐瞒改动的安装包。'**
-  String get shellOfficialChannelsMessage;
-
-  /// No description provided for @shellOfficialDownloadSection.
-  ///
-  /// In zh, this message translates to:
-  /// **'官方下载渠道'**
-  String get shellOfficialDownloadSection;
-
-  /// No description provided for @shellOfficialGithubRepo.
-  ///
-  /// In zh, this message translates to:
-  /// **'GitHub 仓库'**
-  String get shellOfficialGithubRepo;
-
-  /// No description provided for @shellOfficialWebsite.
-  ///
-  /// In zh, this message translates to:
-  /// **'官方网站'**
-  String get shellOfficialWebsite;
-
-  /// No description provided for @shellOfficialAuthorSection.
-  ///
-  /// In zh, this message translates to:
-  /// **'作者本人主页 · {author}'**
-  String shellOfficialAuthorSection(String author);
-
-  /// No description provided for @shellOfficialChannelsContinue.
-  ///
-  /// In zh, this message translates to:
-  /// **'我已了解，继续'**
-  String get shellOfficialChannelsContinue;
 
   /// No description provided for @shellUsagePrivacyNotice.
   ///

@@ -78,7 +78,7 @@ class FakeSettings extends SettingsController {
 
 class FakeOnboardingPrefs extends OnboardingPrefsController {
   FakeOnboardingPrefs([
-    this.initial = const OnboardingPrefs(loaded: true, welcomeSeen: true, officialChannelsSeen: true),
+    this.initial = const OnboardingPrefs(loaded: true, welcomeSeen: true),
   ]);
 
   final OnboardingPrefs initial;
@@ -88,9 +88,6 @@ class FakeOnboardingPrefs extends OnboardingPrefsController {
 
   @override
   Future<void> markWelcomeSeen() async => state = state.copyWith(welcomeSeen: true);
-
-  @override
-  Future<void> markOfficialChannelsSeen() async => state = state.copyWith(officialChannelsSeen: true);
 
   @override
   Future<void> setKeySkipped(bool skipped) async => state = state.copyWith(keySkipped: skipped);

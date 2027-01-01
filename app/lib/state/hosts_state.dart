@@ -705,7 +705,9 @@ final relayBackendProvider = Provider<RelayBackend>((ref) {
   final iamOrigin = resolveIamRuntimeEnv().appApiBaseUrl;
   final backend = DshRemoteRelayBackend(
     secrets: ref.watch(secretStoreProvider),
-    serverUrl: ref.watch(relayServerProvider) ?? (iamOrigin.isEmpty ? null : iamOrigin),
+    // An OEM build with SDKWork IAM reaches its hosts through the same
+    // app-api origin that issued the session (api.birdcoder.com).
+    serverUrl: iamOrigin.isNotEmpty ? iamOrigin : ref.watch(relayServerProvider),
     clientVersion: AppInfo.version.split('+').first,
     // flutter_webrtc has no HarmonyOS implementation: straight to the relay,
     // not two handshakes that fail on the way there.
