@@ -11,6 +11,7 @@ class ProviderEndpoints {
   static const String githubDeviceLoginUrl = "https://github.com/login/device";
   static const String githubOauthAuthorizeUrl = "https://github.com/login/oauth/authorize";
   static const String githubOauthTokenUrl = "https://github.com/login/oauth/access_token";
+  static const String githubRawSourceBase = "https://raw.githubusercontent.com";
   static const String googleAuthorizeUrl = "https://accounts.google.com/o/oauth2/v2/auth";
   static const String googleAccountsOrigin = "https://accounts.google.com";
   static const String googleTokenUrl = "https://oauth2.googleapis.com/token";
