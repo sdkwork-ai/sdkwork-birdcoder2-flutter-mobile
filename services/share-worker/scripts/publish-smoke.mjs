@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-// open-libs-exception: local publish smoke fixture; see specs/open-libs-exceptions.json
 // Rehearses scripts/publish-release.sh with nothing real: a fake dist/ and
 // made-up keys. Nothing leaves this machine.
 //
@@ -24,12 +23,17 @@ import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readd
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { STORAGE_PROVIDER_REGIONAL_ENDPOINTS } from './generated/storageProviderEndpoints.generated.mjs';
 
 const worker = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const fakes = join(worker, 'test/publish-fakes');
 const script = join(worker, 'scripts/publish-release.sh');
 const state = mkdtempSync(join(process.env.SMOKE_TMP ?? tmpdir(), 'dshgo-publish-'));
 const dryOnly = process.argv.includes('--dry-run-only');
+
+// Bucket-specific smoke hosts are built from open-libs regional endpoint metadata.
+const OSS_HONGKONG_BASE_URL = `https://dshgo-cn.${new URL(STORAGE_PROVIDER_REGIONAL_ENDPOINTS['aliyun_oss:cn-hongkong']).host}/`;
+const COS_HONGKONG_BASE_URL = `https://dshgo-cn-1250000000.${new URL(STORAGE_PROVIDER_REGIONAL_ENDPOINTS['tencent_cos:ap-hongkong']).host}`;
 
 // The two newest versions in the changelog: the script takes notes from there.
 const changelog = readFileSync(join(worker, '../../docs/changelog.md'), 'utf8');
@@ -140,7 +144,7 @@ function dryRuns() {
   const dist = makeDist(VERSION);
   writeFileSync(log, '');
 
-  const oss = publish(dist, ['--dry-run', '--github'], { PATH, ...CN.oss, CN_BASE_URL: 'https://dshgo-cn.oss-cn-hongkong.aliyuncs.com/' });
+  const oss = publish(dist, ['--dry-run', '--github'], { PATH, ...CN.oss, CN_BASE_URL: OSS_HONGKONG_BASE_URL });
   console.log(oss.out.replace(/^/gm, '  | '));
   check(oss.code === 0, 'dry run (OSS + GitHub) exits 0', oss.out);
   const apk = `dsh-go-${VERSION}-arm64.apk`;
@@ -159,9 +163,9 @@ function dryRuns() {
   check(oss.out.lastIndexOf('beta/update.json') > oss.out.indexOf('r2:dshgo-dl/update.json'), 'dry run: beta/update.json goes up last');
   check(oss.out.indexOf('r2:dshgo-dl/update.json') > oss.out.lastIndexOf('download China'), "dry run: dl's update.json only after every download");
 
-  const cos = publish(dist, ['--dry-run'], { PATH, ...CN.cos, CN_BASE_URL: 'https://dshgo-cn-1250000000.cos.ap-hongkong.myqcloud.com' });
+  const cos = publish(dist, ['--dry-run'], { PATH, ...CN.cos, CN_BASE_URL: COS_HONGKONG_BASE_URL });
   check(cos.code === 0 && cos.out.includes("coscli cp") && cos.out.includes('Content-Type:application/vnd.android.package-archive#Cache-Control:') && cos.out.includes('GitHub (off'), 'dry run (COS, no GitHub)', cos.out);
-  check(cos.out.includes('https://dshgo-cn-1250000000.cos.ap-hongkong.myqcloud.com/' + VERSION), 'dry run: CN_BASE_URL gets its trailing slash');
+  check(cos.out.includes(`${COS_HONGKONG_BASE_URL}/` + VERSION), 'dry run: CN_BASE_URL gets its trailing slash');
 
   const off = publish(dist, ['--dry-run', '--no-dl'], { PATH, CN_BASE_URL: '' });
   check(off.code === 0 && off.out.includes('skipped: CN_BASE_URL is empty') && off.out.includes('routes: global\n') && !off.out.includes('dshgo-dl'), 'dry run with --no-dl and no China route: R2 only', off.out);
@@ -183,7 +187,7 @@ function dryRuns() {
 
   const placeholder = publish(dist, ['--dry-run'], { PATH, CN_BASE_URL: '', CF_ACCOUNT_ID: '00000000000000000000000000000000' });
   check(placeholder.code === 1 && placeholder.out.includes('no Cloudflare account id'), 'the placeholder account is refused before anything runs', placeholder.out);
-  const missing = publish(dist, ['--dry-run'], { PATH, CN_BASE_URL: 'https://dshgo-cn.oss-cn-hongkong.aliyuncs.com/', CN_ACCESS_KEY_SECRET_FILE: join(keys, 'nope') });
+  const missing = publish(dist, ['--dry-run'], { PATH, CN_BASE_URL: OSS_HONGKONG_BASE_URL, CN_ACCESS_KEY_SECRET_FILE: join(keys, 'nope') });
   check(missing.code === 1 && ['CN_PROVIDER', 'CN_BUCKET', 'CN_REGION', 'CN_ACCESS_KEY_SECRET_FILE'].every((s) => missing.out.includes(s)), 'missing settings are all listed at once', missing.out);
   const stale = makeDist(OLDER);
   writeFileSync(join(stale, 'SHA256SUMS'), readFileSync(join(stale, 'SHA256SUMS'), 'utf8').replace(/^\w+(  dsh-go-[^\n]*\.dshdelta)$/m, `${'0'.repeat(64)}$1`));
